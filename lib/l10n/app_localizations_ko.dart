@@ -294,18 +294,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get widgetHintWeek => '이번 주 계획을 하루씩';
 
   @override
-  String get supportHintBug => 'GitHub에서 무엇이 고장 났는지 알려주세요';
-
-  @override
-  String get supportHintFeature => '앱 아이디어 제안하기';
-
-  @override
-  String get supportHintStar => '더 많은 사람이 찾을 수 있게 도와줘요';
-
-  @override
-  String get supportHintCoffee => '개발을 후원해요. 무료, 광고 없음';
-
-  @override
   String get bodyweightNoteHint => '메모 추가: 컨디션, 시도 중인 것… (선택)';
 
   @override
@@ -652,9 +640,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeCardFocus => '오늘';
 
   @override
-  String get homeCardSteps => '걸음 수';
-
-  @override
   String get homeCardWeek => '이번 주';
 
   @override
@@ -683,15 +668,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get calmMotionHint => '화면이 미끄러지지 않고 나타나요';
-
-  @override
-  String get dishArchive => '보관';
-
-  @override
-  String get dishUnarchive => '복원';
-
-  @override
-  String get dishArchivedToast => '요리를 보관했어요';
 
   @override
   String get filterShowLabel => '보기';
@@ -1256,21 +1232,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get resetDone => '모든 데이터가 삭제되었습니다';
 
   @override
-  String get support => '지원';
-
-  @override
-  String get reportBug => '버그 신고';
-
-  @override
-  String get requestFeature => '기능 제안';
-
-  @override
-  String get starOnGithub => 'GitHub에서 별 주기';
-
-  @override
-  String get buyCoffee => '커피 사주기';
-
-  @override
   String get cantOpenLink => '링크를 열 수 없습니다';
 
   @override
@@ -1428,9 +1389,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get aboutTREN => 'TREN 정보';
-
-  @override
   String get yourProfile => '내 프로필';
 
   @override
@@ -1444,15 +1402,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sexLabel => '성별';
-
-  @override
-  String get macroProtein => '단백질';
-
-  @override
-  String get macroCarbs => '탄수화물';
-
-  @override
-  String get macroFat => '지방';
 
   @override
   String get male => '남성';
@@ -3093,46 +3042,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeWeekStatsHint => '이번 주 볼륨, 세트, 기록';
 
   @override
-  String get stepsSetting => 'Health Connect 걸음 수';
-
-  @override
-  String get stepsSettingHint => '오늘 걸음 수를 홈에';
-
-  @override
-  String get stepsToday => '오늘 걸음 수';
-
-  @override
-  String stepsOfGoal(String goal) {
-    return '/ $goal';
-  }
-
-  @override
-  String stepsTodayCount(String count) {
-    return '오늘 $count걸음';
-  }
-
-  @override
-  String get stepsGoal => '하루 걸음 목표';
-
-  @override
-  String get stepsNoAccess => '걸음 수에 접근할 수 없어요';
-
-  @override
-  String get stepsGrant => '탭해서 Health Connect에서 허용하기';
-
-  @override
-  String get stepsInfoRead => '걸음 수만 읽어요. 다른 건 읽지 않고 Health Connect에 쓰지도 않아요.';
-
-  @override
-  String get stepsInfoLocal => '걸음 수는 휴대폰에만 남아요. TREN은 인터넷에 연결하지 않아요.';
-
-  @override
-  String get stepsInfoOff => '설정이나 Health Connect에서 언제든 끌 수 있어요.';
-
-  @override
-  String get stepsManage => '권한 관리';
-
-  @override
   String get routineDoneToday => '오늘 완료 · 수고했어요';
 
   @override
@@ -3471,54 +3380,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get exerciseSettingsHint => '휴식, 점진, 워밍업 등';
 
   @override
-  String get appIcon => '앱 아이콘';
-
-  @override
-  String get appIconHint => '홈 화면에서 TREN이 보이는 모습';
-
-  @override
-  String get appIconColors => '색상';
-
-  @override
-  String get appIconDesigns => '디자인';
-
-  @override
-  String get appIconNote => '홈 화면에 변경 사항이 보이기까지 몇 초 걸릴 수 있어요.';
-
-  @override
-  String get appIconDefault => '기본';
-
-  @override
-  String get appIconLight => '라이트';
-
-  @override
-  String get appIconSand => '샌드';
-
-  @override
-  String get appIconGraphite => '그래파이트';
-
-  @override
-  String get appIconSage => '세이지';
-
-  @override
-  String get appIconNight => '나이트';
-
-  @override
-  String get appIconMaterial => 'Material';
-
-  @override
-  String get appIconMedal => '메달';
-
-  @override
-  String get appIconGlass => '유리';
-
-  @override
-  String get appIconStopwatch => '스톱워치';
-
-  @override
-  String get appIconMarble => '대리석';
-
-  @override
   String get nfcRow => 'NFC 스티커';
 
   @override
@@ -3832,92 +3693,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mergedToast => '기록을 병합했어요';
 
   @override
-  String get nutrition => '식단';
-
-  @override
-  String get nutritionHomeEmpty => '물, 단백질, 칼로리';
-
-  @override
-  String nutritionHomeDetail(String energy, int protein) {
-    return '$energy · 단백질 $protein g';
-  }
-
-  @override
-  String get nutritionToday => '오늘';
-
-  @override
-  String get nutritionYesterday => '어제';
-
-  @override
-  String get nutritionGoals => '하루 목표';
-
-  @override
-  String get kcalLabel => '칼로리';
-
-  @override
-  String get kcalOver => '초과';
-
-  @override
-  String get waterLabel => '물';
-
-  @override
-  String get waterDone => '목표 달성';
-
-  @override
-  String get waterCustom => '다른 양';
-
-  @override
   String get glassSize => '컵 용량';
-
-  @override
-  String get supplementsLabel => '보충제';
-
-  @override
-  String get supplementsEmpty => '눌러서 추가하거나 +로 직접 추가하세요.';
-
-  @override
-  String get addSupplement => '새 보충제';
-
-  @override
-  String get supplementNameHint => '크레아틴, 비타민 D…';
-
-  @override
-  String removeSupplementTitle(String name) {
-    return '$name을(를) 삭제할까요?';
-  }
-
-  @override
-  String get removeSupplementBody => '표시한 날짜도 함께 지워집니다.';
-
-  @override
-  String get suppCreatine => '크레아틴';
-
-  @override
-  String get suppVitaminD => '비타민 D';
-
-  @override
-  String get suppOmega3 => '오메가-3';
-
-  @override
-  String get suppMagnesium => '마그네슘';
-
-  @override
-  String get suppMultivitamin => '종합비타민';
-
-  @override
-  String get suppCaffeine => '카페인';
-
-  @override
-  String get myFoods => '내 음식';
-
-  @override
-  String get newFood => '새 음식';
-
-  @override
-  String get editFood => '음식 편집';
-
-  @override
-  String get foodNameHint => '단백질 파우더, 오트밀, 빵…';
 
   @override
   String get servingLabel => '1회분';
@@ -3932,9 +3708,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get servingsLabel => '회분';
 
   @override
-  String get foodPhotoHint => '단색 배경이면 스티커가 됩니다.';
-
-  @override
   String get cutoutWorking => '잘라내는 중…';
 
   @override
@@ -3944,98 +3717,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cutoutKeep => '사진 전체';
 
   @override
-  String deleteFoodTitle(String name) {
-    return '$name을(를) 삭제할까요?';
-  }
-
-  @override
-  String get deleteFoodBody => '내 음식에서 사라집니다. 이미 기록한 것은 남아요.';
-
-  @override
-  String get mealBreakfast => '아침';
-
-  @override
-  String get mealLunch => '점심';
-
-  @override
-  String get mealDinner => '저녁';
-
-  @override
-  String get mealSnacks => '간식';
-
-  @override
   String get nothingLogged => '아직 기록이 없어요.';
-
-  @override
-  String addToMeal(String meal) {
-    return '$meal에 추가';
-  }
 
   @override
   String get quickAdd => '빠른 추가';
 
   @override
-  String get quickAddHint => '음식을 저장하지 않고 숫자만.';
-
-  @override
   String get quickAddName => '무엇이었나요? (선택)';
-
-  @override
-  String get logFood => '추가';
-
-  @override
-  String loggedToast(String meal) {
-    return '$meal에 추가했어요';
-  }
 
   @override
   String get entryRemoved => '삭제됨';
 
   @override
   String get goalsFromProfile => '내 프로필로 계산';
-
-  @override
-  String get goalsFromProfileHint => '프로필의 칼로리, 체중 1kg당 단백질 1.8g과 물 35ml.';
-
-  @override
-  String get kcalEaten => '섭취';
-
-  @override
-  String get kcalRemaining => '남음';
-
-  @override
-  String waterTapHint(String amount) {
-    return '컵을 누르세요: + $amount';
-  }
-
-  @override
-  String get shakeEmpty => '눌러서 셰이크 선택';
-
-  @override
-  String shakeTapHint(String name) {
-    return '누르기: + $name';
-  }
-
-  @override
-  String get shakePick => '나의 셰이크';
-
-  @override
-  String get shakePickHint => '컵을 누르면 한 번에 기록돼요.';
-
-  @override
-  String get proteinLetter => '단';
-
-  @override
-  String get carbsLetter => '탄';
-
-  @override
-  String get fatLetter => '지';
-
-  @override
-  String get addBurnedLabel => '소모 칼로리 더하기';
-
-  @override
-  String get addBurnedHint => '소모 칼로리는 운동 시간과 체중으로 추정합니다.';
 
   @override
   String get amountLabel => '양';
@@ -4049,15 +3743,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bodyweightLabel => '체중';
 
   @override
-  String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '음식 $count개 복사됨');
-    return '$_temp0';
-  }
-
-  @override
-  String get deleteSavedMealBody => '이미 기록한 것은 그대로 남아요.';
-
-  @override
   String get fiberLabel => '식이섬유';
 
   @override
@@ -4065,18 +3750,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sodiumLabel => '나트륨';
-
-  @override
-  String get foodDatabase => '음식 데이터베이스';
-
-  @override
-  String get kcalBurned => '소모';
-
-  @override
-  String get mealOptions => '식사 옵션';
-
-  @override
-  String get moreNutrients => '식이섬유, 당류, 나트륨';
 
   @override
   String ofGoal(int goal, String unit) {
@@ -4090,9 +3763,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get perServingShort => '1회분당';
-
-  @override
-  String get foodCategory => '카테고리';
 
   @override
   String portionUnit(int count) {
@@ -4137,22 +3807,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get recentFoods => '최근';
-
-  @override
-  String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '음식 $count개');
-    return '$_temp0';
-  }
-
-  @override
   String get renameLabel => '이름 바꾸기';
 
   @override
   String get repeatFrom => '여기서 반복';
-
-  @override
-  String get repeatNone => '다른 날에 이 식사 기록이 아직 없어요.';
 
   @override
   String get restDayGoals => '휴식일엔 다른 목표';
@@ -4167,50 +3825,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainingDay => '운동하는 날';
 
   @override
-  String get saveAsMeal => '식사로 저장';
-
-  @override
-  String get savedMealNameHint => '예: 늘 먹는 아침';
-
-  @override
-  String get savedMealToast => '식사를 저장했어요';
-
-  @override
-  String get savedMeals => '저장한 식사';
-
-  @override
-  String get searchFoodsHint => '음식 검색';
-
-  @override
-  String get searchFoodsEmpty => '사진이 있는 500개 이상의 음식에서 찾거나 직접 만드세요.';
-
-  @override
-  String searchFoodsNone(String query) {
-    return '“$query” 결과가 없어요. 내 음식으로 만들어 보세요.';
-  }
-
-  @override
   String get servingWeight => '그램';
 
   @override
   String get weekAverage => '이번 주';
-
-  @override
-  String get weekAvgEnergy => '하루 평균';
-
-  @override
-  String get weekAvgProtein => '하루 단백질';
-
-  @override
-  String get weekEnergyOnTarget => '칼로리 목표 달성';
-
-  @override
-  String get weekProteinOnTarget => '단백질 목표 달성';
-
-  @override
-  String weekProteinAvg(int grams) {
-    return '하루 단백질 $grams g';
-  }
 
   @override
   String weekDaysOnTarget(int met, int days) {
@@ -4225,9 +3843,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get weekNoData => '아직 기록이 없어요';
-
-  @override
-  String get weekOnTargetHint => '목표 달성: 칼로리가 목표의 ±10% 이내, 단백질 90% 이상.';
 
   @override
   String get weightGoalLabel => '목표 체중';
@@ -4259,103 +3874,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get aminoHis => '히스티딘';
-
-  @override
-  String get aminoIle => '이소류신';
-
-  @override
-  String get aminoLeu => '류신';
-
-  @override
-  String get aminoLys => '라이신';
-
-  @override
-  String get aminoSaa => '메티오닌';
-
-  @override
-  String get aminoAaa => '페닐알라닌';
-
-  @override
-  String get aminoThr => '트레오닌';
-
-  @override
-  String get aminoTrp => '트립토판';
-
-  @override
-  String get aminoVal => '발린';
-
-  @override
-  String get animalProtein => '동물성 단백질';
-
-  @override
-  String get proteinQuality => '단백질의 질';
-
-  @override
-  String get qualityComplete => '완전';
-
-  @override
-  String get qualityAlmost => '거의 완전';
-
-  @override
-  String get qualityIncomplete => '불완전';
-
-  @override
-  String get qualityNoData => '아직 데이터가 없어요';
-
-  @override
-  String get qualityNoDataHint => '데이터베이스의 음식을 기록하면 아미노산을 볼 수 있어요.';
-
-  @override
-  String get qualityAllCovered => '필수 아미노산 9가지를 모두 채웠어요.';
-
-  @override
-  String qualityLimiting(String amino) {
-    return '$amino이(가) 부족해요. 많이 든 음식과 함께 드세요.';
-  }
-
-  @override
-  String qualityCoverage(int pct) {
-    return '단백질의 $pct%로 계산: 직접 만든 음식에는 아미노산 데이터가 없어요.';
-  }
-
-  @override
-  String get fatTypes => '지방 종류';
-
-  @override
-  String get fatSaturated => '포화';
-
-  @override
-  String get fatMono => '단일불포화';
-
-  @override
-  String get fatPoly => '다중불포화';
-
-  @override
-  String satLimitLine(String grams, int limit) {
-    return '포화지방 $grams g / 최대 $limit g (칼로리의 10%)';
-  }
-
-  @override
   String get sugarSodium => '당류와 나트륨';
-
-  @override
-  String get shakeCard => '단백질 셰이크';
-
-  @override
-  String get mealOther => '식사';
-
-  @override
-  String get mealAdd => '식사 추가';
-
-  @override
-  String get mealAddHint => '예: 운동 전';
-
-  @override
-  String get mealsOfDay => '하루 식사';
-
-  @override
-  String get mealsHint => '원하는 만큼 만드세요. 삭제하면 기록은 위의 식사로 옮겨져요.';
 
   @override
   String get trackersTitle => '맞춤 설정';
@@ -4371,9 +3890,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trackersCards => '카드';
-
-  @override
-  String get prepTitle => '밀프렙';
 
   @override
   String get prepNewShort => '새 밀프렙';
@@ -4440,12 +3956,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get editValues => '값 편집';
-
-  @override
-  String get editValuesHint => '이 기록만 바뀌어요. 다음을 위해 고치려면 내 음식에서 편집하세요.';
-
-  @override
-  String get editLibraryHint => '같은 사진으로 내 음식에 저장돼요';
 
   @override
   String per100Line(String energy, String unit) {
@@ -4520,22 +4030,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catSpice => '향신료';
 
   @override
-  String get searchFoodsPrompt => '무엇을 먹었나요?';
-
-  @override
-  String get shelfEmpty => '음식을 검색하거나 직접 찍어 보세요: 자주 기록하는 음식이 여기에 나와요.';
-
-  @override
   String get repeatEntry => '다시 기록';
-
-  @override
-  String get notifSuppChannel => '보충제';
-
-  @override
-  String get notifSuppChannelWhy => '보충제 복용을 위한 매일 알림';
-
-  @override
-  String get energySplit => '칼로리 구성';
 
   @override
   String get typicalServing => '보통 1회 분량';
@@ -4546,52 +4041,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get readyDishes => '요리';
-
-  @override
   String weightLastLine(String weight) {
     return '마지막 체중 $weight';
   }
 
   @override
-  String get proteinAnimalShort => '동물성';
-
-  @override
-  String get proteinPlantShort => '식물성';
-
-  @override
-  String kcalFromMacros(String value) {
-    return '이 영양소를 합치면 약 $value';
-  }
-
-  @override
   String get useValue => '사용';
-
-  @override
-  String get suppRowHint => '탭해서 체크 · 길게 눌러 자세히';
-
-  @override
-  String get suppPhoto => '사진';
-
-  @override
-  String get suppDose => '복용량';
-
-  @override
-  String get suppDoseHint => '5 g, 캡슐 2개…';
-
-  @override
-  String get suppRemind => '알려 주기';
-
-  @override
-  String mealPlanDefault(int n) {
-    return '플랜 $n';
-  }
-
-  @override
-  String get mealPlansTitle => '식단 플랜';
-
-  @override
-  String get mealPlanNew => '새 플랜';
 
   @override
   String fromPlan(String name) {
@@ -4603,18 +4058,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get planFromDay => '이날 복사';
-
-  @override
-  String get planNewHint => '루틴처럼 하루를 계획하고, 한 끼를 탭 한 번으로 통째로 기록하세요.';
-
-  @override
-  String get planLogDay => '빈 식사 기록';
-
-  @override
-  String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '음식 $n개 기록됨');
-    return '$_temp0';
-  }
 
   @override
   String get planNoPlan => '플랜 없음';
@@ -4637,52 +4080,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sectionBeta => '베타';
 
   @override
-  String get nutritionBeta => '식단';
-
-  @override
-  String get nutritionBetaHint => '식사, 물, 보충제';
-
-  @override
-  String get nutritionAboutTitle => '식단 정보';
-
-  @override
-  String get nutritionAboutSub => '무엇인지, 그리고 절대 되지 않을 것.';
-
-  @override
-  String get nutritionAboutWhatTitle => '운동의 일부';
-
-  @override
-  String get nutritionAboutWhat =>
-      '식사, 물, 단백질, 보충제를 운동 바로 옆에 기록하는 간단한 방법입니다. TREN은 무엇보다 헬스 앱입니다. 식단은 모든 것을 한곳에 모으기 위한 것이지, 다이어트 앱을 대신하려는 것이 아닙니다.';
-
-  @override
-  String get nutritionAboutScanTitle => '스캐너는 앞으로도 없음';
-
-  @override
-  String get nutritionAboutScan =>
-      '바코드를 찍으면 모든 정보가 자동으로 채워진다면 편하겠죠. 하지만 그러려면 인터넷과 거대한 온라인 음식 데이터베이스가 필요하고, 당신이 먹는 것이 남의 서버로 넘어갑니다. 그 데이터는 언제, 무엇을 먹는지, 몸을 어떻게 관리하는지 보여 주며, 광고에 쓰이거나 대기업의 손에 들어갈 수 있습니다. 그래서 스캐너는 없고, 앞으로도 없을 겁니다.';
-
-  @override
-  String get nutritionAboutLocalTitle => '모든 것은 휴대폰 안에';
-
-  @override
-  String get nutritionAboutLocal =>
-      '앱에는 사진이 있는 음식이 500개 넘게 들어 있습니다. 직접 음식을 추가하고, 사진을 바꾸고, 값을 수정할 수 있습니다. TREN의 다른 부분처럼 모든 것이 휴대폰에 남습니다.';
-
-  @override
-  String get nutritionAboutBetaTitle => '아직 베타';
-
-  @override
-  String get nutritionAboutBeta =>
-      '부족한 것이 있다면 GitHub에 제안해 주세요. 다만 스캐너나 더 큰 음식 데이터베이스는 빼고요. 개인정보 문제 외에도 앱이 훨씬 무거워집니다. 식단이 필요 없나요? 설정에서 끄면 되고, 데이터는 그대로 남습니다.';
-
-  @override
-  String get nutritionAboutSuggest => '아이디어 제안';
-
-  @override
-  String get nutritionAboutOk => '알겠어요';
-
-  @override
   String get planShare => '공유';
 
   @override
@@ -4693,9 +4090,6 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '플랜 $n개를 가져왔어요');
     return '$_temp0';
   }
-
-  @override
-  String get planImportNone => '이 파일에는 식단 플랜이 없어요.';
 
   @override
   String get planMoveUp => '위로 이동';
@@ -4720,78 +4114,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cutoutByHand => '직접 오려 내기';
-
-  @override
-  String notifSuppTitleFor(String names) {
-    return '먹을 시간이에요: $names';
-  }
-
-  @override
-  String get notifSuppTap => '먹고 나면 TREN에서 체크하세요.';
-
-  @override
-  String get suppNoneToday => '오늘은 먹을 게 없어요.';
-
-  @override
-  String get suppOtherDays => '다른 날';
-
-  @override
-  String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일마다', one: '매일');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppDaily => '매일';
-
-  @override
-  String suppFromDate(String date) {
-    return '$date부터';
-  }
-
-  @override
-  String suppUntilDate(String date) {
-    return '$date까지';
-  }
-
-  @override
-  String get suppSomeDays => '특정 요일';
-
-  @override
-  String get suppEveryShort => 'X일마다';
-
-  @override
-  String get suppWhen => '언제';
-
-  @override
-  String get suppEveryLead => '간격';
-
-  @override
-  String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '일마다');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppStarts => '시작';
-
-  @override
-  String get suppEnds => '종료';
-
-  @override
-  String get suppTomorrow => '내일';
-
-  @override
-  String get suppPickDate => '날짜 선택';
-
-  @override
-  String get suppNever => '없음';
-
-  @override
-  String get suppOneWeek => '1주 후';
-
-  @override
-  String get suppOneMonth => '1개월 후';
 
   @override
   String get planPickHint => '이날의 플랜을 고르거나 새로 만드세요.';
@@ -4823,13 +4145,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planDaysQuestion => '어느 요일에?';
 
   @override
-  String get planDaysHint => '그날에는 식단에 표시되어 탭 한 번으로 기록할 수 있어요.';
-
-  @override
   String get planDaysNone => '요일을 하나 이상 고르세요. 아니면 어디에도 표시되지 않아요.';
-
-  @override
-  String get planNothingToLog => '그 식사는 이미 기록됐어요';
 
   @override
   String get planSave => '플랜 저장';
@@ -4841,74 +4157,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planLogRest => '나머지 기록';
 
   @override
-  String get dishNew => '내 요리 만들기';
-
-  @override
-  String get dishNewHint => '재료와 양을 고르고 저장하면 탭 한 번으로 기록돼요.';
-
-  @override
-  String get dishEdit => '요리 편집';
-
-  @override
-  String get dishNameHint => '예: 엄마표 렌틸콩';
-
-  @override
-  String get dishIngredients => '재료';
-
-  @override
-  String get dishEmptyHint => '들어가는 재료를 평소 먹는 양으로 추가하세요.';
-
-  @override
-  String get dishSave => '요리 저장';
-
-  @override
-  String get dishNeedsName => '이름을 정해 주세요';
-
-  @override
-  String get dishNeedsItems => '재료를 하나 이상 추가하세요';
-
-  @override
-  String get suppHistory => '최근 14일';
-
-  @override
-  String suppTakenOf(int n, int total) {
-    return '$total번 중 $n번 복용';
-  }
-
-  @override
-  String get suppNoReminder => '알림 없음';
-
-  @override
-  String get suppMarkTaken => '먹었음으로 표시';
-
-  @override
-  String get suppUnmark => '표시 해제';
-
-  @override
-  String get suppEdit => '편집';
-
-  @override
-  String get mealMoveTo => '이동할 곳';
-
-  @override
-  String get mealClear => '식사 비우기';
-
-  @override
-  String get mealCleared => '식사를 비웠어요';
-
-  @override
-  String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '음식 $count개를 옮겼어요');
-    return '$_temp0';
-  }
-
-  @override
   String get repeatWholeDay => '하루 전체 반복';
-
-  @override
-  String createFoodNamed(String name) {
-    return '“$name” 만들기';
-  }
 
   @override
   String get entryDay => '날짜';
@@ -4917,34 +4166,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get movedToDay => '이동됨';
 
   @override
-  String get favFoodsHint => '음식의 ☆를 탭하세요';
-
-  @override
-  String get favFoodsEmpty => '음식의 별을 탭하면 여기에 두고 바로 꺼내 쓸 수 있어요.';
-
-  @override
-  String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '식사 $count개');
-    return '$_temp0';
-  }
-
-  @override
-  String get savedMealsEmpty => '식사의 ••• 메뉴에서 저장하거나 나만의 요리를 만드세요.';
-
-  @override
   String get sugarLimitLabel => '당류 한도';
 
   @override
   String get sodiumLimitLabel => '나트륨 한도';
-
-  @override
-  String get waterOptions => '물 옵션';
-
-  @override
-  String get waterNone => '아직 기록한 물이 없어요.';
-
-  @override
-  String get waterDailyGoal => '하루 물';
 
   @override
   String get trackersScreen => '화면';
@@ -5079,9 +4304,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moveDown => '아래로 이동';
 
   @override
-  String get widgetNutritionOff => '이 위젯을 쓰려면 설정 › 베타에서 식단을 켜세요.';
-
-  @override
   String get widgetPickShake => '셰이크 고르기';
 
   @override
@@ -5107,24 +4329,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pdfFooter => '무료 · 오픈 소스 · 오프라인';
-
-  @override
-  String get shakeTag => '셰이크예요';
-
-  @override
-  String get shakeTagHint => '나의 셰이크에 표시돼요';
-
-  @override
-  String get shakeNone => '셰이크를 표시해 두면 여기에는 그것만 보여요.';
-
-  @override
-  String get shakeMarkLabel => '셰이크로 표시';
-
-  @override
-  String get shakeNew => '새 셰이크';
-
-  @override
-  String get shakeUntag => '셰이크 아님';
 
   @override
   String get pdfKicker => '운동 계획';
@@ -5221,42 +4425,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stopwatch => '스톱워치';
 
   @override
-  String get proteinSource => '단백질 공급원';
-
-  @override
-  String get proteinMixedShort => '혼합';
-
-  @override
-  String get kcalActive => '활동';
-
-  @override
-  String get kcalEstimated => '추정';
-
-  @override
-  String get kcalYours => '내 값';
-
-  @override
-  String kcalTotalRest(String value) {
-    return '휴식 중 소모 포함 총 $value';
-  }
-
-  @override
   String get inclineLabel => '경사';
-
-  @override
-  String get kcalUseOwn => '내 값 사용';
-
-  @override
-  String get kcalBackToEstimate => '추정치로 돌아가기';
-
-  @override
-  String get kcalNeedsData => '칼로리를 추정하려면 거리와 시간을 입력하세요';
-
-  @override
-  String get kcalHowEstimated => '거리, 시간, 경사, 체중으로 추정 (ACSM 공식).';
-
-  @override
-  String get kcalOwnTitle => '활동 칼로리';
 
   @override
   String get planMine => '내 플랜';
@@ -5363,21 +4532,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String leftAfterKcal(String kcal) {
-    return '$kcal 남아요';
-  }
-
-  @override
-  String leftAfterBoth(String kcal, String grams) {
-    return '$kcal와 단백질 $grams g이 남아요';
-  }
-
-  @override
-  String leftAfterOver(String kcal) {
-    return '목표보다 $kcal 초과';
-  }
-
-  @override
   String perDayUnit(String unit) {
     return '하루 $unit';
   }
@@ -5427,54 +4581,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get archivedRoutines => '보관함';
 
   @override
-  String get autoBackup => '자동 백업';
-
-  @override
-  String get autoBackupHint =>
-      '모든 데이터를 ZIP으로 선택한 폴더에 저장해요. Nextcloud, Syncthing 같은 동기화 앱으로 그 폴더를 동기화하면 휴대폰 밖에도 사본을 둘 수 있어요.';
-
-  @override
-  String get autoBackupFolder => '폴더 선택';
-
-  @override
-  String get autoBackupNoFolder => '폴더 없음';
-
-  @override
-  String get autoBackupOff => '끔';
-
-  @override
-  String get autoBackupWorkout => '운동할 때마다';
-
-  @override
-  String get autoBackupDaily => '하루 한 번';
-
-  @override
-  String get autoBackupWeekly => '일주일에 한 번';
-
-  @override
-  String get autoBackupOnLeave => '앱을 나갈 때';
-
-  @override
-  String get autoBackupKeep => '보관할 개수';
-
-  @override
-  String get autoBackupNow => '지금 백업';
-
-  @override
-  String autoBackupLast(String when) {
-    return '마지막 백업 $when';
-  }
-
-  @override
-  String get autoBackupNever => '아직 백업이 없어요';
-
-  @override
-  String get autoBackupLost => '마지막 백업을 저장하지 못했어요. 폴더를 다시 선택하세요.';
-
-  @override
-  String get autoBackupSaved => '백업을 저장했어요';
-
-  @override
   String get prepPortions => '나누기';
 
   @override
@@ -5498,107 +4604,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainAnyway => '그래도 운동하기';
 
   @override
-  String get healthTitle => '건강';
-
-  @override
-  String get healthSetting => '건강 데이터';
-
-  @override
-  String get healthSettingHint => 'Health Connect 데이터를 진행 상황에';
-
-  @override
-  String get healthPickTitle => '건강 데이터';
-
-  @override
-  String get healthPickHint =>
-      'Health Connect에서 가져올 항목을 골라요. Android가 항목마다 한 번씩 물어봐요. 읽기만 하고 휴대폰 밖으로 나가지 않아요.';
-
-  @override
-  String get healthGroupHeart => '심장';
-
-  @override
-  String get healthGroupVitals => '활력 징후';
-
-  @override
-  String get healthGroupActivity => '활동';
-
-  @override
-  String get healthRestingHr => '안정 시 심박수';
-
-  @override
-  String get healthHeartRate => '평균 심박수';
-
-  @override
-  String get healthHrv => '심박 변이도';
-
-  @override
-  String get healthSpo2 => '혈중 산소';
-
-  @override
-  String get healthRespiration => '호흡수';
-
-  @override
-  String get healthBloodPressure => '혈압';
-
-  @override
-  String get healthTemperature => '체온';
-
-  @override
-  String get healthSleep => '수면';
-
-  @override
-  String get healthDistance => '거리';
-
-  @override
-  String get healthFloors => '오른 층수';
-
-  @override
-  String get healthElevation => '상승 고도';
-
-  @override
-  String get healthActiveKcal => '활동 칼로리';
-
-  @override
-  String get healthNoData => '아직 데이터가 없어요';
-
-  @override
-  String get healthReadFailed => '읽지 못했어요';
-
-  @override
-  String get healthAllow => '탭해서 허용';
-
-  @override
-  String get healthLast7 => '최근 7일';
-
-  @override
-  String get healthAvg30 => '30일 평균';
-
-  @override
-  String get healthLow => '최저';
-
-  @override
-  String get healthHigh => '최고';
-
-  @override
-  String get healthFrom => 'Health Connect에서 · 최근 30일';
-
-  @override
-  String get healthBpm => 'bpm';
-
-  @override
-  String get healthBreaths => '회/분';
-
-  @override
   String get weekTab => '이번 주';
 
   @override
   String get muscleSetsList => '근육별 세트';
-
-  @override
-  String get fatTrans => '트랜스';
-
-  @override
-  String get fatTypesHint => '선택 사항. 라벨에 없는 항목은 비워 두세요.';
 
   @override
   String get sessionPhotos => '운동 사진';
@@ -5666,18 +4675,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsGroupData => '데이터와 도움말';
 
   @override
-  String get healthAllowAll => '모두 켜기';
-
-  @override
-  String get healthSeeAll => '모두 보기';
-
-  @override
-  String get healthPinTitle => '카드에 표시';
-
-  @override
-  String get healthPinHint => '진행 카드에 최대 3개까지 고르세요.';
-
-  @override
   String get blurSetting => '흐림 효과';
 
   @override
@@ -5733,15 +4730,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardioNoSets => '유산소는 부위별 주간 세트에 포함되지 않아요';
-
-  @override
-  String get countsAsWater => '물로 계산';
-
-  @override
-  String get countsAsWaterHint => '물로 만든 셰이크용: 기록하면 물에도 더해져요';
-
-  @override
-  String get waterPerServing => '1회분당 물';
 
   @override
   String get estOneRm => '예상 1RM';
@@ -5954,27 +4942,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get healthLinksTitle => '운동과 함께';
-
-  @override
-  String get healthLinkHeart => '시계의 심박수';
-
-  @override
-  String get healthLinkHeartHint => '어떤 시계로 기록했든 각 운동의 평균·최대 심박수';
-
-  @override
-  String get healthLinkWeight => '다른 앱의 체중';
-
-  @override
-  String get healthLinkWeightHint => '체중계의 최근 30일 기록. 직접 입력한 값은 덮어쓰지 않아요.';
-
-  @override
-  String get healthLinkDenied => 'Health Connect가 권한을 주지 않았어요';
-
-  @override
-  String get healthOpenSettings => '열기';
-
-  @override
   String hrMaxShort(int bpm) {
     return '최대 $bpm';
   }
@@ -6064,15 +5031,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String notifMeasureBody(int n) {
     return '지난번 이후 $n일. 같은 부위, 같은 시간대에.';
   }
-
-  @override
-  String get healthLinkWrite => '운동 저장';
-
-  @override
-  String get healthLinkWriteHint => '끝낸 운동을 시간과 종류와 함께 Health Connect로 보내 다른 앱에서도 반영돼요. 최근 30일도 보내요.';
-
-  @override
-  String get healthWorkoutTitle => '운동';
 
   @override
   String get circuits => '타이머 서킷';
@@ -6175,26 +5133,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get circuitUpNext => '이제';
-
-  @override
-  String get foodGroupNew => '새 카테고리';
-
-  @override
-  String get foodGroupHint => '간편식, 냉동…';
-
-  @override
-  String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '음식 $n개', zero: '아직 음식이 없어요');
-    return '$_temp0';
-  }
-
-  @override
-  String foodGroupDeleteTitle(String name) {
-    return '$name을(를) 삭제할까요?';
-  }
-
-  @override
-  String get foodGroupDeleteBody => '음식은 남아요. 이 카테고리만 없어져요.';
 
   @override
   String onbHello(String name) {
@@ -6379,12 +5317,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportBody => '몸과 회복';
 
   @override
-  String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '영양 · $n일 평균');
-    return '$_temp0';
-  }
-
-  @override
   String reportRecordsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '새 기록 $n개');
     return '$_temp0';
@@ -6394,11 +5326,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String reportLiftsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n개');
     return '$_temp0';
-  }
-
-  @override
-  String reportFoodLine(String kcal, int protein, int days) {
-    return '하루 $kcal, 단백질 $protein g · $days일 기록';
   }
 
   @override
@@ -6417,146 +5344,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportSessionDetails => '세션 상세';
 
   @override
-  String get reportShareCsvBoth => 'CSV 내보내기 (운동과 영양)';
-
-  @override
-  String fastMinutes(int n) {
-    return '$n분';
-  }
-
-  @override
-  String fastHours(int n) {
-    return '$n시간';
-  }
-
-  @override
-  String fastHoursMinutes(int h, int m) {
-    return '$h시간 $m분';
-  }
-
-  @override
-  String get fastTracker => '간헐적 단식';
-
-  @override
-  String fastTitle(int fast, int eat) {
-    return '단식 $fast:$eat';
-  }
-
-  @override
-  String get fastOptions => '단식 옵션';
-
-  @override
-  String get fastWindowOpen => '식사 시간이에요';
-
-  @override
-  String get fastLeft => '남음';
-
-  @override
-  String get fastDoneLabel => '목표 달성';
-
-  @override
-  String get fastIdle => '마지막 식사 후에 시작하세요';
-
-  @override
-  String fastLast(String time) {
-    return '지난 단식: $time';
-  }
-
-  @override
-  String fastStreak(int n) {
-    return '$n회 연속';
-  }
-
-  @override
-  String fastReached(String time) {
-    return '목표보다 $time 더';
-  }
-
-  @override
-  String fastEndsAt(String time) {
-    return '$time에 끝나요';
-  }
-
-  @override
-  String fastSince(String time) {
-    return '$time부터';
-  }
-
-  @override
-  String get fastStartedAt => '단식을 언제 시작했나요?';
-
-  @override
-  String get fastStart => '단식 시작';
-
-  @override
-  String fastFromMeal(String time) {
-    return '$time부터';
-  }
-
-  @override
-  String get fastEnd => '단식 끝내기';
-
-  @override
-  String get fastCancel => '이 단식 취소';
-
-  @override
-  String get fastPlan => '단식 플랜';
-
-  @override
-  String get fastPlanHint => '단식 시간 : 식사 시간';
-
-  @override
-  String get fastThisWeek => '최근 7일';
-
-  @override
-  String get fastCount => '단식';
-
-  @override
-  String get fastReachedCount => '달성';
-
-  @override
-  String get fastAverage => '평균';
-
-  @override
-  String get fastHistory => '최근 단식';
-
-  @override
-  String get notifFastLiveChannel => '단식 중';
-
-  @override
-  String get notifFastLiveChannelWhy => '단식하는 동안 조용한 카운트다운.';
-
-  @override
-  String get notifFastChannel => '단식';
-
-  @override
-  String get notifFastChannelWhy => '단식이 끝나면 알려 줘요.';
-
-  @override
-  String get notifFastLiveTitle => '단식 중';
-
-  @override
-  String notifFastLiveBody(String time) {
-    return '$time에 식사 시간이 시작돼요';
-  }
-
-  @override
-  String get notifFastDoneTitle => '단식 완료';
-
-  @override
-  String notifFastDoneBody(int n) {
-    return '$n시간. 이제 식사 시간이에요.';
-  }
-
-  @override
   String get newExerciseHint => '이름만 있으면 돼요. 나머지는 나중에 추가해도 돼요.';
-
-  @override
-  String get supportThanksTitle => '함께해 줘서 고마워요 🤍';
-
-  @override
-  String get supportThanksBody =>
-      'TREN은 앞으로도 계속 무료예요. 광고도, 숨겨진 것도 없어요.\n\n운동에 도움이 된다면 커피 한 잔 사 주시면 하루가 즐거워져요 ☕\n어렵다면 괜찮아요. GitHub 별 하나도 충분히 기뻐요 ⭐';
 
   @override
   String get perfSetting => '성능';
@@ -6845,12 +5633,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recapWatermark => '무료 운동 기록';
 
   @override
-  String get recapTickSteps => '걸음';
-
-  @override
-  String get recapTickFood => '식단';
-
-  @override
   String get recapCardioKicker => '유산소';
 
   @override
@@ -6869,25 +5651,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String recapCardioTop(String name) {
     return '자주 한 운동: $name';
   }
-
-  @override
-  String get recapStepsKicker => '걸은 걸음';
-
-  @override
-  String get recapStepsWord => '걸음';
-
-  @override
-  String recapStepsAvg(String value) {
-    return '하루 평균 $value';
-  }
-
-  @override
-  String recapStepsBest(String value, String date) {
-    return '최고의 날: $date, $value';
-  }
-
-  @override
-  String get recapFoodKicker => '나의 접시';
 
   @override
   String get recapLiftRest => '그 뒤를 이어';
@@ -6977,35 +5740,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String recapFoodProtein(int goal) {
-    return '하루 단백질 · 목표 $goal g';
-  }
-
-  @override
-  String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일 접시에');
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodProteinLabel => '단백질 · g/일';
-
-  @override
-  String get recapFoodGoalDays => '목표 달성';
-
-  @override
-  String get recapFoodWaterLabel => '물/일';
-
-  @override
-  String recapFoodTimes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일');
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodStarKicker => '이달의 음식';
-
-  @override
   String get onbSpeedTitle => '부드럽게 돌아가게';
 
   @override
@@ -7034,9 +5768,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notifSoundTrain => '운동';
-
-  @override
-  String get notifSoundFood => '식사, 보충제, 단식';
 
   @override
   String get notifSoundOther => '사진과 신체 치수';
@@ -7106,45 +5837,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noteFolderDeleteBody => '메모는 남아요. 폴더에서 빠지기만 해요.';
 
   @override
-  String get foodArchivedToast => '음식을 보관했어요';
-
-  @override
   String get planArchivedToast => '플랜을 보관했어요';
-
-  @override
-  String get suppArchivedToast => '보충제를 보관했어요';
-
-  @override
-  String get voiceSetting => '운동 음성';
-
-  @override
-  String get voiceSettingHint => '휴대폰 음성으로 다음 세트를 알려 주고 휴식 끝을 카운트다운해요';
-
-  @override
-  String get voiceHello => '음성 켜짐';
-
-  @override
-  String voiceRest(String time) {
-    return '휴식 $time.';
-  }
-
-  @override
-  String voiceNext(String name, String load) {
-    return '다음: $name, $load.';
-  }
-
-  @override
-  String voiceLoad(int reps, String weight) {
-    return '$weight으로 $reps회';
-  }
-
-  @override
-  String voiceReps(int reps) {
-    return '$reps회';
-  }
-
-  @override
-  String get voiceGo => '가 볼까요!';
 
   @override
   String get deloadSetting => '디로드 주간';
@@ -7185,100 +5878,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deloadSkip => '평소대로 운동';
 
   @override
-  String get voiceSheetTitle => '음성은 이렇게 작동해요';
-
-  @override
-  String get voicePointRest => '세트를 체크하면 휴식 시간과 다음에 할 일을 알려 줘요.';
-
-  @override
-  String get voicePointCount => '휴식이 끝날 때 3, 2, 1을 세고 다시 불러 줘요.';
-
-  @override
-  String get voicePointPhone => '휴대폰 음성을 쓰고 음악 위에 재생돼요.';
-
-  @override
-  String get voiceTry => '음성 들어 보기';
-
-  @override
-  String get voiceNoEngine => '휴대폰에 켜진 음성 엔진이 없어요.';
-
-  @override
-  String get voiceNoLang => '사용 언어의 음성이 없어요. 휴대폰 음성 설정에서 내려받으세요.';
-
-  @override
-  String get voiceOpenSettings => '음성 설정';
-
-  @override
-  String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count분');
-    return '$_temp0';
-  }
-
-  @override
-  String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count초');
-    return '$_temp0';
-  }
-
-  @override
-  String get voiceAnd => '';
-
-  @override
   String get repRecordsTitle => '반복 횟수별 최고 무게';
-
-  @override
-  String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '캡슐');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '정');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '스쿱');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '방울');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '회분');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppUnitIu => 'IU';
-
-  @override
-  String get suppLeft => '남은 양';
-
-  @override
-  String get suppLeftHint => '선택 사항';
-
-  @override
-  String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일분 남음');
-    return '$_temp0';
-  }
-
-  @override
-  String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppRanOut => '다 떨어짐';
 
   @override
   String get lightSession => '가벼운 세션';
@@ -7322,168 +5922,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groupMoveDown => '그룹을 아래로';
 
   @override
-  String get mealAiRow => 'AI에게 묻기';
-
-  @override
-  String get mealAiRowHint => '요청을 복사하고 답을 붙여 넣기';
-
-  @override
-  String get mealAiTitle => 'AI로 식사 짜기';
-
-  @override
-  String get mealAiSubtitle => '어떤 챗봇과도 쓸 수 있어요. 앱은 오프라인 그대로예요.';
-
-  @override
-  String get mealAiStepAsk => '묻기';
-
-  @override
-  String get mealAiStepPaste => '붙여 넣기';
-
-  @override
-  String get mealAiWholeDay => '하루 전체';
-
-  @override
-  String get mealAiTarget => '목표';
-
-  @override
-  String mealAiLeft(String kcal, int protein) {
-    return '오늘 $kcal와 단백질 $protein g이 남았어요';
-  }
-
-  @override
-  String get mealAiStyle => '내 취향';
-
-  @override
-  String get mealAiTagProtein => '고단백';
-
-  @override
-  String get mealAiTagVeggie => '채식';
-
-  @override
-  String get mealAiTagVegan => '비건';
-
-  @override
-  String get mealAiTagNoGluten => '글루텐 프리';
-
-  @override
-  String get mealAiTagNoLactose => '유당 프리';
-
-  @override
-  String get mealAiTagQuick => '빠르게';
-
-  @override
-  String get mealAiTagNoCook => '조리 없이';
-
-  @override
-  String get mealAiTagCheap => '알뜰하게';
-
-  @override
-  String get mealAiNotesHint => '집에 있는 것… 싫어하는 것… 알레르기…';
-
-  @override
-  String get mealAiOptions => '선택지';
-
-  @override
-  String get mealAiCopy => '요청 복사';
-
-  @override
-  String get mealAiCopied => '요청을 복사했어요';
-
-  @override
-  String get mealAiCopiedHint => 'AI에 붙여 넣고 답을 가지고 여기로 돌아오세요';
-
-  @override
-  String get mealAiShowText => '요청 보기';
-
-  @override
-  String get mealAiHideText => '요청 숨기기';
-
-  @override
-  String get mealAiPasteHint => 'AI의 답을 여기에 붙여 넣으세요';
-
-  @override
-  String get mealAiReview => '답 확인';
-
-  @override
-  String get mealAiUnreadable => '그 글에서 음식을 찾지 못했어요';
-
-  @override
-  String get mealAiUnreadableHint => '요청의 형식대로 JSON만, 코드 블록 하나에 담아 보내 달라고 AI에게 부탁하세요.';
-
-  @override
-  String get mealAiCopyFix => '그 문장 복사';
-
-  @override
-  String mealAiOption(int n) {
-    return '선택지 $n';
-  }
-
-  @override
-  String mealAiAddTo(String meal) {
-    return '$meal에 추가';
-  }
-
-  @override
-  String get mealAiAddDay => '오늘에 추가';
-
-  @override
-  String get mealAiAddPick => '추가';
-
-  @override
-  String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '음식 $n개를 추가했어요');
-    return '$_temp0';
-  }
-
-  @override
-  String get mealAiSaveRecipe => '레시피로 저장';
-
-  @override
-  String get mealAiSavePlan => '플랜으로 저장';
-
-  @override
-  String get mealAiRecipeSaved => '레시피를 저장했어요';
-
-  @override
-  String get mealAiPlanSaved => '플랜을 저장했어요';
-
-  @override
-  String get mealAiFlagEstimated => 'AI 추정치';
-
-  @override
-  String get mealAiFlagAdjusted => '영양소에 맞게 칼로리를 고쳤어요';
-
-  @override
-  String get mealAiFlagDoubtful => '수치가 맞지 않아요, 확인하세요';
-
-  @override
-  String get mealAiFlagNoValues => '영양 정보 없음';
-
-  @override
-  String get mealAiFlagNoAmount => '양이 없음';
-
-  @override
-  String get mealAiTruncated => '답이 잘린 것 같아요. 온전한 음식만 남겼어요.';
-
-  @override
-  String get mealAiAmount => '양';
-
-  @override
-  String mealAiTargetLine(String kcal) {
-    return '목표 $kcal';
-  }
-
-  @override
-  String get mealAiNothingChosen => '음식을 하나 이상 켜세요';
-
-  @override
   String get cholesterolLabel => '콜레스테롤';
-
-  @override
-  String get mealAiFlagMatched => '저장한 음식과 같아요';
-
-  @override
-  String get mealAiNotSame => '같지 않아요';
 
   @override
   String get homeOrderRow => '섹션 순서';
@@ -7540,9 +5979,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get changeRestHint => '마지막 세트 후, 다음 운동 전';
 
   @override
-  String get notifSuppTake => '먹었어요';
-
-  @override
   String get sideRest => '좌우 사이 휴식';
 
   @override
@@ -7564,170 +6000,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gfxRestart => '다시 시작';
 
   @override
-  String get webSynced => '다른 기기의 변경 사항으로 업데이트했어요';
-
-  @override
-  String get webSyncedPhone => '휴대폰의 변경 사항이 들어왔어요';
-
-  @override
-  String get webWelcomeBlurb => '모든 게 내 서버에 남아요. 계정도, 클라우드도, 결제도 없어요.';
-
-  @override
-  String get webOwnServer => '내 서버, 내 규칙';
-
-  @override
-  String get webOwnServerWhy => '계정도 제3자 클라우드도 없어요. 데이터는 직접 돌리는 곳에 있어요.';
-
-  @override
-  String get webServerSaved => '내 서버에 저장됨';
-
-  @override
-  String get webServerOffline => '서버에 연결할 수 없어요';
-
-  @override
-  String get webServerLocal => '이 브라우저에 저장됨';
-
-  @override
-  String get webServerTitle => '내 서버';
-
-  @override
-  String webPhoneLast(String date) {
-    return '휴대폰에서 온 마지막 사본: $date';
-  }
-
-  @override
-  String get webPhoneNone => '아직 휴대폰에서 온 사본이 없어요';
-
-  @override
-  String get webPhoneScan => '휴대폰에서 가져오기';
-
-  @override
-  String get webPhoneExport => '휴대폰으로 보내기';
-
-  @override
-  String get webPhoneExportDone => '공유 폴더에 두었어요. 동기화할 때 휴대폰이 가져가요';
-
-  @override
-  String get webPhoneImported => '휴대폰의 변경 사항이 들어왔어요';
-
-  @override
-  String get webPhoneNothing => '휴대폰에서 새로 온 게 없어요';
-
-  @override
-  String get webPhoneHow =>
-      '휴대폰에서 Syncthing으로 동기화하는 폴더에 자동 백업을 켜세요. 서버와 휴대폰이 서로의 변경 사항을 알아서 가져가고, 합칠 때 아무것도 지우지 않아요.';
-
-  @override
-  String get webPhoneGuide => '설정 방법';
-
-  @override
-  String get webSignOut => '로그아웃';
-
-  @override
-  String get wearSyncTitle => '휴대폰';
-
-  @override
-  String get wearSyncNever => '아직 동기화하지 않음';
-
-  @override
-  String wearSyncLast(String when) {
-    return '$when 동기화됨';
-  }
-
-  @override
-  String wearSyncWaiting(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n개가 휴대폰으로 보내기를 기다리는 중');
-    return '$_temp0';
-  }
-
-  @override
-  String get wearSyncNow => '지금 동기화';
-
-  @override
-  String get wearSyncHow => '휴대폰에서 설정 › Wear OS 워치를 켜고 두 기기에서 TREN을 여세요.';
-
-  @override
   String get routinesOrder => '루틴 순서 바꾸기';
 
   @override
   String get routinesOrderHint => '끌어서 표시 순서를 바꾸세요.';
 
   @override
-  String get webPhoneOff => '이 서버에서는 휴대폰 동기화가 꺼져 있어요';
-
-  @override
   String get toolGroupBody => '신체';
-
-  @override
-  String get toolNameProtein => '단백질';
-
-  @override
-  String get toolTitleProtein => '하루 단백질';
-
-  @override
-  String get toolDescProtein => '하루 단백질 섭취량';
-
-  @override
-  String get toolHintProtein => '하루 그램 수, 식사에 나눠서';
-
-  @override
-  String get proteinGoalLabel => '목표';
-
-  @override
-  String get proteinExplain =>
-      '운동하는 사람에 대해 대부분의 연구가 동의하는 범위를 기준으로 해요. 체중을 줄일 때는 근육을 지키려고 더 많이. 넘겨도 안전하지만 더 얻는 건 적어요.';
-
-  @override
-  String get toolNameWater => '물';
-
-  @override
-  String get toolTitleWater => '하루 물';
-
-  @override
-  String get toolDescWater => '하루에 마실 양';
-
-  @override
-  String get toolHintWater => '하루 리터 수, 음식 포함';
-
-  @override
-  String get waterTrainingLabel => '하루 운동 시간';
-
-  @override
-  String get waterExplain => '체중 1 kg당 약 35 ml, 여기에 운동 1분마다 조금씩 더. 더운 날엔 더 마시세요.';
-
-  @override
-  String get autoBackupSync => '지금 동기화';
-
-  @override
-  String get autoBackupMerged => '다른 기기의 변경 사항이 들어왔어요';
-
-  @override
-  String get autoBackupSyncHint => '이 폴더를 Syncthing으로 공유하면 각 기기가 다른 기기가 남긴 것을 가져가요. 합칠 때 아무것도 지우지 않아요.';
-
-  @override
-  String get webPhoneFolder => '공유 폴더';
-
-  @override
-  String get webPhoneFolderHow => '서버를 설치할 때 정해져요. 바꾸려면 서버의 .env 파일에 TREN_SYNC를 지정하고 다시 시작하세요.';
-
-  @override
-  String get webPhoneOffHow => '켜려면 서버의 .env 파일에서 TREN_SYNC=off를 지우고 다시 시작하세요.';
-
-  @override
-  String webPhoneDevices(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '휴대폰 $n대 동기화됨',
-      zero: '아직 동기화한 휴대폰이 없어요',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String webPhoneError(String error) {
-    return '폴더를 읽지 못했어요: $error';
-  }
 
   @override
   String get duplicateExercise => '복제';
@@ -7736,72 +6015,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String exerciseCopyName(String name) {
     return '$name (사본)';
   }
-
-  @override
-  String get foodAiRow => 'Fill in with an AI';
-
-  @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
-
-  @override
-  String get foodAiTitle => 'Food with AI';
-
-  @override
-  String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
-
-  @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
-
-  @override
-  String get foodAiFill => 'Fill in the food';
-
-  @override
-  String get foodAiFilled => 'Food filled in';
-
-  @override
-  String get foodAiFilledHint => 'Check the values before saving';
-
-  @override
-  String get fastAdd => 'Add a past fast';
-
-  @override
-  String get fastAddTitle => 'Add a fast';
-
-  @override
-  String get fastEditTitle => 'Edit fast';
-
-  @override
-  String get fastStartRow => 'Start';
-
-  @override
-  String get fastEndRow => 'End';
-
-  @override
-  String get fastEndedAt => 'When did you end it?';
-
-  @override
-  String fastLasted(String time) {
-    return 'Lasted $time';
-  }
-
-  @override
-  String get fastErrFuture => 'The end can\'t be later than now';
-
-  @override
-  String get fastErrOrder => 'The end has to come after the start';
-
-  @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
-
-  @override
-  String get fastErrOverlap => 'It overlaps another fast';
-
-  @override
-  String get fastSaved => 'Fast saved';
-
-  @override
-  String get fastAdjust => 'Adjust';
 
   @override
   String get keepCounting => '계속 세기';
@@ -7929,11 +6142,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get helpFastQ => '단식 종료를 깜빡했어요';
 
   @override
-  String helpFastA(String adjust) {
-    return '종료한 뒤 알림의 “$adjust”을 탭하거나, 단식 시트에서 그 단식을 탭해 시간을 바꾸세요.';
-  }
-
-  @override
   String get helpGo => '보여 줘';
 
   @override
@@ -7969,14 +6177,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get helpStepsQ => '걸음 수가 왜 안 보이나요?';
-
-  @override
-  String helpStepsA(String row, String section) {
-    return '걸음 수는 Android 14 이상에 들어 있는 Health Connect에서 읽어요. 더 오래된 휴대폰에는 없어요. 있다면 설정 › $section에서 “$row”을 켜세요.';
-  }
-
-  @override
   String get helpNfcQ => '휴대폰을 대서 운동을 시작할 수 있나요?';
 
   @override
@@ -7985,114 +6185,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get helpCleanQ => '영양 화면을 더 깔끔하게 하려면?';
-
-  @override
-  String helpCleanA(String button) {
-    return '영양에서 위쪽 슬라이더 버튼(“$button”)을 탭하고 기록하지 않는 항목을 끄세요.';
-  }
-
-  @override
   String alsoWorksMuscles(String muscles) {
     return '$muscles도 운동';
   }
-
-  @override
-  String get wearSyncAllow => '블루투스 허용';
-
-  @override
-  String get wearSyncSearching => '휴대폰을 찾는 중…';
-
-  @override
-  String get wearSyncNotFound => '휴대폰을 찾을 수 없음';
-
-  @override
-  String get wearSyncBluetoothOff => '블루투스가 꺼져 있음';
-
-  @override
-  String get watchRow => 'Wear OS 워치';
-
-  @override
-  String get watchTitle => 'Wear OS 워치';
-
-  @override
-  String get watchSubtitle => '루틴은 손목에, 운동 기록은 다시 휴대폰으로';
-
-  @override
-  String get watchPoint1 => '워치에 TREN 설치';
-
-  @override
-  String get watchPoint1Body => '휴대폰과 같은 앱이에요. 탭해서 설치 안내를 보세요.';
-
-  @override
-  String get watchPoint2 => '두 기기에서 TREN 열기';
-
-  @override
-  String get watchPoint2Body => '휴대폰과 워치를 이미 잇는 블루투스로 알아서 동기화돼요. 인터넷은 필요 없어요.';
-
-  @override
-  String get watchPoint3 => '워치로 운동하기';
-
-  @override
-  String get watchPoint3Body => '워치에서 한 운동은 다음에 둘 다 열려 있을 때 휴대폰으로 와요.';
-
-  @override
-  String get watchUse => '워치와 동기화';
-
-  @override
-  String get watchUseHint => '워치가 있을 때만. 블루투스 권한을 요청해요';
-
-  @override
-  String get watchTurnOnBluetooth => '블루투스 켜기';
-
-  @override
-  String get watchSyncNow => '지금 동기화';
-
-  @override
-  String get watchSearching => '워치를 찾는 중…';
-
-  @override
-  String get watchSearchingHint => '아직이라면 워치에서 TREN을 여세요.';
-
-  @override
-  String get watchBluetoothOff => '블루투스가 꺼져 있어요.';
-
-  @override
-  String get watchNotFound => '워치를 찾을 수 없어요. 워치에서 TREN을 열고 다시 시도하세요.';
-
-  @override
-  String get watchNever => '아직 동기화하지 않았어요.';
-
-  @override
-  String watchLast(String when) {
-    return '$when 동기화됨.';
-  }
-
-  @override
-  String watchLastWith(String name, String when) {
-    return '$name와 $when 동기화됨.';
-  }
-
-  @override
-  String get watchTip => '베타: 아직 모든 워치에서 시험하지 않았어요. 안 되면 GitHub에 알려 주세요.';
-
-  @override
-  String get mineralsTracker => 'Iron and potassium';
 
   @override
   String get ironLabel => 'Iron';
 
   @override
   String get potassiumLabel => 'Potassium';
-
-  @override
-  String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
-  }
-
-  @override
-  String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
 
   @override
   String get qsRow => '빠른 설정 타일';
@@ -8310,19 +6411,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get breathDone => 'Done';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
-
-  @override
-  String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
-
-  @override
-  String get mealAiCutOff => 'The answer got cut off';
-
-  @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
-
-  @override
   String get recoveryGoal => 'Goal';
 
   @override
@@ -8466,12 +6554,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get healthAddReading => 'Add a reading';
-
-  @override
-  String get healthFromYours => 'From Health Connect and your own readings · last 30 days';
-
-  @override
   String get reportKindSummary => 'Summary';
 
   @override
@@ -8484,34 +6566,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportKindTrainingHint => 'For your coach: every workout with its sets, RPE and notes';
 
   @override
-  String get reportKindNutrition => 'Nutrition';
-
-  @override
-  String get reportKindNutritionHint => 'For your nutritionist: goals, daily totals and every meal';
-
-  @override
   String get reportKindFull => 'Everything';
 
   @override
-  String get reportKindFullHint => 'Training, nutrition, body and health, day by day';
-
-  @override
-  String get reportKindFullNoFoodHint => 'Training, body and health, day by day';
+  String get reportKindFullHint => 'Training, body measurements and daily activity, day by day.';
 
   @override
   String get reportKickerTraining => 'DETAILED TRAINING REPORT';
-
-  @override
-  String get reportKickerNutrition => 'NUTRITION REPORT';
 
   @override
   String get reportKickerFull => 'COMPLETE REPORT';
 
   @override
   String get reportWorkoutLog => 'Workout log';
-
-  @override
-  String get reportFoodLog => 'Food log';
 
   @override
   String get reportDayByDay => 'Day by day';
@@ -8521,12 +6588,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reportGoalsRest => 'Goal on rest days';
-
-  @override
-  String get reportKcalOnTarget => 'Days within 10 % of the calorie goal';
-
-  @override
-  String get reportProteinMet => 'Days reaching the protein goal';
 
   @override
   String get reportDailyTotals => 'Daily totals';
@@ -8541,12 +6602,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reportHealthAvg => 'Health · daily average';
-
-  @override
-  String get reportBodyHealth => 'Body and health';
-
-  @override
   String get reportCopyMarkdown => 'Copy as Markdown';
 
   @override
@@ -8555,17 +6610,20 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get nutritionCopyDay => 'Copy the day';
+  String get seeAll => 'See all';
 
   @override
-  String get nutritionCopyFood => 'Food only';
+  String get developedByAnadi => '개발자: 아나디 라토르';
 
   @override
-  String get nutritionCopyFoodHint => 'Meals, foods, calories and macros';
+  String get githubProfileLabel => 'GitHub · github.com/Te4Kettle';
 
   @override
-  String get nutritionCopyAll => 'The whole day';
+  String get aboutTren => 'TREN 정보';
 
   @override
-  String get nutritionCopyAllHint => 'Also your workout, weight and health data';
+  String get openSourceAttribution => '오픈 소스 저작자 표시';
+
+  @override
+  String get basedOnGymManeByInlitX => 'Based on GymMane by InlitX';
 }

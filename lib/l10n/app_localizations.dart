@@ -95,17 +95,14 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -679,30 +676,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your week\'s plan, day by day'**
   String get widgetHintWeek;
-
-  /// No description provided for @supportHintBug.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell me what broke, on GitHub'**
-  String get supportHintBug;
-
-  /// No description provided for @supportHintFeature.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggest an idea for the app'**
-  String get supportHintFeature;
-
-  /// No description provided for @supportHintStar.
-  ///
-  /// In en, this message translates to:
-  /// **'Helps more people find it'**
-  String get supportHintStar;
-
-  /// No description provided for @supportHintCoffee.
-  ///
-  /// In en, this message translates to:
-  /// **'Supports development. Free and with no ads'**
-  String get supportHintCoffee;
 
   /// No description provided for @bodyweightNoteHint.
   ///
@@ -1310,12 +1283,6 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get homeCardFocus;
 
-  /// No description provided for @homeCardSteps.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps'**
-  String get homeCardSteps;
-
   /// No description provided for @homeCardWeek.
   ///
   /// In en, this message translates to:
@@ -1375,24 +1342,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Screens appear without sliding in'**
   String get calmMotionHint;
-
-  /// No description provided for @dishArchive.
-  ///
-  /// In en, this message translates to:
-  /// **'Archive'**
-  String get dishArchive;
-
-  /// No description provided for @dishUnarchive.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore'**
-  String get dishUnarchive;
-
-  /// No description provided for @dishArchivedToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Dish archived'**
-  String get dishArchivedToast;
 
   /// No description provided for @filterShowLabel.
   ///
@@ -2354,36 +2303,6 @@ abstract class AppLocalizations {
   /// **'All data deleted'**
   String get resetDone;
 
-  /// No description provided for @support.
-  ///
-  /// In en, this message translates to:
-  /// **'SUPPORT'**
-  String get support;
-
-  /// No description provided for @reportBug.
-  ///
-  /// In en, this message translates to:
-  /// **'Report a bug'**
-  String get reportBug;
-
-  /// No description provided for @requestFeature.
-  ///
-  /// In en, this message translates to:
-  /// **'Request a feature'**
-  String get requestFeature;
-
-  /// No description provided for @starOnGithub.
-  ///
-  /// In en, this message translates to:
-  /// **'Star on GitHub'**
-  String get starOnGithub;
-
-  /// No description provided for @buyCoffee.
-  ///
-  /// In en, this message translates to:
-  /// **'Buy me a coffee'**
-  String get buyCoffee;
-
   /// No description provided for @cantOpenLink.
   ///
   /// In en, this message translates to:
@@ -2573,13 +2492,13 @@ abstract class AppLocalizations {
   /// No description provided for @bgDots.
   ///
   /// In en, this message translates to:
-  /// **'Dots'**
+  /// **'Flow'**
   String get bgDots;
 
   /// No description provided for @bgGrid.
   ///
   /// In en, this message translates to:
-  /// **'Grid'**
+  /// **'Contours'**
   String get bgGrid;
 
   /// No description provided for @exportCsv.
@@ -2672,12 +2591,6 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{Imported {n} session} other{Imported {n} sessions}}'**
   String importDone(int n);
 
-  /// No description provided for @aboutTREN.
-  ///
-  /// In en, this message translates to:
-  /// **'About TREN'**
-  String get aboutTREN;
-
   /// No description provided for @yourProfile.
   ///
   /// In en, this message translates to:
@@ -2707,24 +2620,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SEX'**
   String get sexLabel;
-
-  /// No description provided for @macroProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'PROTEIN'**
-  String get macroProtein;
-
-  /// No description provided for @macroCarbs.
-  ///
-  /// In en, this message translates to:
-  /// **'CARBS'**
-  String get macroCarbs;
-
-  /// No description provided for @macroFat.
-  ///
-  /// In en, this message translates to:
-  /// **'FAT'**
-  String get macroFat;
 
   /// No description provided for @male.
   ///
@@ -5756,78 +5651,6 @@ abstract class AppLocalizations {
   /// **'Volume, sets and PRs of the week'**
   String get homeWeekStatsHint;
 
-  /// No description provided for @stepsSetting.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps from Health Connect'**
-  String get stepsSetting;
-
-  /// No description provided for @stepsSettingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s steps on Home'**
-  String get stepsSettingHint;
-
-  /// No description provided for @stepsToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps today'**
-  String get stepsToday;
-
-  /// No description provided for @stepsOfGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'of {goal}'**
-  String stepsOfGoal(String goal);
-
-  /// No description provided for @stepsTodayCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} steps today'**
-  String stepsTodayCount(String count);
-
-  /// No description provided for @stepsGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily step goal'**
-  String get stepsGoal;
-
-  /// No description provided for @stepsNoAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'No access to your steps'**
-  String get stepsNoAccess;
-
-  /// No description provided for @stepsGrant.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to allow it in Health Connect'**
-  String get stepsGrant;
-
-  /// No description provided for @stepsInfoRead.
-  ///
-  /// In en, this message translates to:
-  /// **'It only reads your step count. It never reads anything else or writes to Health Connect.'**
-  String get stepsInfoRead;
-
-  /// No description provided for @stepsInfoLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'Your steps stay on your phone. TREN never connects to the internet.'**
-  String get stepsInfoLocal;
-
-  /// No description provided for @stepsInfoOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn it off anytime in Settings or in Health Connect.'**
-  String get stepsInfoOff;
-
-  /// No description provided for @stepsManage.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage permission'**
-  String get stepsManage;
-
   /// No description provided for @routineDoneToday.
   ///
   /// In en, this message translates to:
@@ -6397,102 +6220,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rest, progression, warm-up and more'**
   String get exerciseSettingsHint;
-
-  /// No description provided for @appIcon.
-  ///
-  /// In en, this message translates to:
-  /// **'App icon'**
-  String get appIcon;
-
-  /// No description provided for @appIconHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How TREN looks on your home screen'**
-  String get appIconHint;
-
-  /// No description provided for @appIconColors.
-  ///
-  /// In en, this message translates to:
-  /// **'Colors'**
-  String get appIconColors;
-
-  /// No description provided for @appIconDesigns.
-  ///
-  /// In en, this message translates to:
-  /// **'Designs'**
-  String get appIconDesigns;
-
-  /// No description provided for @appIconNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Your home screen may take a few seconds to show the change.'**
-  String get appIconNote;
-
-  /// No description provided for @appIconDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Original'**
-  String get appIconDefault;
-
-  /// No description provided for @appIconLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get appIconLight;
-
-  /// No description provided for @appIconSand.
-  ///
-  /// In en, this message translates to:
-  /// **'Sand'**
-  String get appIconSand;
-
-  /// No description provided for @appIconGraphite.
-  ///
-  /// In en, this message translates to:
-  /// **'Graphite'**
-  String get appIconGraphite;
-
-  /// No description provided for @appIconSage.
-  ///
-  /// In en, this message translates to:
-  /// **'Sage'**
-  String get appIconSage;
-
-  /// No description provided for @appIconNight.
-  ///
-  /// In en, this message translates to:
-  /// **'Night'**
-  String get appIconNight;
-
-  /// No description provided for @appIconMaterial.
-  ///
-  /// In en, this message translates to:
-  /// **'Material'**
-  String get appIconMaterial;
-
-  /// No description provided for @appIconMedal.
-  ///
-  /// In en, this message translates to:
-  /// **'Medal'**
-  String get appIconMedal;
-
-  /// No description provided for @appIconGlass.
-  ///
-  /// In en, this message translates to:
-  /// **'Glass'**
-  String get appIconGlass;
-
-  /// No description provided for @appIconStopwatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Stopwatch'**
-  String get appIconStopwatch;
-
-  /// No description provided for @appIconMarble.
-  ///
-  /// In en, this message translates to:
-  /// **'Marble'**
-  String get appIconMarble;
 
   /// No description provided for @nfcRow.
   ///
@@ -7088,173 +6815,11 @@ abstract class AppLocalizations {
   /// **'History merged'**
   String get mergedToast;
 
-  /// No description provided for @nutrition.
-  ///
-  /// In en, this message translates to:
-  /// **'Nutrition'**
-  String get nutrition;
-
-  /// No description provided for @nutritionHomeEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Water, protein and calories'**
-  String get nutritionHomeEmpty;
-
-  /// No description provided for @nutritionHomeDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'{energy} · {protein} g protein'**
-  String nutritionHomeDetail(String energy, int protein);
-
-  /// No description provided for @nutritionToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get nutritionToday;
-
-  /// No description provided for @nutritionYesterday.
-  ///
-  /// In en, this message translates to:
-  /// **'Yesterday'**
-  String get nutritionYesterday;
-
-  /// No description provided for @nutritionGoals.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily goals'**
-  String get nutritionGoals;
-
-  /// No description provided for @kcalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'CALORIES'**
-  String get kcalLabel;
-
-  /// No description provided for @kcalOver.
-  ///
-  /// In en, this message translates to:
-  /// **'over'**
-  String get kcalOver;
-
-  /// No description provided for @waterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'WATER'**
-  String get waterLabel;
-
-  /// No description provided for @waterDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Goal reached'**
-  String get waterDone;
-
-  /// No description provided for @waterCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Other amount'**
-  String get waterCustom;
-
   /// No description provided for @glassSize.
   ///
   /// In en, this message translates to:
   /// **'Glass size'**
   String get glassSize;
-
-  /// No description provided for @supplementsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'SUPPLEMENTS'**
-  String get supplementsLabel;
-
-  /// No description provided for @supplementsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap one to add it, or + for your own.'**
-  String get supplementsEmpty;
-
-  /// No description provided for @addSupplement.
-  ///
-  /// In en, this message translates to:
-  /// **'New supplement'**
-  String get addSupplement;
-
-  /// No description provided for @supplementNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Creatine, vitamin D…'**
-  String get supplementNameHint;
-
-  /// No description provided for @removeSupplementTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {name}?'**
-  String removeSupplementTitle(String name);
-
-  /// No description provided for @removeSupplementBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The days you marked it as taken go with it.'**
-  String get removeSupplementBody;
-
-  /// No description provided for @suppCreatine.
-  ///
-  /// In en, this message translates to:
-  /// **'Creatine'**
-  String get suppCreatine;
-
-  /// No description provided for @suppVitaminD.
-  ///
-  /// In en, this message translates to:
-  /// **'Vitamin D'**
-  String get suppVitaminD;
-
-  /// No description provided for @suppOmega3.
-  ///
-  /// In en, this message translates to:
-  /// **'Omega-3'**
-  String get suppOmega3;
-
-  /// No description provided for @suppMagnesium.
-  ///
-  /// In en, this message translates to:
-  /// **'Magnesium'**
-  String get suppMagnesium;
-
-  /// No description provided for @suppMultivitamin.
-  ///
-  /// In en, this message translates to:
-  /// **'Multivitamin'**
-  String get suppMultivitamin;
-
-  /// No description provided for @suppCaffeine.
-  ///
-  /// In en, this message translates to:
-  /// **'Caffeine'**
-  String get suppCaffeine;
-
-  /// No description provided for @myFoods.
-  ///
-  /// In en, this message translates to:
-  /// **'My foods'**
-  String get myFoods;
-
-  /// No description provided for @newFood.
-  ///
-  /// In en, this message translates to:
-  /// **'New food'**
-  String get newFood;
-
-  /// No description provided for @editFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit food'**
-  String get editFood;
-
-  /// No description provided for @foodNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Whey protein, oats, bread…'**
-  String get foodNameHint;
 
   /// No description provided for @servingLabel.
   ///
@@ -7280,12 +6845,6 @@ abstract class AppLocalizations {
   /// **'Servings'**
   String get servingsLabel;
 
-  /// No description provided for @foodPhotoHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On a plain background it turns into a sticker.'**
-  String get foodPhotoHint;
-
   /// No description provided for @cutoutWorking.
   ///
   /// In en, this message translates to:
@@ -7304,53 +6863,11 @@ abstract class AppLocalizations {
   /// **'Whole photo'**
   String get cutoutKeep;
 
-  /// No description provided for @deleteFoodTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete {name}?'**
-  String deleteFoodTitle(String name);
-
-  /// No description provided for @deleteFoodBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It leaves your foods. What you already logged stays.'**
-  String get deleteFoodBody;
-
-  /// No description provided for @mealBreakfast.
-  ///
-  /// In en, this message translates to:
-  /// **'Breakfast'**
-  String get mealBreakfast;
-
-  /// No description provided for @mealLunch.
-  ///
-  /// In en, this message translates to:
-  /// **'Lunch'**
-  String get mealLunch;
-
-  /// No description provided for @mealDinner.
-  ///
-  /// In en, this message translates to:
-  /// **'Dinner'**
-  String get mealDinner;
-
-  /// No description provided for @mealSnacks.
-  ///
-  /// In en, this message translates to:
-  /// **'Snacks'**
-  String get mealSnacks;
-
   /// No description provided for @nothingLogged.
   ///
   /// In en, this message translates to:
   /// **'Nothing logged yet.'**
   String get nothingLogged;
-
-  /// No description provided for @addToMeal.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to {meal}'**
-  String addToMeal(String meal);
 
   /// No description provided for @quickAdd.
   ///
@@ -7358,29 +6875,11 @@ abstract class AppLocalizations {
   /// **'Quick add'**
   String get quickAdd;
 
-  /// No description provided for @quickAddHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Just the numbers, without saving a food.'**
-  String get quickAddHint;
-
   /// No description provided for @quickAddName.
   ///
   /// In en, this message translates to:
   /// **'What was it? (optional)'**
   String get quickAddName;
-
-  /// No description provided for @logFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get logFood;
-
-  /// No description provided for @loggedToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to {meal}'**
-  String loggedToast(String meal);
 
   /// No description provided for @entryRemoved.
   ///
@@ -7393,84 +6892,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculate from my profile'**
   String get goalsFromProfile;
-
-  /// No description provided for @goalsFromProfileHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Calories from your profile, 1.8 g of protein and 35 ml of water per kg of bodyweight.'**
-  String get goalsFromProfileHint;
-
-  /// No description provided for @kcalEaten.
-  ///
-  /// In en, this message translates to:
-  /// **'Eaten'**
-  String get kcalEaten;
-
-  /// No description provided for @kcalRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get kcalRemaining;
-
-  /// No description provided for @waterTapHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the glass: + {amount}'**
-  String waterTapHint(String amount);
-
-  /// No description provided for @shakeEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to pick your shake'**
-  String get shakeEmpty;
-
-  /// No description provided for @shakeTapHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap: + {name}'**
-  String shakeTapHint(String name);
-
-  /// No description provided for @shakePick.
-  ///
-  /// In en, this message translates to:
-  /// **'Your shake'**
-  String get shakePick;
-
-  /// No description provided for @shakePickHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the shaker and it gets logged in one go.'**
-  String get shakePickHint;
-
-  /// No description provided for @proteinLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'P'**
-  String get proteinLetter;
-
-  /// No description provided for @carbsLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'C'**
-  String get carbsLetter;
-
-  /// No description provided for @fatLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'F'**
-  String get fatLetter;
-
-  /// No description provided for @addBurnedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Add burned calories'**
-  String get addBurnedLabel;
-
-  /// No description provided for @addBurnedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your goal already counts your usual activity. Turn this on only if you set yourself as sedentary: it adds what each workout burns on top of resting.'**
-  String get addBurnedHint;
 
   /// No description provided for @amountLabel.
   ///
@@ -7490,18 +6911,6 @@ abstract class AppLocalizations {
   /// **'Bodyweight'**
   String get bodyweightLabel;
 
-  /// No description provided for @copiedMealToast.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 food copied} other{{count} foods copied}}'**
-  String copiedMealToast(int count);
-
-  /// No description provided for @deleteSavedMealBody.
-  ///
-  /// In en, this message translates to:
-  /// **'What you already logged stays as it is.'**
-  String get deleteSavedMealBody;
-
   /// No description provided for @fiberLabel.
   ///
   /// In en, this message translates to:
@@ -7520,30 +6929,6 @@ abstract class AppLocalizations {
   /// **'Sodium'**
   String get sodiumLabel;
 
-  /// No description provided for @foodDatabase.
-  ///
-  /// In en, this message translates to:
-  /// **'Food database'**
-  String get foodDatabase;
-
-  /// No description provided for @kcalBurned.
-  ///
-  /// In en, this message translates to:
-  /// **'Burned'**
-  String get kcalBurned;
-
-  /// No description provided for @mealOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal options'**
-  String get mealOptions;
-
-  /// No description provided for @moreNutrients.
-  ///
-  /// In en, this message translates to:
-  /// **'Fiber, sugar and sodium'**
-  String get moreNutrients;
-
   /// No description provided for @ofGoal.
   ///
   /// In en, this message translates to:
@@ -7561,12 +6946,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'per serving'**
   String get perServingShort;
-
-  /// No description provided for @foodCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'CATEGORY'**
-  String get foodCategory;
 
   /// No description provided for @portionUnit.
   ///
@@ -7610,18 +6989,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 glass} other{{count} glasses}}'**
   String portionGlass(int count);
 
-  /// No description provided for @recentFoods.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent'**
-  String get recentFoods;
-
-  /// No description provided for @recipeItems.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 food} other{{count} foods}}'**
-  String recipeItems(int count);
-
   /// No description provided for @renameLabel.
   ///
   /// In en, this message translates to:
@@ -7633,12 +7000,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repeat from'**
   String get repeatFrom;
-
-  /// No description provided for @repeatNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing logged for this meal on other days yet.'**
-  String get repeatNone;
 
   /// No description provided for @restDayGoals.
   ///
@@ -7664,48 +7025,6 @@ abstract class AppLocalizations {
   /// **'Training day'**
   String get trainingDay;
 
-  /// No description provided for @saveAsMeal.
-  ///
-  /// In en, this message translates to:
-  /// **'Save as a meal'**
-  String get saveAsMeal;
-
-  /// No description provided for @savedMealNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. Usual breakfast'**
-  String get savedMealNameHint;
-
-  /// No description provided for @savedMealToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal saved'**
-  String get savedMealToast;
-
-  /// No description provided for @savedMeals.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved meals'**
-  String get savedMeals;
-
-  /// No description provided for @searchFoodsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search foods'**
-  String get searchFoodsHint;
-
-  /// No description provided for @searchFoodsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Search over 500 foods with photos, or add your own.'**
-  String get searchFoodsEmpty;
-
-  /// No description provided for @searchFoodsNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing found for \"{query}\". Create it as your own food.'**
-  String searchFoodsNone(String query);
-
   /// No description provided for @servingWeight.
   ///
   /// In en, this message translates to:
@@ -7717,36 +7036,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This week'**
   String get weekAverage;
-
-  /// No description provided for @weekAvgEnergy.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily average'**
-  String get weekAvgEnergy;
-
-  /// No description provided for @weekAvgProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein per day'**
-  String get weekAvgProtein;
-
-  /// No description provided for @weekEnergyOnTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Calories on target'**
-  String get weekEnergyOnTarget;
-
-  /// No description provided for @weekProteinOnTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein on target'**
-  String get weekProteinOnTarget;
-
-  /// No description provided for @weekProteinAvg.
-  ///
-  /// In en, this message translates to:
-  /// **'{grams} g protein a day'**
-  String weekProteinAvg(int grams);
 
   /// No description provided for @weekDaysOnTarget.
   ///
@@ -7765,12 +7054,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing logged yet'**
   String get weekNoData;
-
-  /// No description provided for @weekOnTargetHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On target: calories within 10% of the goal and at least 90% of the protein.'**
-  String get weekOnTargetHint;
 
   /// No description provided for @weightGoalLabel.
   ///
@@ -7814,191 +7097,11 @@ abstract class AppLocalizations {
   /// **'{weight} to gain'**
   String weightToGain(String weight);
 
-  /// No description provided for @aminoHis.
-  ///
-  /// In en, this message translates to:
-  /// **'histidine'**
-  String get aminoHis;
-
-  /// No description provided for @aminoIle.
-  ///
-  /// In en, this message translates to:
-  /// **'isoleucine'**
-  String get aminoIle;
-
-  /// No description provided for @aminoLeu.
-  ///
-  /// In en, this message translates to:
-  /// **'leucine'**
-  String get aminoLeu;
-
-  /// No description provided for @aminoLys.
-  ///
-  /// In en, this message translates to:
-  /// **'lysine'**
-  String get aminoLys;
-
-  /// No description provided for @aminoSaa.
-  ///
-  /// In en, this message translates to:
-  /// **'methionine'**
-  String get aminoSaa;
-
-  /// No description provided for @aminoAaa.
-  ///
-  /// In en, this message translates to:
-  /// **'phenylalanine'**
-  String get aminoAaa;
-
-  /// No description provided for @aminoThr.
-  ///
-  /// In en, this message translates to:
-  /// **'threonine'**
-  String get aminoThr;
-
-  /// No description provided for @aminoTrp.
-  ///
-  /// In en, this message translates to:
-  /// **'tryptophan'**
-  String get aminoTrp;
-
-  /// No description provided for @aminoVal.
-  ///
-  /// In en, this message translates to:
-  /// **'valine'**
-  String get aminoVal;
-
-  /// No description provided for @animalProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'Animal protein'**
-  String get animalProtein;
-
-  /// No description provided for @proteinQuality.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein quality'**
-  String get proteinQuality;
-
-  /// No description provided for @qualityComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete'**
-  String get qualityComplete;
-
-  /// No description provided for @qualityAlmost.
-  ///
-  /// In en, this message translates to:
-  /// **'Almost complete'**
-  String get qualityAlmost;
-
-  /// No description provided for @qualityIncomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Incomplete'**
-  String get qualityIncomplete;
-
-  /// No description provided for @qualityNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'No data yet'**
-  String get qualityNoData;
-
-  /// No description provided for @qualityNoDataHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Log foods from the database to see your amino acids.'**
-  String get qualityNoDataHint;
-
-  /// No description provided for @qualityAllCovered.
-  ///
-  /// In en, this message translates to:
-  /// **'All nine essential amino acids are covered.'**
-  String get qualityAllCovered;
-
-  /// No description provided for @qualityLimiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Short on {amino}. Pair it with foods rich in it.'**
-  String qualityLimiting(String amino);
-
-  /// No description provided for @qualityCoverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on {pct}% of your protein: your own foods have no amino acid data.'**
-  String qualityCoverage(int pct);
-
-  /// No description provided for @fatTypes.
-  ///
-  /// In en, this message translates to:
-  /// **'Fat types'**
-  String get fatTypes;
-
-  /// No description provided for @fatSaturated.
-  ///
-  /// In en, this message translates to:
-  /// **'Saturated'**
-  String get fatSaturated;
-
-  /// No description provided for @fatMono.
-  ///
-  /// In en, this message translates to:
-  /// **'Mono'**
-  String get fatMono;
-
-  /// No description provided for @fatPoly.
-  ///
-  /// In en, this message translates to:
-  /// **'Poly'**
-  String get fatPoly;
-
-  /// No description provided for @satLimitLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Saturated {grams} g of {limit} g max (10% of calories)'**
-  String satLimitLine(String grams, int limit);
-
   /// No description provided for @sugarSodium.
   ///
   /// In en, this message translates to:
   /// **'Sugar and sodium'**
   String get sugarSodium;
-
-  /// No description provided for @shakeCard.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein shake'**
-  String get shakeCard;
-
-  /// No description provided for @mealOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal'**
-  String get mealOther;
-
-  /// No description provided for @mealAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a meal'**
-  String get mealAdd;
-
-  /// No description provided for @mealAddHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. Pre-workout'**
-  String get mealAddHint;
-
-  /// No description provided for @mealsOfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Meals of the day'**
-  String get mealsOfDay;
-
-  /// No description provided for @mealsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Create as many as you want. Removing one moves what you logged in it to the one above.'**
-  String get mealsHint;
 
   /// No description provided for @trackersTitle.
   ///
@@ -8029,12 +7132,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cards'**
   String get trackersCards;
-
-  /// No description provided for @prepTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal prep'**
-  String get prepTitle;
 
   /// No description provided for @prepNewShort.
   ///
@@ -8155,18 +7252,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit values'**
   String get editValues;
-
-  /// No description provided for @editValuesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Only changes this entry. To fix the food for next time, edit it from My foods.'**
-  String get editValuesHint;
-
-  /// No description provided for @editLibraryHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved as your own food, with the same photo'**
-  String get editLibraryHint;
 
   /// No description provided for @per100Line.
   ///
@@ -8300,41 +7385,11 @@ abstract class AppLocalizations {
   /// **'Spices'**
   String get catSpice;
 
-  /// No description provided for @searchFoodsPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'What did you eat?'**
-  String get searchFoodsPrompt;
-
-  /// No description provided for @shelfEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Search a food or take a photo of yours: the ones you log most will show up here.'**
-  String get shelfEmpty;
-
   /// No description provided for @repeatEntry.
   ///
   /// In en, this message translates to:
   /// **'Log again'**
   String get repeatEntry;
-
-  /// No description provided for @notifSuppChannel.
-  ///
-  /// In en, this message translates to:
-  /// **'Supplements'**
-  String get notifSuppChannel;
-
-  /// No description provided for @notifSuppChannelWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily reminder to take your supplements'**
-  String get notifSuppChannelWhy;
-
-  /// No description provided for @energySplit.
-  ///
-  /// In en, this message translates to:
-  /// **'Where the calories come from'**
-  String get energySplit;
 
   /// No description provided for @typicalServing.
   ///
@@ -8348,89 +7403,17 @@ abstract class AppLocalizations {
   /// **'Weighs {factor}× its raw weight'**
   String cookedYieldLine(String factor);
 
-  /// No description provided for @readyDishes.
-  ///
-  /// In en, this message translates to:
-  /// **'Dishes'**
-  String get readyDishes;
-
   /// No description provided for @weightLastLine.
   ///
   /// In en, this message translates to:
   /// **'Last weigh-in {weight}'**
   String weightLastLine(String weight);
 
-  /// No description provided for @proteinAnimalShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Animal'**
-  String get proteinAnimalShort;
-
-  /// No description provided for @proteinPlantShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Plant'**
-  String get proteinPlantShort;
-
-  /// No description provided for @kcalFromMacros.
-  ///
-  /// In en, this message translates to:
-  /// **'These macros add up to about {value}'**
-  String kcalFromMacros(String value);
-
   /// No description provided for @useValue.
   ///
   /// In en, this message translates to:
   /// **'Use'**
   String get useValue;
-
-  /// No description provided for @suppRowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to mark · hold for details'**
-  String get suppRowHint;
-
-  /// No description provided for @suppPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Photo'**
-  String get suppPhoto;
-
-  /// No description provided for @suppDose.
-  ///
-  /// In en, this message translates to:
-  /// **'Dose'**
-  String get suppDose;
-
-  /// No description provided for @suppDoseHint.
-  ///
-  /// In en, this message translates to:
-  /// **'5 g, 2 capsules…'**
-  String get suppDoseHint;
-
-  /// No description provided for @suppRemind.
-  ///
-  /// In en, this message translates to:
-  /// **'Remind me'**
-  String get suppRemind;
-
-  /// No description provided for @mealPlanDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan {n}'**
-  String mealPlanDefault(int n);
-
-  /// No description provided for @mealPlansTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal plans'**
-  String get mealPlansTitle;
-
-  /// No description provided for @mealPlanNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New plan'**
-  String get mealPlanNew;
 
   /// No description provided for @fromPlan.
   ///
@@ -8449,24 +7432,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy this day'**
   String get planFromDay;
-
-  /// No description provided for @planNewHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan your days like your routines, then log a whole meal with one tap.'**
-  String get planNewHint;
-
-  /// No description provided for @planLogDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Log the empty meals'**
-  String get planLogDay;
-
-  /// No description provided for @planLogged.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{1 food logged} other{{n} foods logged}}'**
-  String planLogged(int n);
 
   /// No description provided for @planNoPlan.
   ///
@@ -8504,90 +7469,6 @@ abstract class AppLocalizations {
   /// **'Beta'**
   String get sectionBeta;
 
-  /// No description provided for @nutritionBeta.
-  ///
-  /// In en, this message translates to:
-  /// **'Nutrition'**
-  String get nutritionBeta;
-
-  /// No description provided for @nutritionBetaHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Meals, water and supplements'**
-  String get nutritionBetaHint;
-
-  /// No description provided for @nutritionAboutTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'About Nutrition'**
-  String get nutritionAboutTitle;
-
-  /// No description provided for @nutritionAboutSub.
-  ///
-  /// In en, this message translates to:
-  /// **'What it is, and what it will never be.'**
-  String get nutritionAboutSub;
-
-  /// No description provided for @nutritionAboutWhatTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Part of your training'**
-  String get nutritionAboutWhatTitle;
-
-  /// No description provided for @nutritionAboutWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. TREN is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
-  String get nutritionAboutWhat;
-
-  /// No description provided for @nutritionAboutScanTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No scanning, ever'**
-  String get nutritionAboutScanTitle;
-
-  /// No description provided for @nutritionAboutScan.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.'**
-  String get nutritionAboutScan;
-
-  /// No description provided for @nutritionAboutLocalTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything on your phone'**
-  String get nutritionAboutLocalTitle;
-
-  /// No description provided for @nutritionAboutLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of TREN.'**
-  String get nutritionAboutLocal;
-
-  /// No description provided for @nutritionAboutBetaTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Still in beta'**
-  String get nutritionAboutBetaTitle;
-
-  /// No description provided for @nutritionAboutBeta.
-  ///
-  /// In en, this message translates to:
-  /// **'If you miss something, suggest it on GitHub. Just not scanning or a bigger food database: besides your privacy, it would make the app much heavier. Don\'t need Nutrition? Turn it off in Settings and your data stays.'**
-  String get nutritionAboutBeta;
-
-  /// No description provided for @nutritionAboutSuggest.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggest an idea'**
-  String get nutritionAboutSuggest;
-
-  /// No description provided for @nutritionAboutOk.
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get nutritionAboutOk;
-
   /// No description provided for @planShare.
   ///
   /// In en, this message translates to:
@@ -8605,12 +7486,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, one{1 plan imported} other{{n} plans imported}}'**
   String planImported(int n);
-
-  /// No description provided for @planImportNone.
-  ///
-  /// In en, this message translates to:
-  /// **'That file has no meal plans.'**
-  String get planImportNone;
 
   /// No description provided for @planMoveUp.
   ///
@@ -8659,126 +7534,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cut out by hand'**
   String get cutoutByHand;
-
-  /// No description provided for @notifSuppTitleFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Time to take: {names}'**
-  String notifSuppTitleFor(String names);
-
-  /// No description provided for @notifSuppTap.
-  ///
-  /// In en, this message translates to:
-  /// **'Tick it off in TREN once you\'ve taken it.'**
-  String get notifSuppTap;
-
-  /// No description provided for @suppNoneToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to take today.'**
-  String get suppNoneToday;
-
-  /// No description provided for @suppOtherDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Other days'**
-  String get suppOtherDays;
-
-  /// No description provided for @suppEveryN.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{Every day} other{Every {n} days}}'**
-  String suppEveryN(int n);
-
-  /// No description provided for @suppDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'Every day'**
-  String get suppDaily;
-
-  /// No description provided for @suppFromDate.
-  ///
-  /// In en, this message translates to:
-  /// **'from {date}'**
-  String suppFromDate(String date);
-
-  /// No description provided for @suppUntilDate.
-  ///
-  /// In en, this message translates to:
-  /// **'until {date}'**
-  String suppUntilDate(String date);
-
-  /// No description provided for @suppSomeDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Some days'**
-  String get suppSomeDays;
-
-  /// No description provided for @suppEveryShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Every X days'**
-  String get suppEveryShort;
-
-  /// No description provided for @suppWhen.
-  ///
-  /// In en, this message translates to:
-  /// **'When'**
-  String get suppWhen;
-
-  /// No description provided for @suppEveryLead.
-  ///
-  /// In en, this message translates to:
-  /// **'Every'**
-  String get suppEveryLead;
-
-  /// No description provided for @suppEveryTail.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{day} other{days}}'**
-  String suppEveryTail(int n);
-
-  /// No description provided for @suppStarts.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts'**
-  String get suppStarts;
-
-  /// No description provided for @suppEnds.
-  ///
-  /// In en, this message translates to:
-  /// **'Ends'**
-  String get suppEnds;
-
-  /// No description provided for @suppTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Tomorrow'**
-  String get suppTomorrow;
-
-  /// No description provided for @suppPickDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a date'**
-  String get suppPickDate;
-
-  /// No description provided for @suppNever.
-  ///
-  /// In en, this message translates to:
-  /// **'Never'**
-  String get suppNever;
-
-  /// No description provided for @suppOneWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'In 1 week'**
-  String get suppOneWeek;
-
-  /// No description provided for @suppOneMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'In 1 month'**
-  String get suppOneMonth;
 
   /// No description provided for @planPickHint.
   ///
@@ -8834,23 +7589,11 @@ abstract class AppLocalizations {
   /// **'Which days?'**
   String get planDaysQuestion;
 
-  /// No description provided for @planDaysHint.
-  ///
-  /// In en, this message translates to:
-  /// **'On those days it shows up in Nutrition so you can log it in one tap.'**
-  String get planDaysHint;
-
   /// No description provided for @planDaysNone.
   ///
   /// In en, this message translates to:
   /// **'Pick at least one day, or it won\'t show up anywhere.'**
   String get planDaysNone;
-
-  /// No description provided for @planNothingToLog.
-  ///
-  /// In en, this message translates to:
-  /// **'Those meals are already logged'**
-  String get planNothingToLog;
 
   /// No description provided for @planSave.
   ///
@@ -8870,131 +7613,11 @@ abstract class AppLocalizations {
   /// **'Log the rest'**
   String get planLogRest;
 
-  /// No description provided for @dishNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Create my dish'**
-  String get dishNew;
-
-  /// No description provided for @dishNewHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick ingredients and amounts, save it and log it in one tap.'**
-  String get dishNewHint;
-
-  /// No description provided for @dishEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit dish'**
-  String get dishEdit;
-
-  /// No description provided for @dishNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'E.g. Mum\'s lentils'**
-  String get dishNameHint;
-
-  /// No description provided for @dishIngredients.
-  ///
-  /// In en, this message translates to:
-  /// **'Ingredients'**
-  String get dishIngredients;
-
-  /// No description provided for @dishEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Add what goes in it with the amount you usually eat.'**
-  String get dishEmptyHint;
-
-  /// No description provided for @dishSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save dish'**
-  String get dishSave;
-
-  /// No description provided for @dishNeedsName.
-  ///
-  /// In en, this message translates to:
-  /// **'Give it a name'**
-  String get dishNeedsName;
-
-  /// No description provided for @dishNeedsItems.
-  ///
-  /// In en, this message translates to:
-  /// **'Add at least one ingredient'**
-  String get dishNeedsItems;
-
-  /// No description provided for @suppHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 14 days'**
-  String get suppHistory;
-
-  /// No description provided for @suppTakenOf.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} of {total} taken'**
-  String suppTakenOf(int n, int total);
-
-  /// No description provided for @suppNoReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'No reminder'**
-  String get suppNoReminder;
-
-  /// No description provided for @suppMarkTaken.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as taken'**
-  String get suppMarkTaken;
-
-  /// No description provided for @suppUnmark.
-  ///
-  /// In en, this message translates to:
-  /// **'Unmark'**
-  String get suppUnmark;
-
-  /// No description provided for @suppEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get suppEdit;
-
-  /// No description provided for @mealMoveTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Move to'**
-  String get mealMoveTo;
-
-  /// No description provided for @mealClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear meal'**
-  String get mealClear;
-
-  /// No description provided for @mealCleared.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal cleared'**
-  String get mealCleared;
-
-  /// No description provided for @movedMealToast.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 food moved} other{{count} foods moved}}'**
-  String movedMealToast(int count);
-
   /// No description provided for @repeatWholeDay.
   ///
   /// In en, this message translates to:
   /// **'Repeat the whole day'**
   String get repeatWholeDay;
-
-  /// No description provided for @createFoodNamed.
-  ///
-  /// In en, this message translates to:
-  /// **'Create “{name}”'**
-  String createFoodNamed(String name);
 
   /// No description provided for @entryDay.
   ///
@@ -9008,30 +7631,6 @@ abstract class AppLocalizations {
   /// **'Moved'**
   String get movedToDay;
 
-  /// No description provided for @favFoodsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap ☆ on a food'**
-  String get favFoodsHint;
-
-  /// No description provided for @favFoodsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the star on any food to keep it here, one tap away.'**
-  String get favFoodsEmpty;
-
-  /// No description provided for @savedMealsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 meal} other{{count} meals}}'**
-  String savedMealsCount(int count);
-
-  /// No description provided for @savedMealsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Save a meal from its ••• menu, or build your own dish.'**
-  String get savedMealsEmpty;
-
   /// No description provided for @sugarLimitLabel.
   ///
   /// In en, this message translates to:
@@ -9043,24 +7642,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sodium limit'**
   String get sodiumLimitLabel;
-
-  /// No description provided for @waterOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Water options'**
-  String get waterOptions;
-
-  /// No description provided for @waterNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No water logged yet.'**
-  String get waterNone;
-
-  /// No description provided for @waterDailyGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily water'**
-  String get waterDailyGoal;
 
   /// No description provided for @trackersScreen.
   ///
@@ -9296,12 +7877,6 @@ abstract class AppLocalizations {
   /// **'Move down'**
   String get moveDown;
 
-  /// No description provided for @widgetNutritionOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on Nutrition in Settings › Beta to use this widget.'**
-  String get widgetNutritionOff;
-
   /// No description provided for @widgetPickShake.
   ///
   /// In en, this message translates to:
@@ -9355,42 +7930,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free, open source and offline'**
   String get pdfFooter;
-
-  /// No description provided for @shakeTag.
-  ///
-  /// In en, this message translates to:
-  /// **'It’s a shake'**
-  String get shakeTag;
-
-  /// No description provided for @shakeTagHint.
-  ///
-  /// In en, this message translates to:
-  /// **'It shows up in Your shake'**
-  String get shakeTagHint;
-
-  /// No description provided for @shakeNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark your shakes and only those show up here.'**
-  String get shakeNone;
-
-  /// No description provided for @shakeMarkLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'MARK AS A SHAKE'**
-  String get shakeMarkLabel;
-
-  /// No description provided for @shakeNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New shake'**
-  String get shakeNew;
-
-  /// No description provided for @shakeUntag.
-  ///
-  /// In en, this message translates to:
-  /// **'Not a shake'**
-  String get shakeUntag;
 
   /// No description provided for @pdfKicker.
   ///
@@ -9554,77 +8093,11 @@ abstract class AppLocalizations {
   /// **'Stopwatch'**
   String get stopwatch;
 
-  /// No description provided for @proteinSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein source'**
-  String get proteinSource;
-
-  /// No description provided for @proteinMixedShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Mixed'**
-  String get proteinMixedShort;
-
-  /// No description provided for @kcalActive.
-  ///
-  /// In en, this message translates to:
-  /// **'active'**
-  String get kcalActive;
-
-  /// No description provided for @kcalEstimated.
-  ///
-  /// In en, this message translates to:
-  /// **'estimated'**
-  String get kcalEstimated;
-
-  /// No description provided for @kcalYours.
-  ///
-  /// In en, this message translates to:
-  /// **'your value'**
-  String get kcalYours;
-
-  /// No description provided for @kcalTotalRest.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} in total, counting what you burn at rest'**
-  String kcalTotalRest(String value);
-
   /// No description provided for @inclineLabel.
   ///
   /// In en, this message translates to:
   /// **'Incline'**
   String get inclineLabel;
-
-  /// No description provided for @kcalUseOwn.
-  ///
-  /// In en, this message translates to:
-  /// **'Use my value'**
-  String get kcalUseOwn;
-
-  /// No description provided for @kcalBackToEstimate.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to the estimate'**
-  String get kcalBackToEstimate;
-
-  /// No description provided for @kcalNeedsData.
-  ///
-  /// In en, this message translates to:
-  /// **'Add distance and time to estimate the calories'**
-  String get kcalNeedsData;
-
-  /// No description provided for @kcalHowEstimated.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimated from distance, time, incline and your weight (ACSM formula).'**
-  String get kcalHowEstimated;
-
-  /// No description provided for @kcalOwnTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Active calories'**
-  String get kcalOwnTitle;
 
   /// No description provided for @planMine.
   ///
@@ -9824,24 +8297,6 @@ abstract class AppLocalizations {
   /// **'Fill your day · {amount}'**
   String fillDay(String amount);
 
-  /// No description provided for @leftAfterKcal.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ll have {kcal} left'**
-  String leftAfterKcal(String kcal);
-
-  /// No description provided for @leftAfterBoth.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ll have {kcal} and {grams} g protein left'**
-  String leftAfterBoth(String kcal, String grams);
-
-  /// No description provided for @leftAfterOver.
-  ///
-  /// In en, this message translates to:
-  /// **'{kcal} over your goal'**
-  String leftAfterOver(String kcal);
-
   /// No description provided for @perDayUnit.
   ///
   /// In en, this message translates to:
@@ -9932,96 +8387,6 @@ abstract class AppLocalizations {
   /// **'Archived'**
   String get archivedRoutines;
 
-  /// No description provided for @autoBackup.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto backup'**
-  String get autoBackup;
-
-  /// No description provided for @autoBackupHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Saves a ZIP with all your data to a folder you choose. Point Nextcloud, Syncthing or any sync app at that folder to keep a copy off your phone.'**
-  String get autoBackupHint;
-
-  /// No description provided for @autoBackupFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose folder'**
-  String get autoBackupFolder;
-
-  /// No description provided for @autoBackupNoFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'No folder yet'**
-  String get autoBackupNoFolder;
-
-  /// No description provided for @autoBackupOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Off'**
-  String get autoBackupOff;
-
-  /// No description provided for @autoBackupWorkout.
-  ///
-  /// In en, this message translates to:
-  /// **'After each workout'**
-  String get autoBackupWorkout;
-
-  /// No description provided for @autoBackupDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'Once a day'**
-  String get autoBackupDaily;
-
-  /// No description provided for @autoBackupWeekly.
-  ///
-  /// In en, this message translates to:
-  /// **'Once a week'**
-  String get autoBackupWeekly;
-
-  /// No description provided for @autoBackupOnLeave.
-  ///
-  /// In en, this message translates to:
-  /// **'When you leave the app'**
-  String get autoBackupOnLeave;
-
-  /// No description provided for @autoBackupKeep.
-  ///
-  /// In en, this message translates to:
-  /// **'Copies to keep'**
-  String get autoBackupKeep;
-
-  /// No description provided for @autoBackupNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Back up now'**
-  String get autoBackupNow;
-
-  /// No description provided for @autoBackupLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Last backup {when}'**
-  String autoBackupLast(String when);
-
-  /// No description provided for @autoBackupNever.
-  ///
-  /// In en, this message translates to:
-  /// **'No backup yet'**
-  String get autoBackupNever;
-
-  /// No description provided for @autoBackupLost.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t save the last backup. Choose the folder again.'**
-  String get autoBackupLost;
-
-  /// No description provided for @autoBackupSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup saved'**
-  String get autoBackupSaved;
-
   /// No description provided for @prepPortions.
   ///
   /// In en, this message translates to:
@@ -10064,186 +8429,6 @@ abstract class AppLocalizations {
   /// **'Train anyway'**
   String get trainAnyway;
 
-  /// No description provided for @healthTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Health'**
-  String get healthTitle;
-
-  /// No description provided for @healthSetting.
-  ///
-  /// In en, this message translates to:
-  /// **'Health data'**
-  String get healthSetting;
-
-  /// No description provided for @healthSettingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Health Connect data in Progress'**
-  String get healthSettingHint;
-
-  /// No description provided for @healthPickTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Health data'**
-  String get healthPickTitle;
-
-  /// No description provided for @healthPickHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read, and it never leaves your phone.'**
-  String get healthPickHint;
-
-  /// No description provided for @healthGroupHeart.
-  ///
-  /// In en, this message translates to:
-  /// **'Heart'**
-  String get healthGroupHeart;
-
-  /// No description provided for @healthGroupVitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Vitals'**
-  String get healthGroupVitals;
-
-  /// No description provided for @healthGroupActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'Activity'**
-  String get healthGroupActivity;
-
-  /// No description provided for @healthRestingHr.
-  ///
-  /// In en, this message translates to:
-  /// **'Resting heart rate'**
-  String get healthRestingHr;
-
-  /// No description provided for @healthHeartRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Average heart rate'**
-  String get healthHeartRate;
-
-  /// No description provided for @healthHrv.
-  ///
-  /// In en, this message translates to:
-  /// **'Heart rate variability'**
-  String get healthHrv;
-
-  /// No description provided for @healthSpo2.
-  ///
-  /// In en, this message translates to:
-  /// **'Blood oxygen'**
-  String get healthSpo2;
-
-  /// No description provided for @healthRespiration.
-  ///
-  /// In en, this message translates to:
-  /// **'Breathing rate'**
-  String get healthRespiration;
-
-  /// No description provided for @healthBloodPressure.
-  ///
-  /// In en, this message translates to:
-  /// **'Blood pressure'**
-  String get healthBloodPressure;
-
-  /// No description provided for @healthTemperature.
-  ///
-  /// In en, this message translates to:
-  /// **'Body temperature'**
-  String get healthTemperature;
-
-  /// No description provided for @healthSleep.
-  ///
-  /// In en, this message translates to:
-  /// **'Sleep'**
-  String get healthSleep;
-
-  /// No description provided for @healthDistance.
-  ///
-  /// In en, this message translates to:
-  /// **'Distance'**
-  String get healthDistance;
-
-  /// No description provided for @healthFloors.
-  ///
-  /// In en, this message translates to:
-  /// **'Floors climbed'**
-  String get healthFloors;
-
-  /// No description provided for @healthElevation.
-  ///
-  /// In en, this message translates to:
-  /// **'Elevation gained'**
-  String get healthElevation;
-
-  /// No description provided for @healthActiveKcal.
-  ///
-  /// In en, this message translates to:
-  /// **'Active calories'**
-  String get healthActiveKcal;
-
-  /// No description provided for @healthNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'No data yet'**
-  String get healthNoData;
-
-  /// No description provided for @healthReadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t read it'**
-  String get healthReadFailed;
-
-  /// No description provided for @healthAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to allow'**
-  String get healthAllow;
-
-  /// No description provided for @healthLast7.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 7 days'**
-  String get healthLast7;
-
-  /// No description provided for @healthAvg30.
-  ///
-  /// In en, this message translates to:
-  /// **'30-day avg'**
-  String get healthAvg30;
-
-  /// No description provided for @healthLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Lowest'**
-  String get healthLow;
-
-  /// No description provided for @healthHigh.
-  ///
-  /// In en, this message translates to:
-  /// **'Highest'**
-  String get healthHigh;
-
-  /// No description provided for @healthFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From Health Connect · last 30 days'**
-  String get healthFrom;
-
-  /// No description provided for @healthBpm.
-  ///
-  /// In en, this message translates to:
-  /// **'bpm'**
-  String get healthBpm;
-
-  /// No description provided for @healthBreaths.
-  ///
-  /// In en, this message translates to:
-  /// **'br/min'**
-  String get healthBreaths;
-
   /// No description provided for @weekTab.
   ///
   /// In en, this message translates to:
@@ -10255,18 +8440,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sets per muscle'**
   String get muscleSetsList;
-
-  /// No description provided for @fatTrans.
-  ///
-  /// In en, this message translates to:
-  /// **'Trans'**
-  String get fatTrans;
-
-  /// No description provided for @fatTypesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional. Leave blank what the label doesn\'t say.'**
-  String get fatTypesHint;
 
   /// No description provided for @sessionPhotos.
   ///
@@ -10394,30 +8567,6 @@ abstract class AppLocalizations {
   /// **'Data and help'**
   String get settingsGroupData;
 
-  /// No description provided for @healthAllowAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn all on'**
-  String get healthAllowAll;
-
-  /// No description provided for @healthSeeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get healthSeeAll;
-
-  /// No description provided for @healthPinTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'On the card'**
-  String get healthPinTitle;
-
-  /// No description provided for @healthPinHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick up to 3 for the Progress card.'**
-  String get healthPinHint;
-
   /// No description provided for @blurSetting.
   ///
   /// In en, this message translates to:
@@ -10531,24 +8680,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cardio doesn\'t add to your weekly sets per muscle'**
   String get cardioNoSets;
-
-  /// No description provided for @countsAsWater.
-  ///
-  /// In en, this message translates to:
-  /// **'Counts toward water'**
-  String get countsAsWater;
-
-  /// No description provided for @countsAsWaterHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For shakes made with water: logging it adds to your water too'**
-  String get countsAsWaterHint;
-
-  /// No description provided for @waterPerServing.
-  ///
-  /// In en, this message translates to:
-  /// **'Water per serving'**
-  String get waterPerServing;
 
   /// No description provided for @estOneRm.
   ///
@@ -10940,48 +9071,6 @@ abstract class AppLocalizations {
   /// **'{n} weights'**
   String stackCount(int n);
 
-  /// No description provided for @healthLinksTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'With your workouts'**
-  String get healthLinksTitle;
-
-  /// No description provided for @healthLinkHeart.
-  ///
-  /// In en, this message translates to:
-  /// **'Heart rate from your watch'**
-  String get healthLinkHeart;
-
-  /// No description provided for @healthLinkHeartHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Average and peak heart rate of each workout, from whatever watch recorded it'**
-  String get healthLinkHeartHint;
-
-  /// No description provided for @healthLinkWeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Weigh-ins from other apps'**
-  String get healthLinkWeight;
-
-  /// No description provided for @healthLinkWeightHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your scale\'s weigh-ins from the last 30 days. Never overwrites one you typed.'**
-  String get healthLinkWeightHint;
-
-  /// No description provided for @healthLinkDenied.
-  ///
-  /// In en, this message translates to:
-  /// **'Health Connect did not give permission'**
-  String get healthLinkDenied;
-
-  /// No description provided for @healthOpenSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get healthOpenSettings;
-
   /// No description provided for @hrMaxShort.
   ///
   /// In en, this message translates to:
@@ -11137,24 +9226,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} days since the last time. Same spot, same time of day.'**
   String notifMeasureBody(int n);
-
-  /// No description provided for @healthLinkWrite.
-  ///
-  /// In en, this message translates to:
-  /// **'Save your workouts'**
-  String get healthLinkWrite;
-
-  /// No description provided for @healthLinkWriteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Each finished workout goes to Health Connect with its time and type, so other apps count it too. Also sends the last 30 days.'**
-  String get healthLinkWriteHint;
-
-  /// No description provided for @healthWorkoutTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Workout'**
-  String get healthWorkoutTitle;
 
   /// No description provided for @circuits.
   ///
@@ -11335,36 +9406,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Up next'**
   String get circuitUpNext;
-
-  /// No description provided for @foodGroupNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New category'**
-  String get foodGroupNew;
-
-  /// No description provided for @foodGroupHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready meals, frozen…'**
-  String get foodGroupHint;
-
-  /// No description provided for @foodGroupCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =0{No foods yet} one{1 food} other{{n} foods}}'**
-  String foodGroupCount(int n);
-
-  /// No description provided for @foodGroupDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete {name}?'**
-  String foodGroupDeleteTitle(String name);
-
-  /// No description provided for @foodGroupDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your foods stay, just without this category.'**
-  String get foodGroupDeleteBody;
 
   /// No description provided for @onbHello.
   ///
@@ -11567,7 +9608,7 @@ abstract class AppLocalizations {
   /// No description provided for @clearWorkoutsBody.
   ///
   /// In en, this message translates to:
-  /// **'Your history, records and medals go. Routines, exercises, photos, measurements, nutrition and settings stay. Export a backup first if you might want them back.'**
+  /// **'Your history, records and medals go. Routines, exercises, photos, measurements and settings stay. Export a backup first if you might want them back.'**
   String get clearWorkoutsBody;
 
   /// No description provided for @clearWorkoutsConfirm.
@@ -11696,12 +9737,6 @@ abstract class AppLocalizations {
   /// **'Body and recovery'**
   String get reportBody;
 
-  /// No description provided for @reportFood.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{Nutrition · average of 1 day} other{Nutrition · average of {n} days}}'**
-  String reportFood(int n);
-
   /// No description provided for @reportRecordsLine.
   ///
   /// In en, this message translates to:
@@ -11713,12 +9748,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, one{1 exercise} other{{n} exercises}}'**
   String reportLiftsLine(int n);
-
-  /// No description provided for @reportFoodLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{kcal} and {protein} g protein a day · {days} days logged'**
-  String reportFoodLine(String kcal, int protein, int days);
 
   /// No description provided for @reportSharePdf.
   ///
@@ -11750,239 +9779,11 @@ abstract class AppLocalizations {
   /// **'Workout session details'**
   String get reportSessionDetails;
 
-  /// No description provided for @reportShareCsvBoth.
-  ///
-  /// In en, this message translates to:
-  /// **'Export CSV (workouts and nutrition)'**
-  String get reportShareCsvBoth;
-
-  /// No description provided for @fastMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} min'**
-  String fastMinutes(int n);
-
-  /// No description provided for @fastHours.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} h'**
-  String fastHours(int n);
-
-  /// No description provided for @fastHoursMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{h} h {m} min'**
-  String fastHoursMinutes(int h, int m);
-
-  /// No description provided for @fastTracker.
-  ///
-  /// In en, this message translates to:
-  /// **'Intermittent fasting'**
-  String get fastTracker;
-
-  /// No description provided for @fastTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting {fast}:{eat}'**
-  String fastTitle(int fast, int eat);
-
-  /// No description provided for @fastOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting options'**
-  String get fastOptions;
-
-  /// No description provided for @fastWindowOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Eating window open'**
-  String get fastWindowOpen;
-
-  /// No description provided for @fastLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Left'**
-  String get fastLeft;
-
-  /// No description provided for @fastDoneLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Goal reached'**
-  String get fastDoneLabel;
-
-  /// No description provided for @fastIdle.
-  ///
-  /// In en, this message translates to:
-  /// **'Start it after your last meal'**
-  String get fastIdle;
-
-  /// No description provided for @fastLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Last fast: {time}'**
-  String fastLast(String time);
-
-  /// No description provided for @fastStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} in a row'**
-  String fastStreak(int n);
-
-  /// No description provided for @fastReached.
-  ///
-  /// In en, this message translates to:
-  /// **'{time} past your goal'**
-  String fastReached(String time);
-
-  /// No description provided for @fastEndsAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Ends at {time}'**
-  String fastEndsAt(String time);
-
-  /// No description provided for @fastSince.
-  ///
-  /// In en, this message translates to:
-  /// **'Since {time}'**
-  String fastSince(String time);
-
-  /// No description provided for @fastStartedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'When did you start fasting?'**
-  String get fastStartedAt;
-
-  /// No description provided for @fastStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Start fast'**
-  String get fastStart;
-
-  /// No description provided for @fastFromMeal.
-  ///
-  /// In en, this message translates to:
-  /// **'From {time}'**
-  String fastFromMeal(String time);
-
-  /// No description provided for @fastEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'End fast'**
-  String get fastEnd;
-
-  /// No description provided for @fastCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel this fast'**
-  String get fastCancel;
-
-  /// No description provided for @fastPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting plan'**
-  String get fastPlan;
-
-  /// No description provided for @fastPlanHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours fasting : hours to eat'**
-  String get fastPlanHint;
-
-  /// No description provided for @fastThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 7 days'**
-  String get fastThisWeek;
-
-  /// No description provided for @fastCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasts'**
-  String get fastCount;
-
-  /// No description provided for @fastReachedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Reached'**
-  String get fastReachedCount;
-
-  /// No description provided for @fastAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Average'**
-  String get fastAverage;
-
-  /// No description provided for @fastHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent fasts'**
-  String get fastHistory;
-
-  /// No description provided for @notifFastLiveChannel.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting in progress'**
-  String get notifFastLiveChannel;
-
-  /// No description provided for @notifFastLiveChannelWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'A quiet countdown while you fast.'**
-  String get notifFastLiveChannelWhy;
-
-  /// No description provided for @notifFastChannel.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting'**
-  String get notifFastChannel;
-
-  /// No description provided for @notifFastChannelWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Tells you when your fast is done.'**
-  String get notifFastChannelWhy;
-
-  /// No description provided for @notifFastLiveTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting'**
-  String get notifFastLiveTitle;
-
-  /// No description provided for @notifFastLiveBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your eating window opens at {time}'**
-  String notifFastLiveBody(String time);
-
-  /// No description provided for @notifFastDoneTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast done'**
-  String get notifFastDoneTitle;
-
-  /// No description provided for @notifFastDoneBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} hours. Your eating window is open.'**
-  String notifFastDoneBody(int n);
-
   /// No description provided for @newExerciseHint.
   ///
   /// In en, this message translates to:
   /// **'Only the name is required. The rest helps, but you can add it later.'**
   String get newExerciseHint;
-
-  /// No description provided for @supportThanksTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Thanks for being here 🤍'**
-  String get supportThanksTitle;
-
-  /// No description provided for @supportThanksBody.
-  ///
-  /// In en, this message translates to:
-  /// **'TREN is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
-  String get supportThanksBody;
 
   /// No description provided for @perfSetting.
   ///
@@ -12452,18 +10253,6 @@ abstract class AppLocalizations {
   /// **'free gym log'**
   String get recapWatermark;
 
-  /// No description provided for @recapTickSteps.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps'**
-  String get recapTickSteps;
-
-  /// No description provided for @recapTickFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Food'**
-  String get recapTickFood;
-
   /// No description provided for @recapCardioKicker.
   ///
   /// In en, this message translates to:
@@ -12487,36 +10276,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your go-to: {name}'**
   String recapCardioTop(String name);
-
-  /// No description provided for @recapStepsKicker.
-  ///
-  /// In en, this message translates to:
-  /// **'You walked'**
-  String get recapStepsKicker;
-
-  /// No description provided for @recapStepsWord.
-  ///
-  /// In en, this message translates to:
-  /// **'steps'**
-  String get recapStepsWord;
-
-  /// No description provided for @recapStepsAvg.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} a day on average'**
-  String recapStepsAvg(String value);
-
-  /// No description provided for @recapStepsBest.
-  ///
-  /// In en, this message translates to:
-  /// **'Best day: {value}, {date}'**
-  String recapStepsBest(String value, String date);
-
-  /// No description provided for @recapFoodKicker.
-  ///
-  /// In en, this message translates to:
-  /// **'On your plate'**
-  String get recapFoodKicker;
 
   /// No description provided for @recapLiftRest.
   ///
@@ -12650,48 +10409,6 @@ abstract class AppLocalizations {
   /// **'Left out this month: {muscle}'**
   String recapForgot(String muscle);
 
-  /// No description provided for @recapFoodProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'protein a day · goal {goal} g'**
-  String recapFoodProtein(int goal);
-
-  /// No description provided for @recapFoodStarDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{On your plate 1 day} other{On your plate {n} days}}'**
-  String recapFoodStarDays(int n);
-
-  /// No description provided for @recapFoodProteinLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein · g/day'**
-  String get recapFoodProteinLabel;
-
-  /// No description provided for @recapFoodGoalDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Goal met'**
-  String get recapFoodGoalDays;
-
-  /// No description provided for @recapFoodWaterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Water/day'**
-  String get recapFoodWaterLabel;
-
-  /// No description provided for @recapFoodTimes.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{1 day} other{{n} days}}'**
-  String recapFoodTimes(int n);
-
-  /// No description provided for @recapFoodStarKicker.
-  ///
-  /// In en, this message translates to:
-  /// **'Your food of the month'**
-  String get recapFoodStarKicker;
-
   /// No description provided for @onbSpeedTitle.
   ///
   /// In en, this message translates to:
@@ -12751,12 +10468,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workouts'**
   String get notifSoundTrain;
-
-  /// No description provided for @notifSoundFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Food, supplements and fasting'**
-  String get notifSoundFood;
 
   /// No description provided for @notifSoundOther.
   ///
@@ -12890,71 +10601,11 @@ abstract class AppLocalizations {
   /// **'Notes are kept: they just leave the folder.'**
   String get noteFolderDeleteBody;
 
-  /// No description provided for @foodArchivedToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Food archived'**
-  String get foodArchivedToast;
-
   /// No description provided for @planArchivedToast.
   ///
   /// In en, this message translates to:
   /// **'Plan archived'**
   String get planArchivedToast;
-
-  /// No description provided for @suppArchivedToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Supplement archived'**
-  String get suppArchivedToast;
-
-  /// No description provided for @voiceSetting.
-  ///
-  /// In en, this message translates to:
-  /// **'Workout voice'**
-  String get voiceSetting;
-
-  /// No description provided for @voiceSettingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Says your next set and counts down the end of the rest, with the phone voice'**
-  String get voiceSettingHint;
-
-  /// No description provided for @voiceHello.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice on'**
-  String get voiceHello;
-
-  /// No description provided for @voiceRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Rest {time}.'**
-  String voiceRest(String time);
-
-  /// No description provided for @voiceNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next: {name}, {load}.'**
-  String voiceNext(String name, String load);
-
-  /// No description provided for @voiceLoad.
-  ///
-  /// In en, this message translates to:
-  /// **'{reps} reps at {weight}'**
-  String voiceLoad(int reps, String weight);
-
-  /// No description provided for @voiceReps.
-  ///
-  /// In en, this message translates to:
-  /// **'{reps} reps'**
-  String voiceReps(int reps);
-
-  /// No description provided for @voiceGo.
-  ///
-  /// In en, this message translates to:
-  /// **'Let\'s go!'**
-  String get voiceGo;
 
   /// No description provided for @deloadSetting.
   ///
@@ -13010,143 +10661,11 @@ abstract class AppLocalizations {
   /// **'Train as usual'**
   String get deloadSkip;
 
-  /// No description provided for @voiceSheetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How the voice works'**
-  String get voiceSheetTitle;
-
-  /// No description provided for @voicePointRest.
-  ///
-  /// In en, this message translates to:
-  /// **'When you tick a set, it tells you the rest time and what comes next.'**
-  String get voicePointRest;
-
-  /// No description provided for @voicePointCount.
-  ///
-  /// In en, this message translates to:
-  /// **'It counts 3, 2, 1 at the end of the rest and calls you back.'**
-  String get voicePointCount;
-
-  /// No description provided for @voicePointPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'It uses your phone\'s voice and plays over your music.'**
-  String get voicePointPhone;
-
-  /// No description provided for @voiceTry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try the voice'**
-  String get voiceTry;
-
-  /// No description provided for @voiceNoEngine.
-  ///
-  /// In en, this message translates to:
-  /// **'Your phone has no voice engine turned on.'**
-  String get voiceNoEngine;
-
-  /// No description provided for @voiceNoLang.
-  ///
-  /// In en, this message translates to:
-  /// **'Your language\'s voice is missing. Download it in your phone\'s voice settings.'**
-  String get voiceNoLang;
-
-  /// No description provided for @voiceOpenSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice settings'**
-  String get voiceOpenSettings;
-
-  /// No description provided for @voiceMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
-  String voiceMinutes(int count);
-
-  /// No description provided for @voiceSeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 second} other{{count} seconds}}'**
-  String voiceSeconds(int count);
-
-  /// No description provided for @voiceAnd.
-  ///
-  /// In en, this message translates to:
-  /// **'and'**
-  String get voiceAnd;
-
   /// No description provided for @repRecordsTitle.
   ///
   /// In en, this message translates to:
   /// **'Best weight by reps'**
   String get repRecordsTitle;
-
-  /// No description provided for @suppUnitCapsule.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{capsule} other{capsules}}'**
-  String suppUnitCapsule(int n);
-
-  /// No description provided for @suppUnitPill.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{pill} other{pills}}'**
-  String suppUnitPill(int n);
-
-  /// No description provided for @suppUnitScoop.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{scoop} other{scoops}}'**
-  String suppUnitScoop(int n);
-
-  /// No description provided for @suppUnitDrop.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{drop} other{drops}}'**
-  String suppUnitDrop(int n);
-
-  /// No description provided for @suppUnitServing.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{serving} other{servings}}'**
-  String suppUnitServing(int n);
-
-  /// No description provided for @suppUnitIu.
-  ///
-  /// In en, this message translates to:
-  /// **'IU'**
-  String get suppUnitIu;
-
-  /// No description provided for @suppLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Left'**
-  String get suppLeft;
-
-  /// No description provided for @suppLeftHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional'**
-  String get suppLeftHint;
-
-  /// No description provided for @suppLeftFor.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{Left for 1 day} other{Left for {n} days}}'**
-  String suppLeftFor(int n);
-
-  /// No description provided for @suppForDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{1 day} other{{n} days}}'**
-  String suppForDays(int n);
-
-  /// No description provided for @suppRanOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Ran out'**
-  String get suppRanOut;
 
   /// No description provided for @lightSession.
   ///
@@ -13226,311 +10745,11 @@ abstract class AppLocalizations {
   /// **'Move group down'**
   String get groupMoveDown;
 
-  /// No description provided for @mealAiRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask an AI'**
-  String get mealAiRow;
-
-  /// No description provided for @mealAiRowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy a request, paste the answer'**
-  String get mealAiRowHint;
-
-  /// No description provided for @mealAiTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Meals with AI'**
-  String get mealAiTitle;
-
-  /// No description provided for @mealAiSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Works with any chatbot. The app stays offline.'**
-  String get mealAiSubtitle;
-
-  /// No description provided for @mealAiStepAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask'**
-  String get mealAiStepAsk;
-
-  /// No description provided for @mealAiStepPaste.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste'**
-  String get mealAiStepPaste;
-
-  /// No description provided for @mealAiWholeDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Whole day'**
-  String get mealAiWholeDay;
-
-  /// No description provided for @mealAiTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Target'**
-  String get mealAiTarget;
-
-  /// No description provided for @mealAiLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'You have {kcal} and {protein} g of protein left today'**
-  String mealAiLeft(String kcal, int protein);
-
-  /// No description provided for @mealAiStyle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your taste'**
-  String get mealAiStyle;
-
-  /// No description provided for @mealAiTagProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'High protein'**
-  String get mealAiTagProtein;
-
-  /// No description provided for @mealAiTagVeggie.
-  ///
-  /// In en, this message translates to:
-  /// **'Vegetarian'**
-  String get mealAiTagVeggie;
-
-  /// No description provided for @mealAiTagVegan.
-  ///
-  /// In en, this message translates to:
-  /// **'Vegan'**
-  String get mealAiTagVegan;
-
-  /// No description provided for @mealAiTagNoGluten.
-  ///
-  /// In en, this message translates to:
-  /// **'Gluten free'**
-  String get mealAiTagNoGluten;
-
-  /// No description provided for @mealAiTagNoLactose.
-  ///
-  /// In en, this message translates to:
-  /// **'Lactose free'**
-  String get mealAiTagNoLactose;
-
-  /// No description provided for @mealAiTagQuick.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick'**
-  String get mealAiTagQuick;
-
-  /// No description provided for @mealAiTagNoCook.
-  ///
-  /// In en, this message translates to:
-  /// **'No cooking'**
-  String get mealAiTagNoCook;
-
-  /// No description provided for @mealAiTagCheap.
-  ///
-  /// In en, this message translates to:
-  /// **'Budget'**
-  String get mealAiTagCheap;
-
-  /// No description provided for @mealAiNotesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'I have at home… I don’t like… allergies…'**
-  String get mealAiNotesHint;
-
-  /// No description provided for @mealAiOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'Options'**
-  String get mealAiOptions;
-
-  /// No description provided for @mealAiCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy request'**
-  String get mealAiCopy;
-
-  /// No description provided for @mealAiCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Request copied'**
-  String get mealAiCopied;
-
-  /// No description provided for @mealAiCopiedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste it into your AI and come back here with the answer'**
-  String get mealAiCopiedHint;
-
-  /// No description provided for @mealAiShowText.
-  ///
-  /// In en, this message translates to:
-  /// **'See the request'**
-  String get mealAiShowText;
-
-  /// No description provided for @mealAiHideText.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide the request'**
-  String get mealAiHideText;
-
-  /// No description provided for @mealAiPasteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste the AI’s answer here'**
-  String get mealAiPasteHint;
-
-  /// No description provided for @mealAiReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Review answer'**
-  String get mealAiReview;
-
-  /// No description provided for @mealAiUnreadable.
-  ///
-  /// In en, this message translates to:
-  /// **'I couldn’t find any food in that text'**
-  String get mealAiUnreadable;
-
-  /// No description provided for @mealAiUnreadableHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask the AI to send only the JSON, in one code block, with the format of the request.'**
-  String get mealAiUnreadableHint;
-
-  /// No description provided for @mealAiCopyFix.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy that sentence'**
-  String get mealAiCopyFix;
-
-  /// No description provided for @mealAiOption.
-  ///
-  /// In en, this message translates to:
-  /// **'Option {n}'**
-  String mealAiOption(int n);
-
-  /// No description provided for @mealAiAddTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to {meal}'**
-  String mealAiAddTo(String meal);
-
-  /// No description provided for @mealAiAddDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to today'**
-  String get mealAiAddDay;
-
-  /// No description provided for @mealAiAddPick.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get mealAiAddPick;
-
-  /// No description provided for @mealAiAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{1 food added} other{{n} foods added}}'**
-  String mealAiAdded(int n);
-
-  /// No description provided for @mealAiSaveRecipe.
-  ///
-  /// In en, this message translates to:
-  /// **'Save as a recipe'**
-  String get mealAiSaveRecipe;
-
-  /// No description provided for @mealAiSavePlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Save as a plan'**
-  String get mealAiSavePlan;
-
-  /// No description provided for @mealAiRecipeSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipe saved'**
-  String get mealAiRecipeSaved;
-
-  /// No description provided for @mealAiPlanSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan saved'**
-  String get mealAiPlanSaved;
-
-  /// No description provided for @mealAiFlagEstimated.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimated by the AI'**
-  String get mealAiFlagEstimated;
-
-  /// No description provided for @mealAiFlagAdjusted.
-  ///
-  /// In en, this message translates to:
-  /// **'Calories fixed to match the macros'**
-  String get mealAiFlagAdjusted;
-
-  /// No description provided for @mealAiFlagDoubtful.
-  ///
-  /// In en, this message translates to:
-  /// **'Doesn’t add up, check it'**
-  String get mealAiFlagDoubtful;
-
-  /// No description provided for @mealAiFlagNoValues.
-  ///
-  /// In en, this message translates to:
-  /// **'No nutrition values'**
-  String get mealAiFlagNoValues;
-
-  /// No description provided for @mealAiFlagNoAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'No amount given'**
-  String get mealAiFlagNoAmount;
-
-  /// No description provided for @mealAiTruncated.
-  ///
-  /// In en, this message translates to:
-  /// **'The answer looks cut off. I kept the complete foods.'**
-  String get mealAiTruncated;
-
-  /// No description provided for @mealAiAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get mealAiAmount;
-
-  /// No description provided for @mealAiTargetLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Target {kcal}'**
-  String mealAiTargetLine(String kcal);
-
-  /// No description provided for @mealAiNothingChosen.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on at least one food'**
-  String get mealAiNothingChosen;
-
   /// No description provided for @cholesterolLabel.
   ///
   /// In en, this message translates to:
   /// **'Cholesterol'**
   String get cholesterolLabel;
-
-  /// No description provided for @mealAiFlagMatched.
-  ///
-  /// In en, this message translates to:
-  /// **'Same as a food you saved'**
-  String get mealAiFlagMatched;
-
-  /// No description provided for @mealAiNotSame.
-  ///
-  /// In en, this message translates to:
-  /// **'Not the same'**
-  String get mealAiNotSame;
 
   /// No description provided for @homeOrderRow.
   ///
@@ -13640,12 +10859,6 @@ abstract class AppLocalizations {
   /// **'After the last set, before the next exercise'**
   String get changeRestHint;
 
-  /// No description provided for @notifSuppTake.
-  ///
-  /// In en, this message translates to:
-  /// **'Taken'**
-  String get notifSuppTake;
-
   /// No description provided for @sideRest.
   ///
   /// In en, this message translates to:
@@ -13688,156 +10901,6 @@ abstract class AppLocalizations {
   /// **'Restart'**
   String get gfxRestart;
 
-  /// No description provided for @webSynced.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated with changes from another device'**
-  String get webSynced;
-
-  /// No description provided for @webSyncedPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Your phone\'s changes are in'**
-  String get webSyncedPhone;
-
-  /// No description provided for @webWelcomeBlurb.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything stays on your own server. No account, no cloud, nothing to pay.'**
-  String get webWelcomeBlurb;
-
-  /// No description provided for @webOwnServer.
-  ///
-  /// In en, this message translates to:
-  /// **'Your server, your rules'**
-  String get webOwnServer;
-
-  /// No description provided for @webOwnServerWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'No accounts and no third-party cloud. Your data lives where you run it.'**
-  String get webOwnServerWhy;
-
-  /// No description provided for @webServerSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved on your server'**
-  String get webServerSaved;
-
-  /// No description provided for @webServerOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Can\'t reach your server'**
-  String get webServerOffline;
-
-  /// No description provided for @webServerLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved in this browser'**
-  String get webServerLocal;
-
-  /// No description provided for @webServerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your server'**
-  String get webServerTitle;
-
-  /// No description provided for @webPhoneLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Last copy from your phone: {date}'**
-  String webPhoneLast(String date);
-
-  /// No description provided for @webPhoneNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No copy from your phone yet'**
-  String get webPhoneNone;
-
-  /// No description provided for @webPhoneScan.
-  ///
-  /// In en, this message translates to:
-  /// **'Get from phone'**
-  String get webPhoneScan;
-
-  /// No description provided for @webPhoneExport.
-  ///
-  /// In en, this message translates to:
-  /// **'Send to phone'**
-  String get webPhoneExport;
-
-  /// No description provided for @webPhoneExportDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Left in the shared folder. Your phone brings it in when it syncs'**
-  String get webPhoneExportDone;
-
-  /// No description provided for @webPhoneImported.
-  ///
-  /// In en, this message translates to:
-  /// **'Your phone\'s changes are in'**
-  String get webPhoneImported;
-
-  /// No description provided for @webPhoneNothing.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing new from your phone'**
-  String get webPhoneNothing;
-
-  /// No description provided for @webPhoneHow.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on automatic backups on your phone into a folder you sync with Syncthing. The server and the phone bring in each other\'s changes on their own, and merging never deletes anything.'**
-  String get webPhoneHow;
-
-  /// No description provided for @webPhoneGuide.
-  ///
-  /// In en, this message translates to:
-  /// **'How to set it up'**
-  String get webPhoneGuide;
-
-  /// No description provided for @webSignOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out'**
-  String get webSignOut;
-
-  /// No description provided for @wearSyncTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get wearSyncTitle;
-
-  /// No description provided for @wearSyncNever.
-  ///
-  /// In en, this message translates to:
-  /// **'Not synced yet'**
-  String get wearSyncNever;
-
-  /// No description provided for @wearSyncLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Synced {when}'**
-  String wearSyncLast(String when);
-
-  /// No description provided for @wearSyncWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{1 workout waiting to go to the phone} other{{n} workouts waiting to go to the phone}}'**
-  String wearSyncWaiting(int n);
-
-  /// No description provided for @wearSyncNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync now'**
-  String get wearSyncNow;
-
-  /// No description provided for @wearSyncHow.
-  ///
-  /// In en, this message translates to:
-  /// **'On your phone, turn on Settings › Wear OS watch and open TREN on both.'**
-  String get wearSyncHow;
-
   /// No description provided for @routinesOrder.
   ///
   /// In en, this message translates to:
@@ -13850,137 +10913,11 @@ abstract class AppLocalizations {
   /// **'Drag to change the order they show in.'**
   String get routinesOrderHint;
 
-  /// No description provided for @webPhoneOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone sync is off on this server'**
-  String get webPhoneOff;
-
   /// No description provided for @toolGroupBody.
   ///
   /// In en, this message translates to:
   /// **'Body'**
   String get toolGroupBody;
-
-  /// No description provided for @toolNameProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'Protein'**
-  String get toolNameProtein;
-
-  /// No description provided for @toolTitleProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily protein'**
-  String get toolTitleProtein;
-
-  /// No description provided for @toolDescProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'How much protein a day'**
-  String get toolDescProtein;
-
-  /// No description provided for @toolHintProtein.
-  ///
-  /// In en, this message translates to:
-  /// **'Grams a day, spread over your meals'**
-  String get toolHintProtein;
-
-  /// No description provided for @proteinGoalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Goal'**
-  String get proteinGoalLabel;
-
-  /// No description provided for @proteinExplain.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on the range most studies agree on for people who train: more when you are losing weight, to keep your muscle. Going over it is safe, it just adds little.'**
-  String get proteinExplain;
-
-  /// No description provided for @toolNameWater.
-  ///
-  /// In en, this message translates to:
-  /// **'Water'**
-  String get toolNameWater;
-
-  /// No description provided for @toolTitleWater.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily water'**
-  String get toolTitleWater;
-
-  /// No description provided for @toolDescWater.
-  ///
-  /// In en, this message translates to:
-  /// **'How much to drink a day'**
-  String get toolDescWater;
-
-  /// No description provided for @toolHintWater.
-  ///
-  /// In en, this message translates to:
-  /// **'Litres a day, food included'**
-  String get toolHintWater;
-
-  /// No description provided for @waterTrainingLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Training a day'**
-  String get waterTrainingLabel;
-
-  /// No description provided for @waterExplain.
-  ///
-  /// In en, this message translates to:
-  /// **'About 35 ml per kilo of body weight, plus some extra for each minute you train. Drink more on hot days.'**
-  String get waterExplain;
-
-  /// No description provided for @autoBackupSync.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync now'**
-  String get autoBackupSync;
-
-  /// No description provided for @autoBackupMerged.
-  ///
-  /// In en, this message translates to:
-  /// **'Changes from your other devices are in'**
-  String get autoBackupMerged;
-
-  /// No description provided for @autoBackupSyncHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.'**
-  String get autoBackupSyncHint;
-
-  /// No description provided for @webPhoneFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared folder'**
-  String get webPhoneFolder;
-
-  /// No description provided for @webPhoneFolderHow.
-  ///
-  /// In en, this message translates to:
-  /// **'Chosen when you install the server. To change it, set TREN_SYNC in the server\'s .env file and restart it.'**
-  String get webPhoneFolderHow;
-
-  /// No description provided for @webPhoneOffHow.
-  ///
-  /// In en, this message translates to:
-  /// **'To turn it on, remove TREN_SYNC=off from the server\'s .env file and restart it.'**
-  String get webPhoneOffHow;
-
-  /// No description provided for @webPhoneDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =0{No phone has synced yet} =1{1 phone synced} other{{n} phones synced}}'**
-  String webPhoneDevices(int n);
-
-  /// No description provided for @webPhoneError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t read the folder: {error}'**
-  String webPhoneError(String error);
 
   /// No description provided for @duplicateExercise.
   ///
@@ -13993,132 +10930,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} (copy)'**
   String exerciseCopyName(String name);
-
-  /// No description provided for @foodAiRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill in with an AI'**
-  String get foodAiRow;
-
-  /// No description provided for @foodAiRowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'From a label, a screenshot or a link'**
-  String get foodAiRowHint;
-
-  /// No description provided for @foodAiTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Food with AI'**
-  String get foodAiTitle;
-
-  /// No description provided for @foodAiHow.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.'**
-  String get foodAiHow;
-
-  /// No description provided for @foodAiCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'The form fills itself in. Check the values against the label before saving.'**
-  String get foodAiCheck;
-
-  /// No description provided for @foodAiFill.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill in the food'**
-  String get foodAiFill;
-
-  /// No description provided for @foodAiFilled.
-  ///
-  /// In en, this message translates to:
-  /// **'Food filled in'**
-  String get foodAiFilled;
-
-  /// No description provided for @foodAiFilledHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the values before saving'**
-  String get foodAiFilledHint;
-
-  /// No description provided for @fastAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a past fast'**
-  String get fastAdd;
-
-  /// No description provided for @fastAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a fast'**
-  String get fastAddTitle;
-
-  /// No description provided for @fastEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit fast'**
-  String get fastEditTitle;
-
-  /// No description provided for @fastStartRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get fastStartRow;
-
-  /// No description provided for @fastEndRow.
-  ///
-  /// In en, this message translates to:
-  /// **'End'**
-  String get fastEndRow;
-
-  /// No description provided for @fastEndedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'When did you end it?'**
-  String get fastEndedAt;
-
-  /// No description provided for @fastLasted.
-  ///
-  /// In en, this message translates to:
-  /// **'Lasted {time}'**
-  String fastLasted(String time);
-
-  /// No description provided for @fastErrFuture.
-  ///
-  /// In en, this message translates to:
-  /// **'The end can\'t be later than now'**
-  String get fastErrFuture;
-
-  /// No description provided for @fastErrOrder.
-  ///
-  /// In en, this message translates to:
-  /// **'The end has to come after the start'**
-  String get fastErrOrder;
-
-  /// No description provided for @fastErrShort.
-  ///
-  /// In en, this message translates to:
-  /// **'A fast lasts at least 10 minutes'**
-  String get fastErrShort;
-
-  /// No description provided for @fastErrOverlap.
-  ///
-  /// In en, this message translates to:
-  /// **'It overlaps another fast'**
-  String get fastErrOverlap;
-
-  /// No description provided for @fastSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast saved'**
-  String get fastSaved;
-
-  /// No description provided for @fastAdjust.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjust'**
-  String get fastAdjust;
 
   /// No description provided for @keepCounting.
   ///
@@ -14330,12 +11141,6 @@ abstract class AppLocalizations {
   /// **'I forgot to end my fast'**
   String get helpFastQ;
 
-  /// No description provided for @helpFastA.
-  ///
-  /// In en, this message translates to:
-  /// **'End it and tap “{adjust}” on the notice, or tap the fast in the fasting sheet to change its times.'**
-  String helpFastA(String adjust);
-
   /// No description provided for @helpGo.
   ///
   /// In en, this message translates to:
@@ -14390,18 +11195,6 @@ abstract class AppLocalizations {
   /// **'Yes: “{row}” in Settings › {section}. It shows the barcode or QR code to scan at the door.'**
   String helpPassA(String row, String section);
 
-  /// No description provided for @helpStepsQ.
-  ///
-  /// In en, this message translates to:
-  /// **'Why don’t I see my steps?'**
-  String get helpStepsQ;
-
-  /// No description provided for @helpStepsA.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps are read from Health Connect, which comes with Android 14 and later. On older phones it isn’t available. If you have it, turn on “{row}” in Settings › {section}.'**
-  String helpStepsA(String row, String section);
-
   /// No description provided for @helpNfcQ.
   ///
   /// In en, this message translates to:
@@ -14414,179 +11207,11 @@ abstract class AppLocalizations {
   /// **'Yes, with an NFC sticker: “{row}” in Settings › {section}. Stick it at the gym and tapping it opens today’s workout.'**
   String helpNfcA(String row, String section);
 
-  /// No description provided for @helpCleanQ.
-  ///
-  /// In en, this message translates to:
-  /// **'How do I make the Nutrition screen cleaner?'**
-  String get helpCleanQ;
-
-  /// No description provided for @helpCleanA.
-  ///
-  /// In en, this message translates to:
-  /// **'In Nutrition, tap the sliders button at the top (“{button}”) and turn off whatever you don’t track.'**
-  String helpCleanA(String button);
-
   /// No description provided for @alsoWorksMuscles.
   ///
   /// In en, this message translates to:
   /// **'Also works {muscles}'**
   String alsoWorksMuscles(String muscles);
-
-  /// No description provided for @wearSyncAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow Bluetooth'**
-  String get wearSyncAllow;
-
-  /// No description provided for @wearSyncSearching.
-  ///
-  /// In en, this message translates to:
-  /// **'Looking for the phone…'**
-  String get wearSyncSearching;
-
-  /// No description provided for @wearSyncNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone not found'**
-  String get wearSyncNotFound;
-
-  /// No description provided for @wearSyncBluetoothOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Bluetooth is off'**
-  String get wearSyncBluetoothOff;
-
-  /// No description provided for @watchRow.
-  ///
-  /// In en, this message translates to:
-  /// **'Wear OS watch'**
-  String get watchRow;
-
-  /// No description provided for @watchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Wear OS watch'**
-  String get watchTitle;
-
-  /// No description provided for @watchSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your routines on your wrist, your workouts back on your phone'**
-  String get watchSubtitle;
-
-  /// No description provided for @watchPoint1.
-  ///
-  /// In en, this message translates to:
-  /// **'Install TREN on the watch'**
-  String get watchPoint1;
-
-  /// No description provided for @watchPoint1Body.
-  ///
-  /// In en, this message translates to:
-  /// **'It\'s the same app as on the phone. Tap to see the install guide.'**
-  String get watchPoint1Body;
-
-  /// No description provided for @watchPoint2.
-  ///
-  /// In en, this message translates to:
-  /// **'Open TREN on both'**
-  String get watchPoint2;
-
-  /// No description provided for @watchPoint2Body.
-  ///
-  /// In en, this message translates to:
-  /// **'They sync on their own over the Bluetooth that already links phone and watch. No internet.'**
-  String get watchPoint2Body;
-
-  /// No description provided for @watchPoint3.
-  ///
-  /// In en, this message translates to:
-  /// **'Train with the watch'**
-  String get watchPoint3;
-
-  /// No description provided for @watchPoint3Body.
-  ///
-  /// In en, this message translates to:
-  /// **'What you do on the watch reaches the phone the next time both are open.'**
-  String get watchPoint3Body;
-
-  /// No description provided for @watchUse.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync with the watch'**
-  String get watchUse;
-
-  /// No description provided for @watchUseHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Only if you have a watch. It asks to use Bluetooth'**
-  String get watchUseHint;
-
-  /// No description provided for @watchTurnOnBluetooth.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on Bluetooth'**
-  String get watchTurnOnBluetooth;
-
-  /// No description provided for @watchSyncNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync now'**
-  String get watchSyncNow;
-
-  /// No description provided for @watchSearching.
-  ///
-  /// In en, this message translates to:
-  /// **'Looking for the watch…'**
-  String get watchSearching;
-
-  /// No description provided for @watchSearchingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Open TREN on the watch if it isn\'t open yet.'**
-  String get watchSearchingHint;
-
-  /// No description provided for @watchBluetoothOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Bluetooth is off.'**
-  String get watchBluetoothOff;
-
-  /// No description provided for @watchNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t find the watch. Open TREN on it and try again.'**
-  String get watchNotFound;
-
-  /// No description provided for @watchNever.
-  ///
-  /// In en, this message translates to:
-  /// **'Not synced yet.'**
-  String get watchNever;
-
-  /// No description provided for @watchLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Synced {when}.'**
-  String watchLast(String when);
-
-  /// No description provided for @watchLastWith.
-  ///
-  /// In en, this message translates to:
-  /// **'Synced with {name} {when}.'**
-  String watchLastWith(String name, String when);
-
-  /// No description provided for @watchTip.
-  ///
-  /// In en, this message translates to:
-  /// **'Beta: not tested on every watch yet. If it fails, tell us on GitHub.'**
-  String get watchTip;
-
-  /// No description provided for @mineralsTracker.
-  ///
-  /// In en, this message translates to:
-  /// **'Iron and potassium'**
-  String get mineralsTracker;
 
   /// No description provided for @ironLabel.
   ///
@@ -14599,18 +11224,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Potassium'**
   String get potassiumLabel;
-
-  /// No description provided for @mineralsCoverage.
-  ///
-  /// In en, this message translates to:
-  /// **'{known} of {total} foods today have iron and potassium'**
-  String mineralsCoverage(int known, int total);
-
-  /// No description provided for @mineralsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.'**
-  String get mineralsHint;
 
   /// No description provided for @qsRow.
   ///
@@ -15026,30 +11639,6 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get breathDone;
 
-  /// No description provided for @mealAiNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'The AI answered in words, with no data'**
-  String get mealAiNoData;
-
-  /// No description provided for @mealAiNoDataHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.'**
-  String get mealAiNoDataHint;
-
-  /// No description provided for @mealAiCutOff.
-  ///
-  /// In en, this message translates to:
-  /// **'The answer got cut off'**
-  String get mealAiCutOff;
-
-  /// No description provided for @mealAiCutOffHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask it to send the rest, or to answer with fewer foods.'**
-  String get mealAiCutOffHint;
-
   /// No description provided for @recoveryGoal.
   ///
   /// In en, this message translates to:
@@ -15302,18 +11891,6 @@ abstract class AppLocalizations {
   /// **'Your estimated 1RM is {x}× your body weight'**
   String bodyweightRatio(String x);
 
-  /// No description provided for @healthAddReading.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a reading'**
-  String get healthAddReading;
-
-  /// No description provided for @healthFromYours.
-  ///
-  /// In en, this message translates to:
-  /// **'From Health Connect and your own readings · last 30 days'**
-  String get healthFromYours;
-
   /// No description provided for @reportKindSummary.
   ///
   /// In en, this message translates to:
@@ -15338,18 +11915,6 @@ abstract class AppLocalizations {
   /// **'For your coach: every workout with its sets, RPE and notes'**
   String get reportKindTrainingHint;
 
-  /// No description provided for @reportKindNutrition.
-  ///
-  /// In en, this message translates to:
-  /// **'Nutrition'**
-  String get reportKindNutrition;
-
-  /// No description provided for @reportKindNutritionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For your nutritionist: goals, daily totals and every meal'**
-  String get reportKindNutritionHint;
-
   /// No description provided for @reportKindFull.
   ///
   /// In en, this message translates to:
@@ -15359,26 +11924,14 @@ abstract class AppLocalizations {
   /// No description provided for @reportKindFullHint.
   ///
   /// In en, this message translates to:
-  /// **'Training, nutrition, body and health, day by day'**
+  /// **'Training, body measurements and daily activity, day by day.'**
   String get reportKindFullHint;
-
-  /// No description provided for @reportKindFullNoFoodHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Training, body and health, day by day'**
-  String get reportKindFullNoFoodHint;
 
   /// No description provided for @reportKickerTraining.
   ///
   /// In en, this message translates to:
   /// **'DETAILED TRAINING REPORT'**
   String get reportKickerTraining;
-
-  /// No description provided for @reportKickerNutrition.
-  ///
-  /// In en, this message translates to:
-  /// **'NUTRITION REPORT'**
-  String get reportKickerNutrition;
 
   /// No description provided for @reportKickerFull.
   ///
@@ -15391,12 +11944,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workout log'**
   String get reportWorkoutLog;
-
-  /// No description provided for @reportFoodLog.
-  ///
-  /// In en, this message translates to:
-  /// **'Food log'**
-  String get reportFoodLog;
 
   /// No description provided for @reportDayByDay.
   ///
@@ -15416,18 +11963,6 @@ abstract class AppLocalizations {
   /// **'Goal on rest days'**
   String get reportGoalsRest;
 
-  /// No description provided for @reportKcalOnTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Days within 10 % of the calorie goal'**
-  String get reportKcalOnTarget;
-
-  /// No description provided for @reportProteinMet.
-  ///
-  /// In en, this message translates to:
-  /// **'Days reaching the protein goal'**
-  String get reportProteinMet;
-
   /// No description provided for @reportDailyTotals.
   ///
   /// In en, this message translates to:
@@ -15446,18 +11981,6 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 reading} other{{n} readings}}'**
   String reportReadings(int n);
 
-  /// No description provided for @reportHealthAvg.
-  ///
-  /// In en, this message translates to:
-  /// **'Health · daily average'**
-  String get reportHealthAvg;
-
-  /// No description provided for @reportBodyHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'Body and health'**
-  String get reportBodyHealth;
-
   /// No description provided for @reportCopyMarkdown.
   ///
   /// In en, this message translates to:
@@ -15470,35 +11993,41 @@ abstract class AppLocalizations {
   /// **'Detailed reports cover up to {n} days, ending on the last day you chose.'**
   String reportDetailCap(int n);
 
-  /// No description provided for @nutritionCopyDay.
+  /// No description provided for @seeAll.
   ///
   /// In en, this message translates to:
-  /// **'Copy the day'**
-  String get nutritionCopyDay;
+  /// **'See all'**
+  String get seeAll;
 
-  /// No description provided for @nutritionCopyFood.
+  /// No description provided for @developedByAnadi.
   ///
   /// In en, this message translates to:
-  /// **'Food only'**
-  String get nutritionCopyFood;
+  /// **'Developed by Anadi Rathore'**
+  String get developedByAnadi;
 
-  /// No description provided for @nutritionCopyFoodHint.
+  /// No description provided for @githubProfileLabel.
   ///
   /// In en, this message translates to:
-  /// **'Meals, foods, calories and macros'**
-  String get nutritionCopyFoodHint;
+  /// **'GitHub · github.com/Te4Kettle'**
+  String get githubProfileLabel;
 
-  /// No description provided for @nutritionCopyAll.
+  /// No description provided for @aboutTren.
   ///
   /// In en, this message translates to:
-  /// **'The whole day'**
-  String get nutritionCopyAll;
+  /// **'About TREN'**
+  String get aboutTren;
 
-  /// No description provided for @nutritionCopyAllHint.
+  /// No description provided for @openSourceAttribution.
   ///
   /// In en, this message translates to:
-  /// **'Also your workout, weight and health data'**
-  String get nutritionCopyAllHint;
+  /// **'Open-source attribution'**
+  String get openSourceAttribution;
+
+  /// No description provided for @basedOnGymManeByInlitX.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on GymMane by InlitX'**
+  String get basedOnGymManeByInlitX;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

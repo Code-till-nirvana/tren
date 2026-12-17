@@ -294,18 +294,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetHintWeek => 'Your week\'s plan, day by day';
 
   @override
-  String get supportHintBug => 'Tell me what broke, on GitHub';
-
-  @override
-  String get supportHintFeature => 'Suggest an idea for the app';
-
-  @override
-  String get supportHintStar => 'Helps more people find it';
-
-  @override
-  String get supportHintCoffee => 'Supports development. Free and with no ads';
-
-  @override
   String get bodyweightNoteHint => 'Add a note: how you feel, what you are trying… (optional)';
 
   @override
@@ -667,9 +655,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCardFocus => 'Today';
 
   @override
-  String get homeCardSteps => 'Steps';
-
-  @override
   String get homeCardWeek => 'This week';
 
   @override
@@ -698,15 +683,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calmMotionHint => 'Screens appear without sliding in';
-
-  @override
-  String get dishArchive => 'Archive';
-
-  @override
-  String get dishUnarchive => 'Restore';
-
-  @override
-  String get dishArchivedToast => 'Dish archived';
 
   @override
   String get filterShowLabel => 'Show';
@@ -1287,21 +1263,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetDone => 'All data deleted';
 
   @override
-  String get support => 'SUPPORT';
-
-  @override
-  String get reportBug => 'Report a bug';
-
-  @override
-  String get requestFeature => 'Request a feature';
-
-  @override
-  String get starOnGithub => 'Star on GitHub';
-
-  @override
-  String get buyCoffee => 'Buy me a coffee';
-
-  @override
   String get cantOpenLink => 'Couldn\'t open the link';
 
   @override
@@ -1397,10 +1358,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bgNone => 'None';
 
   @override
-  String get bgDots => 'Dots';
+  String get bgDots => 'Flow';
 
   @override
-  String get bgGrid => 'Grid';
+  String get bgGrid => 'Contours';
 
   @override
   String get exportCsv => 'Export workouts (CSV)';
@@ -1465,9 +1426,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aboutTREN => 'About TREN';
-
-  @override
   String get yourProfile => 'YOUR PROFILE';
 
   @override
@@ -1481,15 +1439,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sexLabel => 'SEX';
-
-  @override
-  String get macroProtein => 'PROTEIN';
-
-  @override
-  String get macroCarbs => 'CARBS';
-
-  @override
-  String get macroFat => 'FAT';
 
   @override
   String get male => 'Male';
@@ -3166,47 +3115,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeWeekStatsHint => 'Volume, sets and PRs of the week';
 
   @override
-  String get stepsSetting => 'Steps from Health Connect';
-
-  @override
-  String get stepsSettingHint => 'Today\'s steps on Home';
-
-  @override
-  String get stepsToday => 'Steps today';
-
-  @override
-  String stepsOfGoal(String goal) {
-    return 'of $goal';
-  }
-
-  @override
-  String stepsTodayCount(String count) {
-    return '$count steps today';
-  }
-
-  @override
-  String get stepsGoal => 'Daily step goal';
-
-  @override
-  String get stepsNoAccess => 'No access to your steps';
-
-  @override
-  String get stepsGrant => 'Tap to allow it in Health Connect';
-
-  @override
-  String get stepsInfoRead =>
-      'It only reads your step count. It never reads anything else or writes to Health Connect.';
-
-  @override
-  String get stepsInfoLocal => 'Your steps stay on your phone. TREN never connects to the internet.';
-
-  @override
-  String get stepsInfoOff => 'Turn it off anytime in Settings or in Health Connect.';
-
-  @override
-  String get stepsManage => 'Manage permission';
-
-  @override
   String get routineDoneToday => 'Done for today · nice work';
 
   @override
@@ -3554,54 +3462,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseSettingsHint => 'Rest, progression, warm-up and more';
 
   @override
-  String get appIcon => 'App icon';
-
-  @override
-  String get appIconHint => 'How TREN looks on your home screen';
-
-  @override
-  String get appIconColors => 'Colors';
-
-  @override
-  String get appIconDesigns => 'Designs';
-
-  @override
-  String get appIconNote => 'Your home screen may take a few seconds to show the change.';
-
-  @override
-  String get appIconDefault => 'Original';
-
-  @override
-  String get appIconLight => 'Light';
-
-  @override
-  String get appIconSand => 'Sand';
-
-  @override
-  String get appIconGraphite => 'Graphite';
-
-  @override
-  String get appIconSage => 'Sage';
-
-  @override
-  String get appIconNight => 'Night';
-
-  @override
-  String get appIconMaterial => 'Material';
-
-  @override
-  String get appIconMedal => 'Medal';
-
-  @override
-  String get appIconGlass => 'Glass';
-
-  @override
-  String get appIconStopwatch => 'Stopwatch';
-
-  @override
-  String get appIconMarble => 'Marble';
-
-  @override
   String get nfcRow => 'NFC sticker';
 
   @override
@@ -3922,92 +3782,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mergedToast => 'History merged';
 
   @override
-  String get nutrition => 'Nutrition';
-
-  @override
-  String get nutritionHomeEmpty => 'Water, protein and calories';
-
-  @override
-  String nutritionHomeDetail(String energy, int protein) {
-    return '$energy · $protein g protein';
-  }
-
-  @override
-  String get nutritionToday => 'Today';
-
-  @override
-  String get nutritionYesterday => 'Yesterday';
-
-  @override
-  String get nutritionGoals => 'Daily goals';
-
-  @override
-  String get kcalLabel => 'CALORIES';
-
-  @override
-  String get kcalOver => 'over';
-
-  @override
-  String get waterLabel => 'WATER';
-
-  @override
-  String get waterDone => 'Goal reached';
-
-  @override
-  String get waterCustom => 'Other amount';
-
-  @override
   String get glassSize => 'Glass size';
-
-  @override
-  String get supplementsLabel => 'SUPPLEMENTS';
-
-  @override
-  String get supplementsEmpty => 'Tap one to add it, or + for your own.';
-
-  @override
-  String get addSupplement => 'New supplement';
-
-  @override
-  String get supplementNameHint => 'Creatine, vitamin D…';
-
-  @override
-  String removeSupplementTitle(String name) {
-    return 'Remove $name?';
-  }
-
-  @override
-  String get removeSupplementBody => 'The days you marked it as taken go with it.';
-
-  @override
-  String get suppCreatine => 'Creatine';
-
-  @override
-  String get suppVitaminD => 'Vitamin D';
-
-  @override
-  String get suppOmega3 => 'Omega-3';
-
-  @override
-  String get suppMagnesium => 'Magnesium';
-
-  @override
-  String get suppMultivitamin => 'Multivitamin';
-
-  @override
-  String get suppCaffeine => 'Caffeine';
-
-  @override
-  String get myFoods => 'My foods';
-
-  @override
-  String get newFood => 'New food';
-
-  @override
-  String get editFood => 'Edit food';
-
-  @override
-  String get foodNameHint => 'Whey protein, oats, bread…';
 
   @override
   String get servingLabel => 'SERVING';
@@ -4022,9 +3797,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servingsLabel => 'Servings';
 
   @override
-  String get foodPhotoHint => 'On a plain background it turns into a sticker.';
-
-  @override
   String get cutoutWorking => 'Cutting out…';
 
   @override
@@ -4034,100 +3806,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cutoutKeep => 'Whole photo';
 
   @override
-  String deleteFoodTitle(String name) {
-    return 'Delete $name?';
-  }
-
-  @override
-  String get deleteFoodBody => 'It leaves your foods. What you already logged stays.';
-
-  @override
-  String get mealBreakfast => 'Breakfast';
-
-  @override
-  String get mealLunch => 'Lunch';
-
-  @override
-  String get mealDinner => 'Dinner';
-
-  @override
-  String get mealSnacks => 'Snacks';
-
-  @override
   String get nothingLogged => 'Nothing logged yet.';
-
-  @override
-  String addToMeal(String meal) {
-    return 'Add to $meal';
-  }
 
   @override
   String get quickAdd => 'Quick add';
 
   @override
-  String get quickAddHint => 'Just the numbers, without saving a food.';
-
-  @override
   String get quickAddName => 'What was it? (optional)';
-
-  @override
-  String get logFood => 'Add';
-
-  @override
-  String loggedToast(String meal) {
-    return 'Added to $meal';
-  }
 
   @override
   String get entryRemoved => 'Removed';
 
   @override
   String get goalsFromProfile => 'Calculate from my profile';
-
-  @override
-  String get goalsFromProfileHint =>
-      'Calories from your profile, 1.8 g of protein and 35 ml of water per kg of bodyweight.';
-
-  @override
-  String get kcalEaten => 'Eaten';
-
-  @override
-  String get kcalRemaining => 'Remaining';
-
-  @override
-  String waterTapHint(String amount) {
-    return 'Tap the glass: + $amount';
-  }
-
-  @override
-  String get shakeEmpty => 'Tap to pick your shake';
-
-  @override
-  String shakeTapHint(String name) {
-    return 'Tap: + $name';
-  }
-
-  @override
-  String get shakePick => 'Your shake';
-
-  @override
-  String get shakePickHint => 'Tap the shaker and it gets logged in one go.';
-
-  @override
-  String get proteinLetter => 'P';
-
-  @override
-  String get carbsLetter => 'C';
-
-  @override
-  String get fatLetter => 'F';
-
-  @override
-  String get addBurnedLabel => 'Add burned calories';
-
-  @override
-  String get addBurnedHint =>
-      'Your goal already counts your usual activity. Turn this on only if you set yourself as sedentary: it adds what each workout burns on top of resting.';
 
   @override
   String get amountLabel => 'Amount';
@@ -4141,20 +3832,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bodyweightLabel => 'Bodyweight';
 
   @override
-  String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count foods copied',
-      one: '1 food copied',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get deleteSavedMealBody => 'What you already logged stays as it is.';
-
-  @override
   String get fiberLabel => 'Fiber';
 
   @override
@@ -4162,18 +3839,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sodiumLabel => 'Sodium';
-
-  @override
-  String get foodDatabase => 'Food database';
-
-  @override
-  String get kcalBurned => 'Burned';
-
-  @override
-  String get mealOptions => 'Meal options';
-
-  @override
-  String get moreNutrients => 'Fiber, sugar and sodium';
 
   @override
   String ofGoal(int goal, String unit) {
@@ -4187,9 +3852,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get perServingShort => 'per serving';
-
-  @override
-  String get foodCategory => 'CATEGORY';
 
   @override
   String portionUnit(int count) {
@@ -4234,22 +3896,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recentFoods => 'Recent';
-
-  @override
-  String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count foods', one: '1 food');
-    return '$_temp0';
-  }
-
-  @override
   String get renameLabel => 'Rename';
 
   @override
   String get repeatFrom => 'Repeat from';
-
-  @override
-  String get repeatNone => 'Nothing logged for this meal on other days yet.';
 
   @override
   String get restDayGoals => 'Different goals on rest days';
@@ -4264,50 +3914,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trainingDay => 'Training day';
 
   @override
-  String get saveAsMeal => 'Save as a meal';
-
-  @override
-  String get savedMealNameHint => 'e.g. Usual breakfast';
-
-  @override
-  String get savedMealToast => 'Meal saved';
-
-  @override
-  String get savedMeals => 'Saved meals';
-
-  @override
-  String get searchFoodsHint => 'Search foods';
-
-  @override
-  String get searchFoodsEmpty => 'Search over 500 foods with photos, or add your own.';
-
-  @override
-  String searchFoodsNone(String query) {
-    return 'Nothing found for \"$query\". Create it as your own food.';
-  }
-
-  @override
   String get servingWeight => 'GRAMS';
 
   @override
   String get weekAverage => 'This week';
-
-  @override
-  String get weekAvgEnergy => 'Daily average';
-
-  @override
-  String get weekAvgProtein => 'Protein per day';
-
-  @override
-  String get weekEnergyOnTarget => 'Calories on target';
-
-  @override
-  String get weekProteinOnTarget => 'Protein on target';
-
-  @override
-  String weekProteinAvg(int grams) {
-    return '$grams g protein a day';
-  }
 
   @override
   String weekDaysOnTarget(int met, int days) {
@@ -4327,10 +3937,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekNoData => 'Nothing logged yet';
-
-  @override
-  String get weekOnTargetHint =>
-      'On target: calories within 10% of the goal and at least 90% of the protein.';
 
   @override
   String get weightGoalLabel => 'Goal weight';
@@ -4362,104 +3968,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aminoHis => 'histidine';
-
-  @override
-  String get aminoIle => 'isoleucine';
-
-  @override
-  String get aminoLeu => 'leucine';
-
-  @override
-  String get aminoLys => 'lysine';
-
-  @override
-  String get aminoSaa => 'methionine';
-
-  @override
-  String get aminoAaa => 'phenylalanine';
-
-  @override
-  String get aminoThr => 'threonine';
-
-  @override
-  String get aminoTrp => 'tryptophan';
-
-  @override
-  String get aminoVal => 'valine';
-
-  @override
-  String get animalProtein => 'Animal protein';
-
-  @override
-  String get proteinQuality => 'Protein quality';
-
-  @override
-  String get qualityComplete => 'Complete';
-
-  @override
-  String get qualityAlmost => 'Almost complete';
-
-  @override
-  String get qualityIncomplete => 'Incomplete';
-
-  @override
-  String get qualityNoData => 'No data yet';
-
-  @override
-  String get qualityNoDataHint => 'Log foods from the database to see your amino acids.';
-
-  @override
-  String get qualityAllCovered => 'All nine essential amino acids are covered.';
-
-  @override
-  String qualityLimiting(String amino) {
-    return 'Short on $amino. Pair it with foods rich in it.';
-  }
-
-  @override
-  String qualityCoverage(int pct) {
-    return 'Based on $pct% of your protein: your own foods have no amino acid data.';
-  }
-
-  @override
-  String get fatTypes => 'Fat types';
-
-  @override
-  String get fatSaturated => 'Saturated';
-
-  @override
-  String get fatMono => 'Mono';
-
-  @override
-  String get fatPoly => 'Poly';
-
-  @override
-  String satLimitLine(String grams, int limit) {
-    return 'Saturated $grams g of $limit g max (10% of calories)';
-  }
-
-  @override
   String get sugarSodium => 'Sugar and sodium';
-
-  @override
-  String get shakeCard => 'Protein shake';
-
-  @override
-  String get mealOther => 'Meal';
-
-  @override
-  String get mealAdd => 'Add a meal';
-
-  @override
-  String get mealAddHint => 'e.g. Pre-workout';
-
-  @override
-  String get mealsOfDay => 'Meals of the day';
-
-  @override
-  String get mealsHint =>
-      'Create as many as you want. Removing one moves what you logged in it to the one above.';
 
   @override
   String get trackersTitle => 'Customize';
@@ -4475,9 +3984,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackersCards => 'Cards';
-
-  @override
-  String get prepTitle => 'Meal prep';
 
   @override
   String get prepNewShort => 'New batch';
@@ -4545,13 +4051,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editValues => 'Edit values';
-
-  @override
-  String get editValuesHint =>
-      'Only changes this entry. To fix the food for next time, edit it from My foods.';
-
-  @override
-  String get editLibraryHint => 'Saved as your own food, with the same photo';
 
   @override
   String per100Line(String energy, String unit) {
@@ -4626,22 +4125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catSpice => 'Spices';
 
   @override
-  String get searchFoodsPrompt => 'What did you eat?';
-
-  @override
-  String get shelfEmpty => 'Search a food or take a photo of yours: the ones you log most will show up here.';
-
-  @override
   String get repeatEntry => 'Log again';
-
-  @override
-  String get notifSuppChannel => 'Supplements';
-
-  @override
-  String get notifSuppChannelWhy => 'Daily reminder to take your supplements';
-
-  @override
-  String get energySplit => 'Where the calories come from';
 
   @override
   String get typicalServing => 'Typical serving';
@@ -4652,52 +4136,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get readyDishes => 'Dishes';
-
-  @override
   String weightLastLine(String weight) {
     return 'Last weigh-in $weight';
   }
 
   @override
-  String get proteinAnimalShort => 'Animal';
-
-  @override
-  String get proteinPlantShort => 'Plant';
-
-  @override
-  String kcalFromMacros(String value) {
-    return 'These macros add up to about $value';
-  }
-
-  @override
   String get useValue => 'Use';
-
-  @override
-  String get suppRowHint => 'Tap to mark · hold for details';
-
-  @override
-  String get suppPhoto => 'Photo';
-
-  @override
-  String get suppDose => 'Dose';
-
-  @override
-  String get suppDoseHint => '5 g, 2 capsules…';
-
-  @override
-  String get suppRemind => 'Remind me';
-
-  @override
-  String mealPlanDefault(int n) {
-    return 'Plan $n';
-  }
-
-  @override
-  String get mealPlansTitle => 'Meal plans';
-
-  @override
-  String get mealPlanNew => 'New plan';
 
   @override
   String fromPlan(String name) {
@@ -4709,23 +4153,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planFromDay => 'Copy this day';
-
-  @override
-  String get planNewHint => 'Plan your days like your routines, then log a whole meal with one tap.';
-
-  @override
-  String get planLogDay => 'Log the empty meals';
-
-  @override
-  String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n foods logged',
-      one: '1 food logged',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get planNoPlan => 'No plan';
@@ -4748,52 +4175,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionBeta => 'Beta';
 
   @override
-  String get nutritionBeta => 'Nutrition';
-
-  @override
-  String get nutritionBetaHint => 'Meals, water and supplements';
-
-  @override
-  String get nutritionAboutTitle => 'About Nutrition';
-
-  @override
-  String get nutritionAboutSub => 'What it is, and what it will never be.';
-
-  @override
-  String get nutritionAboutWhatTitle => 'Part of your training';
-
-  @override
-  String get nutritionAboutWhat =>
-      'A simple way to log meals, water, protein and supplements right next to your workouts. TREN is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.';
-
-  @override
-  String get nutritionAboutScanTitle => 'No scanning, ever';
-
-  @override
-  String get nutritionAboutScan =>
-      'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.';
-
-  @override
-  String get nutritionAboutLocalTitle => 'Everything on your phone';
-
-  @override
-  String get nutritionAboutLocal =>
-      'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of TREN.';
-
-  @override
-  String get nutritionAboutBetaTitle => 'Still in beta';
-
-  @override
-  String get nutritionAboutBeta =>
-      'If you miss something, suggest it on GitHub. Just not scanning or a bigger food database: besides your privacy, it would make the app much heavier. Don\'t need Nutrition? Turn it off in Settings and your data stays.';
-
-  @override
-  String get nutritionAboutSuggest => 'Suggest an idea';
-
-  @override
-  String get nutritionAboutOk => 'Got it';
-
-  @override
   String get planShare => 'Share';
 
   @override
@@ -4809,9 +4190,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get planImportNone => 'That file has no meal plans.';
 
   @override
   String get planMoveUp => 'Move up';
@@ -4837,78 +4215,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cutoutByHand => 'Cut out by hand';
-
-  @override
-  String notifSuppTitleFor(String names) {
-    return 'Time to take: $names';
-  }
-
-  @override
-  String get notifSuppTap => 'Tick it off in TREN once you\'ve taken it.';
-
-  @override
-  String get suppNoneToday => 'Nothing to take today.';
-
-  @override
-  String get suppOtherDays => 'Other days';
-
-  @override
-  String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Every $n days', one: 'Every day');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppDaily => 'Every day';
-
-  @override
-  String suppFromDate(String date) {
-    return 'from $date';
-  }
-
-  @override
-  String suppUntilDate(String date) {
-    return 'until $date';
-  }
-
-  @override
-  String get suppSomeDays => 'Some days';
-
-  @override
-  String get suppEveryShort => 'Every X days';
-
-  @override
-  String get suppWhen => 'When';
-
-  @override
-  String get suppEveryLead => 'Every';
-
-  @override
-  String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppStarts => 'Starts';
-
-  @override
-  String get suppEnds => 'Ends';
-
-  @override
-  String get suppTomorrow => 'Tomorrow';
-
-  @override
-  String get suppPickDate => 'Pick a date';
-
-  @override
-  String get suppNever => 'Never';
-
-  @override
-  String get suppOneWeek => 'In 1 week';
-
-  @override
-  String get suppOneMonth => 'In 1 month';
 
   @override
   String get planPickHint => 'Pick the plan for this day, or make a new one.';
@@ -4940,13 +4246,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planDaysQuestion => 'Which days?';
 
   @override
-  String get planDaysHint => 'On those days it shows up in Nutrition so you can log it in one tap.';
-
-  @override
   String get planDaysNone => 'Pick at least one day, or it won\'t show up anywhere.';
-
-  @override
-  String get planNothingToLog => 'Those meals are already logged';
 
   @override
   String get planSave => 'Save plan';
@@ -4958,79 +4258,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planLogRest => 'Log the rest';
 
   @override
-  String get dishNew => 'Create my dish';
-
-  @override
-  String get dishNewHint => 'Pick ingredients and amounts, save it and log it in one tap.';
-
-  @override
-  String get dishEdit => 'Edit dish';
-
-  @override
-  String get dishNameHint => 'E.g. Mum\'s lentils';
-
-  @override
-  String get dishIngredients => 'Ingredients';
-
-  @override
-  String get dishEmptyHint => 'Add what goes in it with the amount you usually eat.';
-
-  @override
-  String get dishSave => 'Save dish';
-
-  @override
-  String get dishNeedsName => 'Give it a name';
-
-  @override
-  String get dishNeedsItems => 'Add at least one ingredient';
-
-  @override
-  String get suppHistory => 'Last 14 days';
-
-  @override
-  String suppTakenOf(int n, int total) {
-    return '$n of $total taken';
-  }
-
-  @override
-  String get suppNoReminder => 'No reminder';
-
-  @override
-  String get suppMarkTaken => 'Mark as taken';
-
-  @override
-  String get suppUnmark => 'Unmark';
-
-  @override
-  String get suppEdit => 'Edit';
-
-  @override
-  String get mealMoveTo => 'Move to';
-
-  @override
-  String get mealClear => 'Clear meal';
-
-  @override
-  String get mealCleared => 'Meal cleared';
-
-  @override
-  String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count foods moved',
-      one: '1 food moved',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get repeatWholeDay => 'Repeat the whole day';
-
-  @override
-  String createFoodNamed(String name) {
-    return 'Create “$name”';
-  }
 
   @override
   String get entryDay => 'Day';
@@ -5039,34 +4267,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get movedToDay => 'Moved';
 
   @override
-  String get favFoodsHint => 'Tap ☆ on a food';
-
-  @override
-  String get favFoodsEmpty => 'Tap the star on any food to keep it here, one tap away.';
-
-  @override
-  String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count meals', one: '1 meal');
-    return '$_temp0';
-  }
-
-  @override
-  String get savedMealsEmpty => 'Save a meal from its ••• menu, or build your own dish.';
-
-  @override
   String get sugarLimitLabel => 'Sugar limit';
 
   @override
   String get sodiumLimitLabel => 'Sodium limit';
-
-  @override
-  String get waterOptions => 'Water options';
-
-  @override
-  String get waterNone => 'No water logged yet.';
-
-  @override
-  String get waterDailyGoal => 'Daily water';
 
   @override
   String get trackersScreen => 'Screen';
@@ -5203,9 +4407,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moveDown => 'Move down';
 
   @override
-  String get widgetNutritionOff => 'Turn on Nutrition in Settings › Beta to use this widget.';
-
-  @override
   String get widgetPickShake => 'Pick your shake';
 
   @override
@@ -5232,24 +4433,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfFooter => 'Free, open source and offline';
-
-  @override
-  String get shakeTag => 'It’s a shake';
-
-  @override
-  String get shakeTagHint => 'It shows up in Your shake';
-
-  @override
-  String get shakeNone => 'Mark your shakes and only those show up here.';
-
-  @override
-  String get shakeMarkLabel => 'MARK AS A SHAKE';
-
-  @override
-  String get shakeNew => 'New shake';
-
-  @override
-  String get shakeUntag => 'Not a shake';
 
   @override
   String get pdfKicker => 'TRAINING PLAN';
@@ -5348,42 +4531,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopwatch => 'Stopwatch';
 
   @override
-  String get proteinSource => 'Protein source';
-
-  @override
-  String get proteinMixedShort => 'Mixed';
-
-  @override
-  String get kcalActive => 'active';
-
-  @override
-  String get kcalEstimated => 'estimated';
-
-  @override
-  String get kcalYours => 'your value';
-
-  @override
-  String kcalTotalRest(String value) {
-    return '$value in total, counting what you burn at rest';
-  }
-
-  @override
   String get inclineLabel => 'Incline';
-
-  @override
-  String get kcalUseOwn => 'Use my value';
-
-  @override
-  String get kcalBackToEstimate => 'Back to the estimate';
-
-  @override
-  String get kcalNeedsData => 'Add distance and time to estimate the calories';
-
-  @override
-  String get kcalHowEstimated => 'Estimated from distance, time, incline and your weight (ACSM formula).';
-
-  @override
-  String get kcalOwnTitle => 'Active calories';
 
   @override
   String get planMine => 'My plan';
@@ -5490,21 +4638,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String leftAfterKcal(String kcal) {
-    return 'You\'ll have $kcal left';
-  }
-
-  @override
-  String leftAfterBoth(String kcal, String grams) {
-    return 'You\'ll have $kcal and $grams g protein left';
-  }
-
-  @override
-  String leftAfterOver(String kcal) {
-    return '$kcal over your goal';
-  }
-
-  @override
   String perDayUnit(String unit) {
     return '$unit a day';
   }
@@ -5555,54 +4688,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archivedRoutines => 'Archived';
 
   @override
-  String get autoBackup => 'Auto backup';
-
-  @override
-  String get autoBackupHint =>
-      'Saves a ZIP with all your data to a folder you choose. Point Nextcloud, Syncthing or any sync app at that folder to keep a copy off your phone.';
-
-  @override
-  String get autoBackupFolder => 'Choose folder';
-
-  @override
-  String get autoBackupNoFolder => 'No folder yet';
-
-  @override
-  String get autoBackupOff => 'Off';
-
-  @override
-  String get autoBackupWorkout => 'After each workout';
-
-  @override
-  String get autoBackupDaily => 'Once a day';
-
-  @override
-  String get autoBackupWeekly => 'Once a week';
-
-  @override
-  String get autoBackupOnLeave => 'When you leave the app';
-
-  @override
-  String get autoBackupKeep => 'Copies to keep';
-
-  @override
-  String get autoBackupNow => 'Back up now';
-
-  @override
-  String autoBackupLast(String when) {
-    return 'Last backup $when';
-  }
-
-  @override
-  String get autoBackupNever => 'No backup yet';
-
-  @override
-  String get autoBackupLost => 'Couldn\'t save the last backup. Choose the folder again.';
-
-  @override
-  String get autoBackupSaved => 'Backup saved';
-
-  @override
   String get prepPortions => 'Portions';
 
   @override
@@ -5626,107 +4711,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trainAnyway => 'Train anyway';
 
   @override
-  String get healthTitle => 'Health';
-
-  @override
-  String get healthSetting => 'Health data';
-
-  @override
-  String get healthSettingHint => 'Health Connect data in Progress';
-
-  @override
-  String get healthPickTitle => 'Health data';
-
-  @override
-  String get healthPickHint =>
-      'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read, and it never leaves your phone.';
-
-  @override
-  String get healthGroupHeart => 'Heart';
-
-  @override
-  String get healthGroupVitals => 'Vitals';
-
-  @override
-  String get healthGroupActivity => 'Activity';
-
-  @override
-  String get healthRestingHr => 'Resting heart rate';
-
-  @override
-  String get healthHeartRate => 'Average heart rate';
-
-  @override
-  String get healthHrv => 'Heart rate variability';
-
-  @override
-  String get healthSpo2 => 'Blood oxygen';
-
-  @override
-  String get healthRespiration => 'Breathing rate';
-
-  @override
-  String get healthBloodPressure => 'Blood pressure';
-
-  @override
-  String get healthTemperature => 'Body temperature';
-
-  @override
-  String get healthSleep => 'Sleep';
-
-  @override
-  String get healthDistance => 'Distance';
-
-  @override
-  String get healthFloors => 'Floors climbed';
-
-  @override
-  String get healthElevation => 'Elevation gained';
-
-  @override
-  String get healthActiveKcal => 'Active calories';
-
-  @override
-  String get healthNoData => 'No data yet';
-
-  @override
-  String get healthReadFailed => 'Couldn\'t read it';
-
-  @override
-  String get healthAllow => 'Tap to allow';
-
-  @override
-  String get healthLast7 => 'Last 7 days';
-
-  @override
-  String get healthAvg30 => '30-day avg';
-
-  @override
-  String get healthLow => 'Lowest';
-
-  @override
-  String get healthHigh => 'Highest';
-
-  @override
-  String get healthFrom => 'From Health Connect · last 30 days';
-
-  @override
-  String get healthBpm => 'bpm';
-
-  @override
-  String get healthBreaths => 'br/min';
-
-  @override
   String get weekTab => 'Week';
 
   @override
   String get muscleSetsList => 'Sets per muscle';
-
-  @override
-  String get fatTrans => 'Trans';
-
-  @override
-  String get fatTypesHint => 'Optional. Leave blank what the label doesn\'t say.';
 
   @override
   String get sessionPhotos => 'Workout photos';
@@ -5796,18 +4784,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGroupData => 'Data and help';
 
   @override
-  String get healthAllowAll => 'Turn all on';
-
-  @override
-  String get healthSeeAll => 'See all';
-
-  @override
-  String get healthPinTitle => 'On the card';
-
-  @override
-  String get healthPinHint => 'Pick up to 3 for the Progress card.';
-
-  @override
   String get blurSetting => 'Blur effects';
 
   @override
@@ -5864,15 +4840,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardioNoSets => 'Cardio doesn\'t add to your weekly sets per muscle';
-
-  @override
-  String get countsAsWater => 'Counts toward water';
-
-  @override
-  String get countsAsWaterHint => 'For shakes made with water: logging it adds to your water too';
-
-  @override
-  String get waterPerServing => 'Water per serving';
 
   @override
   String get estOneRm => 'est. 1RM';
@@ -6088,29 +5055,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get healthLinksTitle => 'With your workouts';
-
-  @override
-  String get healthLinkHeart => 'Heart rate from your watch';
-
-  @override
-  String get healthLinkHeartHint =>
-      'Average and peak heart rate of each workout, from whatever watch recorded it';
-
-  @override
-  String get healthLinkWeight => 'Weigh-ins from other apps';
-
-  @override
-  String get healthLinkWeightHint =>
-      'Your scale\'s weigh-ins from the last 30 days. Never overwrites one you typed.';
-
-  @override
-  String get healthLinkDenied => 'Health Connect did not give permission';
-
-  @override
-  String get healthOpenSettings => 'Open';
-
-  @override
   String hrMaxShort(int bpm) {
     return 'max $bpm';
   }
@@ -6206,16 +5150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifMeasureBody(int n) {
     return '$n days since the last time. Same spot, same time of day.';
   }
-
-  @override
-  String get healthLinkWrite => 'Save your workouts';
-
-  @override
-  String get healthLinkWriteHint =>
-      'Each finished workout goes to Health Connect with its time and type, so other apps count it too. Also sends the last 30 days.';
-
-  @override
-  String get healthWorkoutTitle => 'Workout';
 
   @override
   String get circuits => 'Timed circuits';
@@ -6329,32 +5263,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get circuitUpNext => 'Up next';
-
-  @override
-  String get foodGroupNew => 'New category';
-
-  @override
-  String get foodGroupHint => 'Ready meals, frozen…';
-
-  @override
-  String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n foods',
-      one: '1 food',
-      zero: 'No foods yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String foodGroupDeleteTitle(String name) {
-    return 'Delete $name?';
-  }
-
-  @override
-  String get foodGroupDeleteBody => 'Your foods stay, just without this category.';
 
   @override
   String onbHello(String name) {
@@ -6475,7 +5383,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearWorkoutsBody =>
-      'Your history, records and medals go. Routines, exercises, photos, measurements, nutrition and settings stay. Export a backup first if you might want them back.';
+      'Your history, records and medals go. Routines, exercises, photos, measurements and settings stay. Export a backup first if you might want them back.';
 
   @override
   String get clearWorkoutsConfirm => 'Delete workouts';
@@ -6545,17 +5453,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportBody => 'Body and recovery';
 
   @override
-  String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Nutrition · average of $n days',
-      one: 'Nutrition · average of 1 day',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reportRecordsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -6570,11 +5467,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportLiftsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n exercises', one: '1 exercise');
     return '$_temp0';
-  }
-
-  @override
-  String reportFoodLine(String kcal, int protein, int days) {
-    return '$kcal and $protein g protein a day · $days days logged';
   }
 
   @override
@@ -6593,146 +5485,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportSessionDetails => 'Workout session details';
 
   @override
-  String get reportShareCsvBoth => 'Export CSV (workouts and nutrition)';
-
-  @override
-  String fastMinutes(int n) {
-    return '$n min';
-  }
-
-  @override
-  String fastHours(int n) {
-    return '$n h';
-  }
-
-  @override
-  String fastHoursMinutes(int h, int m) {
-    return '$h h $m min';
-  }
-
-  @override
-  String get fastTracker => 'Intermittent fasting';
-
-  @override
-  String fastTitle(int fast, int eat) {
-    return 'Fasting $fast:$eat';
-  }
-
-  @override
-  String get fastOptions => 'Fasting options';
-
-  @override
-  String get fastWindowOpen => 'Eating window open';
-
-  @override
-  String get fastLeft => 'Left';
-
-  @override
-  String get fastDoneLabel => 'Goal reached';
-
-  @override
-  String get fastIdle => 'Start it after your last meal';
-
-  @override
-  String fastLast(String time) {
-    return 'Last fast: $time';
-  }
-
-  @override
-  String fastStreak(int n) {
-    return '$n in a row';
-  }
-
-  @override
-  String fastReached(String time) {
-    return '$time past your goal';
-  }
-
-  @override
-  String fastEndsAt(String time) {
-    return 'Ends at $time';
-  }
-
-  @override
-  String fastSince(String time) {
-    return 'Since $time';
-  }
-
-  @override
-  String get fastStartedAt => 'When did you start fasting?';
-
-  @override
-  String get fastStart => 'Start fast';
-
-  @override
-  String fastFromMeal(String time) {
-    return 'From $time';
-  }
-
-  @override
-  String get fastEnd => 'End fast';
-
-  @override
-  String get fastCancel => 'Cancel this fast';
-
-  @override
-  String get fastPlan => 'Fasting plan';
-
-  @override
-  String get fastPlanHint => 'Hours fasting : hours to eat';
-
-  @override
-  String get fastThisWeek => 'Last 7 days';
-
-  @override
-  String get fastCount => 'Fasts';
-
-  @override
-  String get fastReachedCount => 'Reached';
-
-  @override
-  String get fastAverage => 'Average';
-
-  @override
-  String get fastHistory => 'Recent fasts';
-
-  @override
-  String get notifFastLiveChannel => 'Fasting in progress';
-
-  @override
-  String get notifFastLiveChannelWhy => 'A quiet countdown while you fast.';
-
-  @override
-  String get notifFastChannel => 'Fasting';
-
-  @override
-  String get notifFastChannelWhy => 'Tells you when your fast is done.';
-
-  @override
-  String get notifFastLiveTitle => 'Fasting';
-
-  @override
-  String notifFastLiveBody(String time) {
-    return 'Your eating window opens at $time';
-  }
-
-  @override
-  String get notifFastDoneTitle => 'Fast done';
-
-  @override
-  String notifFastDoneBody(int n) {
-    return '$n hours. Your eating window is open.';
-  }
-
-  @override
   String get newExerciseHint => 'Only the name is required. The rest helps, but you can add it later.';
-
-  @override
-  String get supportThanksTitle => 'Thanks for being here 🤍';
-
-  @override
-  String get supportThanksBody =>
-      'TREN is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐';
 
   @override
   String get perfSetting => 'Performance';
@@ -7028,12 +5781,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapWatermark => 'free gym log';
 
   @override
-  String get recapTickSteps => 'Steps';
-
-  @override
-  String get recapTickFood => 'Food';
-
-  @override
   String get recapCardioKicker => 'Cardio';
 
   @override
@@ -7057,25 +5804,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String recapCardioTop(String name) {
     return 'Your go-to: $name';
   }
-
-  @override
-  String get recapStepsKicker => 'You walked';
-
-  @override
-  String get recapStepsWord => 'steps';
-
-  @override
-  String recapStepsAvg(String value) {
-    return '$value a day on average';
-  }
-
-  @override
-  String recapStepsBest(String value, String date) {
-    return 'Best day: $value, $date';
-  }
-
-  @override
-  String get recapFoodKicker => 'On your plate';
 
   @override
   String get recapLiftRest => 'Right behind it';
@@ -7165,40 +5893,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recapFoodProtein(int goal) {
-    return 'protein a day · goal $goal g';
-  }
-
-  @override
-  String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'On your plate $n days',
-      one: 'On your plate 1 day',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodProteinLabel => 'Protein · g/day';
-
-  @override
-  String get recapFoodGoalDays => 'Goal met';
-
-  @override
-  String get recapFoodWaterLabel => 'Water/day';
-
-  @override
-  String recapFoodTimes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodStarKicker => 'Your food of the month';
-
-  @override
   String get onbSpeedTitle => 'Make it run smooth';
 
   @override
@@ -7229,9 +5923,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifSoundTrain => 'Workouts';
-
-  @override
-  String get notifSoundFood => 'Food, supplements and fasting';
 
   @override
   String get notifSoundOther => 'Photos and measurements';
@@ -7301,46 +5992,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteFolderDeleteBody => 'Notes are kept: they just leave the folder.';
 
   @override
-  String get foodArchivedToast => 'Food archived';
-
-  @override
   String get planArchivedToast => 'Plan archived';
-
-  @override
-  String get suppArchivedToast => 'Supplement archived';
-
-  @override
-  String get voiceSetting => 'Workout voice';
-
-  @override
-  String get voiceSettingHint =>
-      'Says your next set and counts down the end of the rest, with the phone voice';
-
-  @override
-  String get voiceHello => 'Voice on';
-
-  @override
-  String voiceRest(String time) {
-    return 'Rest $time.';
-  }
-
-  @override
-  String voiceNext(String name, String load) {
-    return 'Next: $name, $load.';
-  }
-
-  @override
-  String voiceLoad(int reps, String weight) {
-    return '$reps reps at $weight';
-  }
-
-  @override
-  String voiceReps(int reps) {
-    return '$reps reps';
-  }
-
-  @override
-  String get voiceGo => 'Let\'s go!';
 
   @override
   String get deloadSetting => 'Deload week';
@@ -7382,115 +6034,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deloadSkip => 'Train as usual';
 
   @override
-  String get voiceSheetTitle => 'How the voice works';
-
-  @override
-  String get voicePointRest => 'When you tick a set, it tells you the rest time and what comes next.';
-
-  @override
-  String get voicePointCount => 'It counts 3, 2, 1 at the end of the rest and calls you back.';
-
-  @override
-  String get voicePointPhone => 'It uses your phone\'s voice and plays over your music.';
-
-  @override
-  String get voiceTry => 'Try the voice';
-
-  @override
-  String get voiceNoEngine => 'Your phone has no voice engine turned on.';
-
-  @override
-  String get voiceNoLang => 'Your language\'s voice is missing. Download it in your phone\'s voice settings.';
-
-  @override
-  String get voiceOpenSettings => 'Voice settings';
-
-  @override
-  String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minutes',
-      one: '1 minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count seconds',
-      one: '1 second',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get voiceAnd => 'and';
-
-  @override
   String get repRecordsTitle => 'Best weight by reps';
-
-  @override
-  String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'pills', one: 'pill');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'scoops', one: 'scoop');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'drops', one: 'drop');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'servings', one: 'serving');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppUnitIu => 'IU';
-
-  @override
-  String get suppLeft => 'Left';
-
-  @override
-  String get suppLeftHint => 'Optional';
-
-  @override
-  String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Left for $n days',
-      one: 'Left for 1 day',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppRanOut => 'Ran out';
 
   @override
   String get lightSession => 'Light session';
@@ -7535,174 +6079,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupMoveDown => 'Move group down';
 
   @override
-  String get mealAiRow => 'Ask an AI';
-
-  @override
-  String get mealAiRowHint => 'Copy a request, paste the answer';
-
-  @override
-  String get mealAiTitle => 'Meals with AI';
-
-  @override
-  String get mealAiSubtitle => 'Works with any chatbot. The app stays offline.';
-
-  @override
-  String get mealAiStepAsk => 'Ask';
-
-  @override
-  String get mealAiStepPaste => 'Paste';
-
-  @override
-  String get mealAiWholeDay => 'Whole day';
-
-  @override
-  String get mealAiTarget => 'Target';
-
-  @override
-  String mealAiLeft(String kcal, int protein) {
-    return 'You have $kcal and $protein g of protein left today';
-  }
-
-  @override
-  String get mealAiStyle => 'Your taste';
-
-  @override
-  String get mealAiTagProtein => 'High protein';
-
-  @override
-  String get mealAiTagVeggie => 'Vegetarian';
-
-  @override
-  String get mealAiTagVegan => 'Vegan';
-
-  @override
-  String get mealAiTagNoGluten => 'Gluten free';
-
-  @override
-  String get mealAiTagNoLactose => 'Lactose free';
-
-  @override
-  String get mealAiTagQuick => 'Quick';
-
-  @override
-  String get mealAiTagNoCook => 'No cooking';
-
-  @override
-  String get mealAiTagCheap => 'Budget';
-
-  @override
-  String get mealAiNotesHint => 'I have at home… I don’t like… allergies…';
-
-  @override
-  String get mealAiOptions => 'Options';
-
-  @override
-  String get mealAiCopy => 'Copy request';
-
-  @override
-  String get mealAiCopied => 'Request copied';
-
-  @override
-  String get mealAiCopiedHint => 'Paste it into your AI and come back here with the answer';
-
-  @override
-  String get mealAiShowText => 'See the request';
-
-  @override
-  String get mealAiHideText => 'Hide the request';
-
-  @override
-  String get mealAiPasteHint => 'Paste the AI’s answer here';
-
-  @override
-  String get mealAiReview => 'Review answer';
-
-  @override
-  String get mealAiUnreadable => 'I couldn’t find any food in that text';
-
-  @override
-  String get mealAiUnreadableHint =>
-      'Ask the AI to send only the JSON, in one code block, with the format of the request.';
-
-  @override
-  String get mealAiCopyFix => 'Copy that sentence';
-
-  @override
-  String mealAiOption(int n) {
-    return 'Option $n';
-  }
-
-  @override
-  String mealAiAddTo(String meal) {
-    return 'Add to $meal';
-  }
-
-  @override
-  String get mealAiAddDay => 'Add to today';
-
-  @override
-  String get mealAiAddPick => 'Add';
-
-  @override
-  String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n foods added',
-      one: '1 food added',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get mealAiSaveRecipe => 'Save as a recipe';
-
-  @override
-  String get mealAiSavePlan => 'Save as a plan';
-
-  @override
-  String get mealAiRecipeSaved => 'Recipe saved';
-
-  @override
-  String get mealAiPlanSaved => 'Plan saved';
-
-  @override
-  String get mealAiFlagEstimated => 'Estimated by the AI';
-
-  @override
-  String get mealAiFlagAdjusted => 'Calories fixed to match the macros';
-
-  @override
-  String get mealAiFlagDoubtful => 'Doesn’t add up, check it';
-
-  @override
-  String get mealAiFlagNoValues => 'No nutrition values';
-
-  @override
-  String get mealAiFlagNoAmount => 'No amount given';
-
-  @override
-  String get mealAiTruncated => 'The answer looks cut off. I kept the complete foods.';
-
-  @override
-  String get mealAiAmount => 'Amount';
-
-  @override
-  String mealAiTargetLine(String kcal) {
-    return 'Target $kcal';
-  }
-
-  @override
-  String get mealAiNothingChosen => 'Turn on at least one food';
-
-  @override
   String get cholesterolLabel => 'Cholesterol';
-
-  @override
-  String get mealAiFlagMatched => 'Same as a food you saved';
-
-  @override
-  String get mealAiNotSame => 'Not the same';
 
   @override
   String get homeOrderRow => 'Order of sections';
@@ -7759,9 +6136,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeRestHint => 'After the last set, before the next exercise';
 
   @override
-  String get notifSuppTake => 'Taken';
-
-  @override
   String get sideRest => 'Rest between sides';
 
   @override
@@ -7784,180 +6158,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gfxRestart => 'Restart';
 
   @override
-  String get webSynced => 'Updated with changes from another device';
-
-  @override
-  String get webSyncedPhone => 'Your phone\'s changes are in';
-
-  @override
-  String get webWelcomeBlurb => 'Everything stays on your own server. No account, no cloud, nothing to pay.';
-
-  @override
-  String get webOwnServer => 'Your server, your rules';
-
-  @override
-  String get webOwnServerWhy => 'No accounts and no third-party cloud. Your data lives where you run it.';
-
-  @override
-  String get webServerSaved => 'Saved on your server';
-
-  @override
-  String get webServerOffline => 'Can\'t reach your server';
-
-  @override
-  String get webServerLocal => 'Saved in this browser';
-
-  @override
-  String get webServerTitle => 'Your server';
-
-  @override
-  String webPhoneLast(String date) {
-    return 'Last copy from your phone: $date';
-  }
-
-  @override
-  String get webPhoneNone => 'No copy from your phone yet';
-
-  @override
-  String get webPhoneScan => 'Get from phone';
-
-  @override
-  String get webPhoneExport => 'Send to phone';
-
-  @override
-  String get webPhoneExportDone => 'Left in the shared folder. Your phone brings it in when it syncs';
-
-  @override
-  String get webPhoneImported => 'Your phone\'s changes are in';
-
-  @override
-  String get webPhoneNothing => 'Nothing new from your phone';
-
-  @override
-  String get webPhoneHow =>
-      'Turn on automatic backups on your phone into a folder you sync with Syncthing. The server and the phone bring in each other\'s changes on their own, and merging never deletes anything.';
-
-  @override
-  String get webPhoneGuide => 'How to set it up';
-
-  @override
-  String get webSignOut => 'Sign out';
-
-  @override
-  String get wearSyncTitle => 'Phone';
-
-  @override
-  String get wearSyncNever => 'Not synced yet';
-
-  @override
-  String wearSyncLast(String when) {
-    return 'Synced $when';
-  }
-
-  @override
-  String wearSyncWaiting(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n workouts waiting to go to the phone',
-      one: '1 workout waiting to go to the phone',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get wearSyncNow => 'Sync now';
-
-  @override
-  String get wearSyncHow => 'On your phone, turn on Settings › Wear OS watch and open TREN on both.';
-
-  @override
   String get routinesOrder => 'Reorder routines';
 
   @override
   String get routinesOrderHint => 'Drag to change the order they show in.';
 
   @override
-  String get webPhoneOff => 'Phone sync is off on this server';
-
-  @override
   String get toolGroupBody => 'Body';
-
-  @override
-  String get toolNameProtein => 'Protein';
-
-  @override
-  String get toolTitleProtein => 'Daily protein';
-
-  @override
-  String get toolDescProtein => 'How much protein a day';
-
-  @override
-  String get toolHintProtein => 'Grams a day, spread over your meals';
-
-  @override
-  String get proteinGoalLabel => 'Goal';
-
-  @override
-  String get proteinExplain =>
-      'Based on the range most studies agree on for people who train: more when you are losing weight, to keep your muscle. Going over it is safe, it just adds little.';
-
-  @override
-  String get toolNameWater => 'Water';
-
-  @override
-  String get toolTitleWater => 'Daily water';
-
-  @override
-  String get toolDescWater => 'How much to drink a day';
-
-  @override
-  String get toolHintWater => 'Litres a day, food included';
-
-  @override
-  String get waterTrainingLabel => 'Training a day';
-
-  @override
-  String get waterExplain =>
-      'About 35 ml per kilo of body weight, plus some extra for each minute you train. Drink more on hot days.';
-
-  @override
-  String get autoBackupSync => 'Sync now';
-
-  @override
-  String get autoBackupMerged => 'Changes from your other devices are in';
-
-  @override
-  String get autoBackupSyncHint =>
-      'Share this folder with Syncthing and each device brings in what the others leave here. Merging never deletes anything.';
-
-  @override
-  String get webPhoneFolder => 'Shared folder';
-
-  @override
-  String get webPhoneFolderHow =>
-      'Chosen when you install the server. To change it, set TREN_SYNC in the server\'s .env file and restart it.';
-
-  @override
-  String get webPhoneOffHow =>
-      'To turn it on, remove TREN_SYNC=off from the server\'s .env file and restart it.';
-
-  @override
-  String webPhoneDevices(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n phones synced',
-      one: '1 phone synced',
-      zero: 'No phone has synced yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String webPhoneError(String error) {
-    return 'Couldn\'t read the folder: $error';
-  }
 
   @override
   String get duplicateExercise => 'Duplicate';
@@ -7966,72 +6173,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String exerciseCopyName(String name) {
     return '$name (copy)';
   }
-
-  @override
-  String get foodAiRow => 'Fill in with an AI';
-
-  @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
-
-  @override
-  String get foodAiTitle => 'Food with AI';
-
-  @override
-  String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
-
-  @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
-
-  @override
-  String get foodAiFill => 'Fill in the food';
-
-  @override
-  String get foodAiFilled => 'Food filled in';
-
-  @override
-  String get foodAiFilledHint => 'Check the values before saving';
-
-  @override
-  String get fastAdd => 'Add a past fast';
-
-  @override
-  String get fastAddTitle => 'Add a fast';
-
-  @override
-  String get fastEditTitle => 'Edit fast';
-
-  @override
-  String get fastStartRow => 'Start';
-
-  @override
-  String get fastEndRow => 'End';
-
-  @override
-  String get fastEndedAt => 'When did you end it?';
-
-  @override
-  String fastLasted(String time) {
-    return 'Lasted $time';
-  }
-
-  @override
-  String get fastErrFuture => 'The end can\'t be later than now';
-
-  @override
-  String get fastErrOrder => 'The end has to come after the start';
-
-  @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
-
-  @override
-  String get fastErrOverlap => 'It overlaps another fast';
-
-  @override
-  String get fastSaved => 'Fast saved';
-
-  @override
-  String get fastAdjust => 'Adjust';
 
   @override
   String get keepCounting => 'Keep counting';
@@ -8161,11 +6302,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpFastQ => 'I forgot to end my fast';
 
   @override
-  String helpFastA(String adjust) {
-    return 'End it and tap “$adjust” on the notice, or tap the fast in the fasting sheet to change its times.';
-  }
-
-  @override
   String get helpGo => 'Show me';
 
   @override
@@ -8201,14 +6337,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get helpStepsQ => 'Why don’t I see my steps?';
-
-  @override
-  String helpStepsA(String row, String section) {
-    return 'Steps are read from Health Connect, which comes with Android 14 and later. On older phones it isn’t available. If you have it, turn on “$row” in Settings › $section.';
-  }
-
-  @override
   String get helpNfcQ => 'Can I start my workout by tapping my phone?';
 
   @override
@@ -8217,115 +6345,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get helpCleanQ => 'How do I make the Nutrition screen cleaner?';
-
-  @override
-  String helpCleanA(String button) {
-    return 'In Nutrition, tap the sliders button at the top (“$button”) and turn off whatever you don’t track.';
-  }
-
-  @override
   String alsoWorksMuscles(String muscles) {
     return 'Also works $muscles';
   }
-
-  @override
-  String get wearSyncAllow => 'Allow Bluetooth';
-
-  @override
-  String get wearSyncSearching => 'Looking for the phone…';
-
-  @override
-  String get wearSyncNotFound => 'Phone not found';
-
-  @override
-  String get wearSyncBluetoothOff => 'Bluetooth is off';
-
-  @override
-  String get watchRow => 'Wear OS watch';
-
-  @override
-  String get watchTitle => 'Wear OS watch';
-
-  @override
-  String get watchSubtitle => 'Your routines on your wrist, your workouts back on your phone';
-
-  @override
-  String get watchPoint1 => 'Install TREN on the watch';
-
-  @override
-  String get watchPoint1Body => 'It\'s the same app as on the phone. Tap to see the install guide.';
-
-  @override
-  String get watchPoint2 => 'Open TREN on both';
-
-  @override
-  String get watchPoint2Body =>
-      'They sync on their own over the Bluetooth that already links phone and watch. No internet.';
-
-  @override
-  String get watchPoint3 => 'Train with the watch';
-
-  @override
-  String get watchPoint3Body => 'What you do on the watch reaches the phone the next time both are open.';
-
-  @override
-  String get watchUse => 'Sync with the watch';
-
-  @override
-  String get watchUseHint => 'Only if you have a watch. It asks to use Bluetooth';
-
-  @override
-  String get watchTurnOnBluetooth => 'Turn on Bluetooth';
-
-  @override
-  String get watchSyncNow => 'Sync now';
-
-  @override
-  String get watchSearching => 'Looking for the watch…';
-
-  @override
-  String get watchSearchingHint => 'Open TREN on the watch if it isn\'t open yet.';
-
-  @override
-  String get watchBluetoothOff => 'Bluetooth is off.';
-
-  @override
-  String get watchNotFound => 'Couldn\'t find the watch. Open TREN on it and try again.';
-
-  @override
-  String get watchNever => 'Not synced yet.';
-
-  @override
-  String watchLast(String when) {
-    return 'Synced $when.';
-  }
-
-  @override
-  String watchLastWith(String name, String when) {
-    return 'Synced with $name $when.';
-  }
-
-  @override
-  String get watchTip => 'Beta: not tested on every watch yet. If it fails, tell us on GitHub.';
-
-  @override
-  String get mineralsTracker => 'Iron and potassium';
 
   @override
   String get ironLabel => 'Iron';
 
   @override
   String get potassiumLabel => 'Potassium';
-
-  @override
-  String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
-  }
-
-  @override
-  String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
 
   @override
   String get qsRow => 'Quick Settings tiles';
@@ -8543,19 +6571,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breathDone => 'Done';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
-
-  @override
-  String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
-
-  @override
-  String get mealAiCutOff => 'The answer got cut off';
-
-  @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
-
-  @override
   String get recoveryGoal => 'Goal';
 
   @override
@@ -8699,12 +6714,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get healthAddReading => 'Add a reading';
-
-  @override
-  String get healthFromYours => 'From Health Connect and your own readings · last 30 days';
-
-  @override
   String get reportKindSummary => 'Summary';
 
   @override
@@ -8717,34 +6726,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportKindTrainingHint => 'For your coach: every workout with its sets, RPE and notes';
 
   @override
-  String get reportKindNutrition => 'Nutrition';
-
-  @override
-  String get reportKindNutritionHint => 'For your nutritionist: goals, daily totals and every meal';
-
-  @override
   String get reportKindFull => 'Everything';
 
   @override
-  String get reportKindFullHint => 'Training, nutrition, body and health, day by day';
-
-  @override
-  String get reportKindFullNoFoodHint => 'Training, body and health, day by day';
+  String get reportKindFullHint => 'Training, body measurements and daily activity, day by day.';
 
   @override
   String get reportKickerTraining => 'DETAILED TRAINING REPORT';
-
-  @override
-  String get reportKickerNutrition => 'NUTRITION REPORT';
 
   @override
   String get reportKickerFull => 'COMPLETE REPORT';
 
   @override
   String get reportWorkoutLog => 'Workout log';
-
-  @override
-  String get reportFoodLog => 'Food log';
 
   @override
   String get reportDayByDay => 'Day by day';
@@ -8754,12 +6748,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportGoalsRest => 'Goal on rest days';
-
-  @override
-  String get reportKcalOnTarget => 'Days within 10 % of the calorie goal';
-
-  @override
-  String get reportProteinMet => 'Days reaching the protein goal';
 
   @override
   String get reportDailyTotals => 'Daily totals';
@@ -8774,12 +6762,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reportHealthAvg => 'Health · daily average';
-
-  @override
-  String get reportBodyHealth => 'Body and health';
-
-  @override
   String get reportCopyMarkdown => 'Copy as Markdown';
 
   @override
@@ -8788,17 +6770,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get nutritionCopyDay => 'Copy the day';
+  String get seeAll => 'See all';
 
   @override
-  String get nutritionCopyFood => 'Food only';
+  String get developedByAnadi => 'Developed by Anadi Rathore';
 
   @override
-  String get nutritionCopyFoodHint => 'Meals, foods, calories and macros';
+  String get githubProfileLabel => 'GitHub · github.com/Te4Kettle';
 
   @override
-  String get nutritionCopyAll => 'The whole day';
+  String get aboutTren => 'About TREN';
 
   @override
-  String get nutritionCopyAllHint => 'Also your workout, weight and health data';
+  String get openSourceAttribution => 'Open-source attribution';
+
+  @override
+  String get basedOnGymManeByInlitX => 'Based on GymMane by InlitX';
 }

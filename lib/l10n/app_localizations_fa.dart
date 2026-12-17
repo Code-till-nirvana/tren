@@ -294,18 +294,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get widgetHintWeek => 'برنامه‌ی هفته‌ات، روز به روز';
 
   @override
-  String get supportHintBug => 'در GitHub بگو چه چیزی خراب شد';
-
-  @override
-  String get supportHintFeature => 'یک ایده برای اپ پیشنهاد بده';
-
-  @override
-  String get supportHintStar => 'کمک می‌کند آدم‌های بیشتری پیدایش کنند';
-
-  @override
-  String get supportHintCoffee => 'از توسعه حمایت می‌کند. رایگان و بدون تبلیغ';
-
-  @override
   String get bodyweightNoteHint => 'یادداشت بگذار: حالت چطور است، چه چیزی را امتحان می‌کنی… (اختیاری)';
 
   @override
@@ -662,9 +650,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get homeCardFocus => 'امروز';
 
   @override
-  String get homeCardSteps => 'قدم‌ها';
-
-  @override
   String get homeCardWeek => 'این هفته';
 
   @override
@@ -693,15 +678,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get calmMotionHint => 'صفحه‌ها بدون لغزیدن ظاهر می‌شوند';
-
-  @override
-  String get dishArchive => 'بایگانی';
-
-  @override
-  String get dishUnarchive => 'بازگرداندن';
-
-  @override
-  String get dishArchivedToast => 'غذا بایگانی شد';
 
   @override
   String get filterShowLabel => 'نمایش';
@@ -1280,21 +1256,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get resetDone => 'همه داده‌ها حذف شد';
 
   @override
-  String get support => 'پشتیبانی';
-
-  @override
-  String get reportBug => 'گزارش باگ';
-
-  @override
-  String get requestFeature => 'درخواست قابلیت';
-
-  @override
-  String get starOnGithub => 'ستاره در GitHub';
-
-  @override
-  String get buyCoffee => 'یک قهوه مهمانم کن';
-
-  @override
   String get cantOpenLink => 'لینک باز نشد';
 
   @override
@@ -1458,9 +1419,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get aboutTREN => 'درباره Gymo';
-
-  @override
   String get yourProfile => 'پروفایل تو';
 
   @override
@@ -1474,15 +1432,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get sexLabel => 'جنسیت';
-
-  @override
-  String get macroProtein => 'پروتئین';
-
-  @override
-  String get macroCarbs => 'کربو';
-
-  @override
-  String get macroFat => 'چربی';
 
   @override
   String get male => 'مرد';
@@ -3155,47 +3104,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get homeWeekStatsHint => 'حجم، ست‌ها و رکوردهای هفته';
 
   @override
-  String get stepsSetting => 'قدم‌ها از Health Connect';
-
-  @override
-  String get stepsSettingHint => 'قدم‌های امروز در خانه';
-
-  @override
-  String get stepsToday => 'قدم‌های امروز';
-
-  @override
-  String stepsOfGoal(String goal) {
-    return 'از $goal';
-  }
-
-  @override
-  String stepsTodayCount(String count) {
-    return '$count قدم امروز';
-  }
-
-  @override
-  String get stepsGoal => 'هدف روزانهٔ قدم';
-
-  @override
-  String get stepsNoAccess => 'دسترسی به قدم‌هایت نیست';
-
-  @override
-  String get stepsGrant => 'برای اجازه دادن در Health Connect بزن';
-
-  @override
-  String get stepsInfoRead =>
-      'فقط تعداد قدم‌هایت را می‌خواند. هرگز چیز دیگری نمی‌خواند و در Health Connect نمی‌نویسد.';
-
-  @override
-  String get stepsInfoLocal => 'قدم‌هایت روی گوشی می‌مانند. TREN هرگز به اینترنت وصل نمی‌شود.';
-
-  @override
-  String get stepsInfoOff => 'هر وقت خواستی از تنظیمات یا Health Connect خاموشش کن.';
-
-  @override
-  String get stepsManage => 'مدیریت مجوز';
-
-  @override
   String get routineDoneToday => 'برای امروز تمام شد · عالی بود';
 
   @override
@@ -3543,54 +3451,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get exerciseSettingsHint => 'استراحت، پیشرفت، گرم‌کردن و بیشتر';
 
   @override
-  String get appIcon => 'آیکون برنامه';
-
-  @override
-  String get appIconHint => 'ظاهر TREN در صفحهٔ اصلی';
-
-  @override
-  String get appIconColors => 'رنگ‌ها';
-
-  @override
-  String get appIconDesigns => 'طرح‌ها';
-
-  @override
-  String get appIconNote => 'ممکن است چند ثانیه طول بکشد تا صفحهٔ اصلی تغییر را نشان دهد.';
-
-  @override
-  String get appIconDefault => 'اصلی';
-
-  @override
-  String get appIconLight => 'روشن';
-
-  @override
-  String get appIconSand => 'شنی';
-
-  @override
-  String get appIconGraphite => 'گرافیت';
-
-  @override
-  String get appIconSage => 'مریم‌گلی';
-
-  @override
-  String get appIconNight => 'شب';
-
-  @override
-  String get appIconMaterial => 'Material';
-
-  @override
-  String get appIconMedal => 'مدال';
-
-  @override
-  String get appIconGlass => 'شیشه';
-
-  @override
-  String get appIconStopwatch => 'کرنومتر';
-
-  @override
-  String get appIconMarble => 'مرمر';
-
-  @override
   String get nfcRow => 'برچسب NFC';
 
   @override
@@ -3909,92 +3769,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mergedToast => 'سابقه ادغام شد';
 
   @override
-  String get nutrition => 'تغذیه';
-
-  @override
-  String get nutritionHomeEmpty => 'آب، پروتئین و کالری';
-
-  @override
-  String nutritionHomeDetail(String energy, int protein) {
-    return '$energy · $protein گرم پروتئین';
-  }
-
-  @override
-  String get nutritionToday => 'امروز';
-
-  @override
-  String get nutritionYesterday => 'دیروز';
-
-  @override
-  String get nutritionGoals => 'هدف‌های روز';
-
-  @override
-  String get kcalLabel => 'کالری';
-
-  @override
-  String get kcalOver => 'اضافه';
-
-  @override
-  String get waterLabel => 'آب';
-
-  @override
-  String get waterDone => 'به هدف رسیدی';
-
-  @override
-  String get waterCustom => 'مقدار دیگر';
-
-  @override
   String get glassSize => 'اندازه لیوان';
-
-  @override
-  String get supplementsLabel => 'مکمل‌ها';
-
-  @override
-  String get supplementsEmpty => 'روی یکی بزن تا اضافه شود، یا + برای مکمل خودت.';
-
-  @override
-  String get addSupplement => 'مکمل جدید';
-
-  @override
-  String get supplementNameHint => 'کراتین، ویتامین D…';
-
-  @override
-  String removeSupplementTitle(String name) {
-    return '$name حذف شود؟';
-  }
-
-  @override
-  String get removeSupplementBody => 'روزهایی که علامتش زدی هم با آن حذف می‌شوند.';
-
-  @override
-  String get suppCreatine => 'کراتین';
-
-  @override
-  String get suppVitaminD => 'ویتامین D';
-
-  @override
-  String get suppOmega3 => 'امگا ۳';
-
-  @override
-  String get suppMagnesium => 'منیزیم';
-
-  @override
-  String get suppMultivitamin => 'مولتی‌ویتامین';
-
-  @override
-  String get suppCaffeine => 'کافئین';
-
-  @override
-  String get myFoods => 'غذاهای من';
-
-  @override
-  String get newFood => 'غذای جدید';
-
-  @override
-  String get editFood => 'ویرایش غذا';
-
-  @override
-  String get foodNameHint => 'پروتئین وی، جو دوسر، نان…';
 
   @override
   String get servingLabel => 'وعده';
@@ -4009,9 +3784,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get servingsLabel => 'وعده';
 
   @override
-  String get foodPhotoHint => 'روی پس‌زمینه ساده به برچسب تبدیل می‌شود.';
-
-  @override
   String get cutoutWorking => 'در حال برش…';
 
   @override
@@ -4021,98 +3793,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cutoutKeep => 'کل عکس';
 
   @override
-  String deleteFoodTitle(String name) {
-    return '$name حذف شود؟';
-  }
-
-  @override
-  String get deleteFoodBody => 'از غذاهایت حذف می‌شود. آنچه ثبت کرده‌ای می‌ماند.';
-
-  @override
-  String get mealBreakfast => 'صبحانه';
-
-  @override
-  String get mealLunch => 'ناهار';
-
-  @override
-  String get mealDinner => 'شام';
-
-  @override
-  String get mealSnacks => 'میان‌وعده';
-
-  @override
   String get nothingLogged => 'هنوز چیزی ثبت نشده.';
-
-  @override
-  String addToMeal(String meal) {
-    return 'افزودن به $meal';
-  }
 
   @override
   String get quickAdd => 'افزودن سریع';
 
   @override
-  String get quickAddHint => 'فقط عددها، بدون ذخیره غذا.';
-
-  @override
   String get quickAddName => 'چه بود؟ (اختیاری)';
-
-  @override
-  String get logFood => 'افزودن';
-
-  @override
-  String loggedToast(String meal) {
-    return 'به $meal اضافه شد';
-  }
 
   @override
   String get entryRemoved => 'حذف شد';
 
   @override
   String get goalsFromProfile => 'محاسبه از پروفایلم';
-
-  @override
-  String get goalsFromProfileHint => 'کالری از پروفایلت، ۱٫۸ گرم پروتئین و ۳۵ میلی‌لیتر آب برای هر کیلو وزن.';
-
-  @override
-  String get kcalEaten => 'خورده';
-
-  @override
-  String get kcalRemaining => 'باقی‌مانده';
-
-  @override
-  String waterTapHint(String amount) {
-    return 'روی لیوان بزن: + $amount';
-  }
-
-  @override
-  String get shakeEmpty => 'بزن تا شیک خودت را انتخاب کنی';
-
-  @override
-  String shakeTapHint(String name) {
-    return 'بزن: + $name';
-  }
-
-  @override
-  String get shakePick => 'شیک تو';
-
-  @override
-  String get shakePickHint => 'روی لیوان بزن تا یک‌جا ثبت شود.';
-
-  @override
-  String get proteinLetter => 'پ';
-
-  @override
-  String get carbsLetter => 'ک';
-
-  @override
-  String get fatLetter => 'چ';
-
-  @override
-  String get addBurnedLabel => 'کالری سوزانده‌شده را اضافه کن';
-
-  @override
-  String get addBurnedHint => 'کالری سوزانده‌شده از مدت تمرین و وزنت تخمین زده می‌شود.';
 
   @override
   String get amountLabel => 'مقدار';
@@ -4126,20 +3819,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bodyweightLabel => 'وزن';
 
   @override
-  String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count غذا کپی شد',
-      one: '۱ غذا کپی شد',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get deleteSavedMealBody => 'آنچه ثبت کرده‌ای همان‌طور می‌ماند.';
-
-  @override
   String get fiberLabel => 'فیبر';
 
   @override
@@ -4147,18 +3826,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get sodiumLabel => 'سدیم';
-
-  @override
-  String get foodDatabase => 'پایگاه غذاها';
-
-  @override
-  String get kcalBurned => 'سوزانده';
-
-  @override
-  String get mealOptions => 'گزینه‌های وعده';
-
-  @override
-  String get moreNutrients => 'فیبر، قند و سدیم';
 
   @override
   String ofGoal(int goal, String unit) {
@@ -4172,9 +3839,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get perServingShort => 'برای هر وعده';
-
-  @override
-  String get foodCategory => 'دسته';
 
   @override
   String portionUnit(int count) {
@@ -4229,22 +3893,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get recentFoods => 'اخیر';
-
-  @override
-  String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count غذا', one: '۱ غذا');
-    return '$_temp0';
-  }
-
-  @override
   String get renameLabel => 'تغییر نام';
 
   @override
   String get repeatFrom => 'تکرار از';
-
-  @override
-  String get repeatNone => 'برای این وعده در روزهای دیگر هنوز چیزی ثبت نشده.';
 
   @override
   String get restDayGoals => 'هدف‌های متفاوت در روزهای استراحت';
@@ -4259,50 +3911,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get trainingDay => 'روز تمرین';
 
   @override
-  String get saveAsMeal => 'ذخیره به‌عنوان وعده';
-
-  @override
-  String get savedMealNameHint => 'مثلاً صبحانه همیشگی';
-
-  @override
-  String get savedMealToast => 'وعده ذخیره شد';
-
-  @override
-  String get savedMeals => 'وعده‌های ذخیره‌شده';
-
-  @override
-  String get searchFoodsHint => 'جستجوی غذا';
-
-  @override
-  String get searchFoodsEmpty => 'بین بیش از ۵۰۰ غذای عکس‌دار بگرد یا غذای خودت را بساز.';
-
-  @override
-  String searchFoodsNone(String query) {
-    return 'برای «$query» چیزی نبود. آن را به‌عنوان غذای خودت بساز.';
-  }
-
-  @override
   String get servingWeight => 'گرم';
 
   @override
   String get weekAverage => 'این هفته';
-
-  @override
-  String get weekAvgEnergy => 'میانگین روزانه';
-
-  @override
-  String get weekAvgProtein => 'پروتئین روزانه';
-
-  @override
-  String get weekEnergyOnTarget => 'کالری در هدف';
-
-  @override
-  String get weekProteinOnTarget => 'پروتئین در هدف';
-
-  @override
-  String weekProteinAvg(int grams) {
-    return 'روزی $grams گرم پروتئین';
-  }
 
   @override
   String weekDaysOnTarget(int met, int days) {
@@ -4322,9 +3934,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get weekNoData => 'هنوز چیزی ثبت نشده';
-
-  @override
-  String get weekOnTargetHint => 'در هدف: کالری در محدوده ۱۰٪ هدف و دست‌کم ۹۰٪ پروتئین.';
 
   @override
   String get weightGoalLabel => 'وزن هدف';
@@ -4356,103 +3965,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get aminoHis => 'هیستیدین';
-
-  @override
-  String get aminoIle => 'ایزولوسین';
-
-  @override
-  String get aminoLeu => 'لوسین';
-
-  @override
-  String get aminoLys => 'لیزین';
-
-  @override
-  String get aminoSaa => 'متیونین';
-
-  @override
-  String get aminoAaa => 'فنیل‌آلانین';
-
-  @override
-  String get aminoThr => 'ترئونین';
-
-  @override
-  String get aminoTrp => 'تریپتوفان';
-
-  @override
-  String get aminoVal => 'والین';
-
-  @override
-  String get animalProtein => 'پروتئین حیوانی';
-
-  @override
-  String get proteinQuality => 'کیفیت پروتئین';
-
-  @override
-  String get qualityComplete => 'کامل';
-
-  @override
-  String get qualityAlmost => 'تقریباً کامل';
-
-  @override
-  String get qualityIncomplete => 'ناقص';
-
-  @override
-  String get qualityNoData => 'هنوز داده‌ای نیست';
-
-  @override
-  String get qualityNoDataHint => 'غذاهای پایگاه را ثبت کن تا اسیدهای آمینه‌ات را ببینی.';
-
-  @override
-  String get qualityAllCovered => 'هر نه اسید آمینه ضروری پوشش داده شده.';
-
-  @override
-  String qualityLimiting(String amino) {
-    return '$amino کم داری. آن را با غذاهای سرشار از آن ترکیب کن.';
-  }
-
-  @override
-  String qualityCoverage(int pct) {
-    return 'بر اساس $pct٪ پروتئینت: غذاهای خودت داده اسید آمینه ندارند.';
-  }
-
-  @override
-  String get fatTypes => 'انواع چربی';
-
-  @override
-  String get fatSaturated => 'اشباع';
-
-  @override
-  String get fatMono => 'تک‌غیراشباع';
-
-  @override
-  String get fatPoly => 'چندغیراشباع';
-
-  @override
-  String satLimitLine(String grams, int limit) {
-    return 'اشباع $grams گرم از حداکثر $limit گرم (۱۰٪ کالری)';
-  }
-
-  @override
   String get sugarSodium => 'قند و سدیم';
-
-  @override
-  String get shakeCard => 'شیک پروتئین';
-
-  @override
-  String get mealOther => 'وعده';
-
-  @override
-  String get mealAdd => 'افزودن وعده';
-
-  @override
-  String get mealAddHint => 'مثلاً قبل از تمرین';
-
-  @override
-  String get mealsOfDay => 'وعده‌های روز';
-
-  @override
-  String get mealsHint => 'هر چند تا بخواهی بساز. اگر یکی را حذف کنی، محتوایش به وعده بالایی می‌رود.';
 
   @override
   String get trackersTitle => 'شخصی‌سازی';
@@ -4468,9 +3981,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get trackersCards => 'کارت‌ها';
-
-  @override
-  String get prepTitle => 'آماده‌سازی غذا';
 
   @override
   String get prepNewShort => 'دسته جدید';
@@ -4537,13 +4047,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get editValues => 'ویرایش مقادیر';
-
-  @override
-  String get editValuesHint =>
-      'فقط همین مورد را تغییر می‌دهد. برای اصلاح غذا برای دفعه بعد، آن را از غذاهای من ویرایش کن.';
-
-  @override
-  String get editLibraryHint => 'با همان عکس به‌عنوان غذای تو ذخیره می‌شود';
 
   @override
   String per100Line(String energy, String unit) {
@@ -4618,22 +4121,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catSpice => 'ادویه';
 
   @override
-  String get searchFoodsPrompt => 'چه خوردی؟';
-
-  @override
-  String get shelfEmpty => 'یک غذا جستجو کن یا از غذای خودت عکس بگیر: پرتکرارترین‌ها اینجا ظاهر می‌شوند.';
-
-  @override
   String get repeatEntry => 'تکرار';
-
-  @override
-  String get notifSuppChannel => 'مکمل‌ها';
-
-  @override
-  String get notifSuppChannelWhy => 'یادآوری روزانه برای مصرف مکمل‌ها';
-
-  @override
-  String get energySplit => 'کالری از کجا می‌آید';
 
   @override
   String get typicalServing => 'وعده‌ی معمول';
@@ -4644,52 +4132,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get readyDishes => 'غذاها';
-
-  @override
   String weightLastLine(String weight) {
     return 'آخرین وزن‌کشی $weight';
   }
 
   @override
-  String get proteinAnimalShort => 'حیوانی';
-
-  @override
-  String get proteinPlantShort => 'گیاهی';
-
-  @override
-  String kcalFromMacros(String value) {
-    return 'این درشت‌مغذی‌ها حدود $value می‌شوند';
-  }
-
-  @override
   String get useValue => 'استفاده';
-
-  @override
-  String get suppRowHint => 'برای تیک زدن بزن · برای جزئیات نگه دار';
-
-  @override
-  String get suppPhoto => 'عکس';
-
-  @override
-  String get suppDose => 'دوز';
-
-  @override
-  String get suppDoseHint => '۵ گرم، ۲ کپسول…';
-
-  @override
-  String get suppRemind => 'یادم بینداز';
-
-  @override
-  String mealPlanDefault(int n) {
-    return 'برنامه $n';
-  }
-
-  @override
-  String get mealPlansTitle => 'برنامه‌های غذایی';
-
-  @override
-  String get mealPlanNew => 'برنامه جدید';
 
   @override
   String fromPlan(String name) {
@@ -4701,18 +4149,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get planFromDay => 'کپی این روز';
-
-  @override
-  String get planNewHint => 'روزهایت را مثل روتین‌هایت برنامه‌ریزی کن، بعد یک وعده کامل را با یک لمس ثبت کن.';
-
-  @override
-  String get planLogDay => 'ثبت وعده‌های خالی';
-
-  @override
-  String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n خوراکی ثبت شد');
-    return '$_temp0';
-  }
 
   @override
   String get planNoPlan => 'بدون برنامه';
@@ -4735,52 +4171,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get sectionBeta => 'آزمایشی';
 
   @override
-  String get nutritionBeta => 'تغذیه';
-
-  @override
-  String get nutritionBetaHint => 'وعده‌ها، آب و مکمل‌ها';
-
-  @override
-  String get nutritionAboutTitle => 'درباره تغذیه';
-
-  @override
-  String get nutritionAboutSub => 'چه هست و چه هرگز نخواهد بود.';
-
-  @override
-  String get nutritionAboutWhatTitle => 'بخشی از تمرینت';
-
-  @override
-  String get nutritionAboutWhat =>
-      'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. TREN پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
-
-  @override
-  String get nutritionAboutScanTitle => 'بدون اسکنر، هرگز';
-
-  @override
-  String get nutritionAboutScan =>
-      'اسکن بارکد و پر شدن خودکار همه جزئیات راحت بود. اما این کار به اینترنت و یک پایگاه داده آنلاین عظیم از غذاها نیاز دارد و آنچه می‌خوری روی سرورهای دیگران می‌رود. این داده‌ها نشان می‌دهند کی غذا می‌خوری، چه می‌خوری و چطور از بدنت مراقبت می‌کنی، و می‌توانند برای تبلیغات استفاده شوند یا به دست شرکت‌های بزرگ برسند. برای همین اسکنر وجود ندارد و نخواهد داشت.';
-
-  @override
-  String get nutritionAboutLocalTitle => 'همه‌چیز روی گوشی تو';
-
-  @override
-  String get nutritionAboutLocal =>
-      'اپ بیش از ۵۰۰ غذا با عکس دارد. می‌توانی غذاهای خودت را اضافه کنی، عکس‌هایشان را عوض کنی و مقادیرشان را ویرایش کنی. همه‌چیز روی گوشی‌ات می‌ماند، مثل بقیه TREN.';
-
-  @override
-  String get nutritionAboutBetaTitle => 'هنوز آزمایشی';
-
-  @override
-  String get nutritionAboutBeta =>
-      'اگر چیزی کم داری، در GitHub پیشنهادش بده. فقط نه اسکنر و نه پایگاه داده بزرگ‌تر غذا: جدا از حریم خصوصی‌ات، اپ را خیلی سنگین‌تر می‌کند. به تغذیه نیاز نداری؟ از تنظیمات خاموشش کن، داده‌هایت می‌مانند.';
-
-  @override
-  String get nutritionAboutSuggest => 'پیشنهاد یک ایده';
-
-  @override
-  String get nutritionAboutOk => 'متوجه شدم';
-
-  @override
   String get planShare => 'اشتراک‌گذاری';
 
   @override
@@ -4791,9 +4181,6 @@ class AppLocalizationsFa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n برنامه وارد شد');
     return '$_temp0';
   }
-
-  @override
-  String get planImportNone => 'این فایل هیچ برنامه غذایی ندارد.';
 
   @override
   String get planMoveUp => 'انتقال به بالا';
@@ -4819,78 +4206,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cutoutByHand => 'دوربری دستی';
-
-  @override
-  String notifSuppTitleFor(String names) {
-    return 'وقت خوردن: $names';
-  }
-
-  @override
-  String get notifSuppTap => 'وقتی خوردی، در TREN تیکش را بزن.';
-
-  @override
-  String get suppNoneToday => 'امروز چیزی برای خوردن نیست.';
-
-  @override
-  String get suppOtherDays => 'روزهای دیگر';
-
-  @override
-  String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'هر $n روز', one: 'هر روز');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppDaily => 'هر روز';
-
-  @override
-  String suppFromDate(String date) {
-    return 'از $date';
-  }
-
-  @override
-  String suppUntilDate(String date) {
-    return 'تا $date';
-  }
-
-  @override
-  String get suppSomeDays => 'بعضی روزها';
-
-  @override
-  String get suppEveryShort => 'هر X روز';
-
-  @override
-  String get suppWhen => 'کی';
-
-  @override
-  String get suppEveryLead => 'هر';
-
-  @override
-  String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'روز');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppStarts => 'شروع';
-
-  @override
-  String get suppEnds => 'پایان';
-
-  @override
-  String get suppTomorrow => 'فردا';
-
-  @override
-  String get suppPickDate => 'انتخاب تاریخ';
-
-  @override
-  String get suppNever => 'هرگز';
-
-  @override
-  String get suppOneWeek => 'یک هفته بعد';
-
-  @override
-  String get suppOneMonth => 'یک ماه بعد';
 
   @override
   String get planPickHint => 'برنامه این روز را انتخاب کن یا یکی تازه بساز.';
@@ -4922,13 +4237,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get planDaysQuestion => 'کدام روزها؟';
 
   @override
-  String get planDaysHint => 'در آن روزها در تغذیه نشان داده می‌شود تا با یک لمس ثبتش کنی.';
-
-  @override
   String get planDaysNone => 'دست‌کم یک روز انتخاب کن، وگرنه هیچ‌جا نشان داده نمی‌شود.';
-
-  @override
-  String get planNothingToLog => 'این وعده‌ها از قبل ثبت شده‌اند';
 
   @override
   String get planSave => 'ذخیره برنامه';
@@ -4940,74 +4249,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get planLogRest => 'ثبت بقیه';
 
   @override
-  String get dishNew => 'ساختن غذای خودم';
-
-  @override
-  String get dishNewHint => 'مواد و مقدارها را انتخاب کن، ذخیره‌اش کن و با یک لمس ثبتش کن.';
-
-  @override
-  String get dishEdit => 'ویرایش غذا';
-
-  @override
-  String get dishNameHint => 'مثلاً عدسی مامان';
-
-  @override
-  String get dishIngredients => 'مواد';
-
-  @override
-  String get dishEmptyHint => 'چیزهایی را که داخلش می‌رود با مقداری که معمولاً می‌خوری اضافه کن.';
-
-  @override
-  String get dishSave => 'ذخیره غذا';
-
-  @override
-  String get dishNeedsName => 'یک اسم برایش بگذار';
-
-  @override
-  String get dishNeedsItems => 'دست‌کم یک ماده اضافه کن';
-
-  @override
-  String get suppHistory => '۱۴ روز اخیر';
-
-  @override
-  String suppTakenOf(int n, int total) {
-    return '$n از $total خورده شد';
-  }
-
-  @override
-  String get suppNoReminder => 'بدون یادآوری';
-
-  @override
-  String get suppMarkTaken => 'علامت خورده‌شده';
-
-  @override
-  String get suppUnmark => 'برداشتن علامت';
-
-  @override
-  String get suppEdit => 'ویرایش';
-
-  @override
-  String get mealMoveTo => 'انتقال به';
-
-  @override
-  String get mealClear => 'خالی کردن وعده';
-
-  @override
-  String get mealCleared => 'وعده خالی شد';
-
-  @override
-  String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count خوراکی منتقل شد');
-    return '$_temp0';
-  }
-
-  @override
   String get repeatWholeDay => 'تکرار کل روز';
-
-  @override
-  String createFoodNamed(String name) {
-    return 'ساختن «$name»';
-  }
 
   @override
   String get entryDay => 'روز';
@@ -5016,34 +4258,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get movedToDay => 'منتقل شد';
 
   @override
-  String get favFoodsHint => 'روی ☆ یک خوراکی بزن';
-
-  @override
-  String get favFoodsEmpty => 'روی ستاره هر خوراکی بزن تا اینجا دم دستت بماند.';
-
-  @override
-  String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count وعده');
-    return '$_temp0';
-  }
-
-  @override
-  String get savedMealsEmpty => 'یک وعده را از منوی ••• آن ذخیره کن، یا غذای خودت را بساز.';
-
-  @override
   String get sugarLimitLabel => 'سقف قند';
 
   @override
   String get sodiumLimitLabel => 'سقف سدیم';
-
-  @override
-  String get waterOptions => 'تنظیمات آب';
-
-  @override
-  String get waterNone => 'هنوز آبی ثبت نشده.';
-
-  @override
-  String get waterDailyGoal => 'آب روزانه';
 
   @override
   String get trackersScreen => 'صفحه';
@@ -5180,9 +4398,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get moveDown => 'پایین ببر';
 
   @override
-  String get widgetNutritionOff => 'برای استفاده از این ویجت، تغذیه را در تنظیمات › آزمایشی روشن کن.';
-
-  @override
   String get widgetPickShake => 'شیکت را انتخاب کن';
 
   @override
@@ -5208,24 +4423,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get pdfFooter => 'رایگان، متن‌باز و آفلاین';
-
-  @override
-  String get shakeTag => 'این یک شیک است';
-
-  @override
-  String get shakeTagHint => 'در «شیک تو» نشان داده می‌شود';
-
-  @override
-  String get shakeNone => 'شیک‌هایت را علامت بزن تا فقط همان‌ها اینجا بیایند.';
-
-  @override
-  String get shakeMarkLabel => 'علامت به‌عنوان شیک';
-
-  @override
-  String get shakeNew => 'شیک جدید';
-
-  @override
-  String get shakeUntag => 'شیک نیست';
 
   @override
   String get pdfKicker => 'برنامه تمرینی';
@@ -5324,42 +4521,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get stopwatch => 'کرنومتر';
 
   @override
-  String get proteinSource => 'منبع پروتئین';
-
-  @override
-  String get proteinMixedShort => 'ترکیبی';
-
-  @override
-  String get kcalActive => 'فعال';
-
-  @override
-  String get kcalEstimated => 'تخمینی';
-
-  @override
-  String get kcalYours => 'مقدار شما';
-
-  @override
-  String kcalTotalRest(String value) {
-    return 'در مجموع $value، با احتساب سوخت در حالت استراحت';
-  }
-
-  @override
   String get inclineLabel => 'شیب';
-
-  @override
-  String get kcalUseOwn => 'مقدار خودم';
-
-  @override
-  String get kcalBackToEstimate => 'بازگشت به تخمین';
-
-  @override
-  String get kcalNeedsData => 'برای تخمین کالری، مسافت و زمان را وارد کنید';
-
-  @override
-  String get kcalHowEstimated => 'تخمین بر اساس مسافت، زمان، شیب و وزن شما (فرمول ACSM).';
-
-  @override
-  String get kcalOwnTitle => 'کالری فعال';
 
   @override
   String get planMine => 'برنامه من';
@@ -5466,21 +4628,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String leftAfterKcal(String kcal) {
-    return '$kcal برایت می‌ماند';
-  }
-
-  @override
-  String leftAfterBoth(String kcal, String grams) {
-    return '$kcal و $grams گرم پروتئین برایت می‌ماند';
-  }
-
-  @override
-  String leftAfterOver(String kcal) {
-    return '$kcal بالاتر از هدفت';
-  }
-
-  @override
   String perDayUnit(String unit) {
     return 'روزی $unit';
   }
@@ -5531,54 +4678,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get archivedRoutines => 'بایگانی‌شده';
 
   @override
-  String get autoBackup => 'پشتیبان خودکار';
-
-  @override
-  String get autoBackupHint =>
-      'یک فایل ZIP با همه داده‌هایت در پوشه‌ای که انتخاب می‌کنی ذخیره می‌کند. آن پوشه را با Nextcloud، Syncthing یا هر برنامه همگام‌سازی وصل کن تا یک نسخه بیرون از گوشی داشته باشی.';
-
-  @override
-  String get autoBackupFolder => 'انتخاب پوشه';
-
-  @override
-  String get autoBackupNoFolder => 'پوشه‌ای انتخاب نشده';
-
-  @override
-  String get autoBackupOff => 'خاموش';
-
-  @override
-  String get autoBackupWorkout => 'بعد از هر تمرین';
-
-  @override
-  String get autoBackupDaily => 'روزی یک بار';
-
-  @override
-  String get autoBackupWeekly => 'هفته‌ای یک بار';
-
-  @override
-  String get autoBackupOnLeave => 'هنگام خروج از برنامه';
-
-  @override
-  String get autoBackupKeep => 'تعداد نسخه‌ها';
-
-  @override
-  String get autoBackupNow => 'الان پشتیبان بگیر';
-
-  @override
-  String autoBackupLast(String when) {
-    return 'آخرین پشتیبان $when';
-  }
-
-  @override
-  String get autoBackupNever => 'هنوز پشتیبانی نیست';
-
-  @override
-  String get autoBackupLost => 'ذخیره آخرین پشتیبان ممکن نشد. دوباره پوشه را انتخاب کن.';
-
-  @override
-  String get autoBackupSaved => 'پشتیبان ذخیره شد';
-
-  @override
   String get prepPortions => 'وعده‌ها';
 
   @override
@@ -5602,107 +4701,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get trainAnyway => 'به هر حال تمرین کن';
 
   @override
-  String get healthTitle => 'سلامت';
-
-  @override
-  String get healthSetting => 'داده‌های سلامت';
-
-  @override
-  String get healthSettingHint => 'داده‌های Health Connect در پیشرفت';
-
-  @override
-  String get healthPickTitle => 'داده‌های سلامت';
-
-  @override
-  String get healthPickHint =>
-      'انتخاب کن چه چیزی از Health Connect بیاید. اندروید برای هر کدام یک بار اجازه می‌خواهد. فقط خوانده می‌شود و هرگز از گوشی خارج نمی‌شود.';
-
-  @override
-  String get healthGroupHeart => 'قلب';
-
-  @override
-  String get healthGroupVitals => 'علائم حیاتی';
-
-  @override
-  String get healthGroupActivity => 'فعالیت';
-
-  @override
-  String get healthRestingHr => 'ضربان در استراحت';
-
-  @override
-  String get healthHeartRate => 'میانگین ضربان';
-
-  @override
-  String get healthHrv => 'تغییرپذیری ضربان قلب';
-
-  @override
-  String get healthSpo2 => 'اکسیژن خون';
-
-  @override
-  String get healthRespiration => 'تعداد تنفس';
-
-  @override
-  String get healthBloodPressure => 'فشار خون';
-
-  @override
-  String get healthTemperature => 'دمای بدن';
-
-  @override
-  String get healthSleep => 'خواب';
-
-  @override
-  String get healthDistance => 'مسافت';
-
-  @override
-  String get healthFloors => 'طبقه‌های بالارفته';
-
-  @override
-  String get healthElevation => 'ارتفاع طی‌شده';
-
-  @override
-  String get healthActiveKcal => 'کالری فعال';
-
-  @override
-  String get healthNoData => 'هنوز داده‌ای نیست';
-
-  @override
-  String get healthReadFailed => 'خوانده نشد';
-
-  @override
-  String get healthAllow => 'برای اجازه بزن';
-
-  @override
-  String get healthLast7 => '۷ روز اخیر';
-
-  @override
-  String get healthAvg30 => 'میانگین ۳۰ روز';
-
-  @override
-  String get healthLow => 'کمترین';
-
-  @override
-  String get healthHigh => 'بیشترین';
-
-  @override
-  String get healthFrom => 'از Health Connect · ۳۰ روز اخیر';
-
-  @override
-  String get healthBpm => 'ضربه/دقیقه';
-
-  @override
-  String get healthBreaths => 'تنفس/دقیقه';
-
-  @override
   String get weekTab => 'هفته';
 
   @override
   String get muscleSetsList => 'ست‌ها برای هر عضله';
-
-  @override
-  String get fatTrans => 'ترانس';
-
-  @override
-  String get fatTypesHint => 'اختیاری. آنچه روی برچسب نیست را خالی بگذار.';
 
   @override
   String get sessionPhotos => 'عکس‌های تمرین';
@@ -5772,18 +4774,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsGroupData => 'داده‌ها و راهنما';
 
   @override
-  String get healthAllowAll => 'روشن کردن همه';
-
-  @override
-  String get healthSeeAll => 'دیدن همه';
-
-  @override
-  String get healthPinTitle => 'روی کارت';
-
-  @override
-  String get healthPinHint => 'تا ۳ مورد برای کارت پیشرفت انتخاب کن.';
-
-  @override
   String get blurSetting => 'جلوه‌های تاری';
 
   @override
@@ -5840,15 +4830,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get cardioNoSets => 'کاردیو در ست‌های هفتگی هر عضله حساب نمی‌شود';
-
-  @override
-  String get countsAsWater => 'آب حساب می‌شود';
-
-  @override
-  String get countsAsWaterHint => 'برای شیک‌هایی که با آب درست می‌شوند: ثبتش به آبت هم اضافه می‌شود';
-
-  @override
-  String get waterPerServing => 'آب در هر وعده';
 
   @override
   String get estOneRm => '1RM تخمینی';
@@ -6063,28 +5044,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get healthLinksTitle => 'با تمرین‌هایت';
-
-  @override
-  String get healthLinkHeart => 'ضربان از ساعتت';
-
-  @override
-  String get healthLinkHeartHint => 'ضربان میانگین و بیشینهٔ هر تمرین، از هر ساعتی';
-
-  @override
-  String get healthLinkWeight => 'وزن‌کشی از برنامه‌های دیگر';
-
-  @override
-  String get healthLinkWeightHint =>
-      'وزن‌های ترازویت در ۳۰ روز اخیر. هیچ‌وقت وزنی را که خودت نوشتی جایگزین نمی‌کند.';
-
-  @override
-  String get healthLinkDenied => 'Health Connect اجازه نداد';
-
-  @override
-  String get healthOpenSettings => 'باز کردن';
-
-  @override
   String hrMaxShort(int bpm) {
     return 'بیشینه $bpm';
   }
@@ -6180,16 +5139,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String notifMeasureBody(int n) {
     return '$n روز از دفعهٔ قبل. همان جا، همان ساعت روز.';
   }
-
-  @override
-  String get healthLinkWrite => 'ذخیرهٔ تمرین‌هایت';
-
-  @override
-  String get healthLinkWriteHint =>
-      'هر تمرین تمام‌شده با ساعت و نوعش به Health Connect می‌رود تا برنامه‌های دیگر هم حسابش کنند. ۳۰ روز اخیر را هم می‌فرستد.';
-
-  @override
-  String get healthWorkoutTitle => 'تمرین';
 
   @override
   String get circuits => 'سیرکیت‌های زمانی';
@@ -6293,31 +5242,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get circuitUpNext => 'الان';
-
-  @override
-  String get foodGroupNew => 'دسته جدید';
-
-  @override
-  String get foodGroupHint => 'غذای آماده، یخ‌زده…';
-
-  @override
-  String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n خوراکی',
-      zero: 'هنوز خوراکی‌ای نیست',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String foodGroupDeleteTitle(String name) {
-    return '$name حذف شود؟';
-  }
-
-  @override
-  String get foodGroupDeleteBody => 'خوراکی‌هایت می‌مانند، فقط بدون این دسته.';
 
   @override
   String onbHello(String name) {
@@ -6508,17 +5432,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reportBody => 'بدن و ریکاوری';
 
   @override
-  String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'تغذیه · میانگین $n روز',
-      one: 'تغذیه · میانگین ۱ روز',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String reportRecordsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n رکورد جدید', one: '۱ رکورد جدید');
     return '$_temp0';
@@ -6528,11 +5441,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String reportLiftsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n حرکت', one: '۱ حرکت');
     return '$_temp0';
-  }
-
-  @override
-  String reportFoodLine(String kcal, int protein, int days) {
-    return 'روزانه $kcal و $protein گرم پروتئین · $days روز ثبت‌شده';
   }
 
   @override
@@ -6551,146 +5459,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reportSessionDetails => 'جزئیات جلسه‌ها';
 
   @override
-  String get reportShareCsvBoth => 'خروجی CSV (تمرین‌ها و تغذیه)';
-
-  @override
-  String fastMinutes(int n) {
-    return '$n دقیقه';
-  }
-
-  @override
-  String fastHours(int n) {
-    return '$n ساعت';
-  }
-
-  @override
-  String fastHoursMinutes(int h, int m) {
-    return '$h ساعت و $m دقیقه';
-  }
-
-  @override
-  String get fastTracker => 'روزه‌داری متناوب';
-
-  @override
-  String fastTitle(int fast, int eat) {
-    return 'روزه $fast:$eat';
-  }
-
-  @override
-  String get fastOptions => 'تنظیمات روزه';
-
-  @override
-  String get fastWindowOpen => 'پنجره غذا باز است';
-
-  @override
-  String get fastLeft => 'مانده';
-
-  @override
-  String get fastDoneLabel => 'به هدف رسیدی';
-
-  @override
-  String get fastIdle => 'بعد از آخرین وعده‌ات شروعش کن';
-
-  @override
-  String fastLast(String time) {
-    return 'آخرین روزه: $time';
-  }
-
-  @override
-  String fastStreak(int n) {
-    return '$n بار پشت سر هم';
-  }
-
-  @override
-  String fastReached(String time) {
-    return '$time بیشتر از هدفت';
-  }
-
-  @override
-  String fastEndsAt(String time) {
-    return 'ساعت $time تمام می‌شود';
-  }
-
-  @override
-  String fastSince(String time) {
-    return 'از $time';
-  }
-
-  @override
-  String get fastStartedAt => 'کی روزه را شروع کردی؟';
-
-  @override
-  String get fastStart => 'شروع روزه';
-
-  @override
-  String fastFromMeal(String time) {
-    return 'از $time';
-  }
-
-  @override
-  String get fastEnd => 'پایان روزه';
-
-  @override
-  String get fastCancel => 'لغو این روزه';
-
-  @override
-  String get fastPlan => 'برنامه روزه';
-
-  @override
-  String get fastPlanHint => 'ساعت‌های روزه : ساعت‌های غذا';
-
-  @override
-  String get fastThisWeek => '۷ روز اخیر';
-
-  @override
-  String get fastCount => 'روزه‌ها';
-
-  @override
-  String get fastReachedCount => 'موفق';
-
-  @override
-  String get fastAverage => 'میانگین';
-
-  @override
-  String get fastHistory => 'روزه‌های اخیر';
-
-  @override
-  String get notifFastLiveChannel => 'روزه در جریان';
-
-  @override
-  String get notifFastLiveChannelWhy => 'یک شمارش معکوس آرام در طول روزه.';
-
-  @override
-  String get notifFastChannel => 'روزه';
-
-  @override
-  String get notifFastChannelWhy => 'وقتی روزه‌ات تمام شد خبرت می‌کند.';
-
-  @override
-  String get notifFastLiveTitle => 'روزه';
-
-  @override
-  String notifFastLiveBody(String time) {
-    return 'پنجره غذا ساعت $time باز می‌شود';
-  }
-
-  @override
-  String get notifFastDoneTitle => 'روزه تمام شد';
-
-  @override
-  String notifFastDoneBody(int n) {
-    return '$n ساعت. پنجره غذا باز است.';
-  }
-
-  @override
   String get newExerciseHint => 'فقط نام لازم است. بقیه کمک می‌کند، ولی می‌توانی بعداً اضافه کنی.';
-
-  @override
-  String get supportThanksTitle => 'ممنون که اینجایی 🤍';
-
-  @override
-  String get supportThanksBody =>
-      'TREN رایگان است و همیشه رایگان می‌ماند، بدون تبلیغ و بدون چیز پنهان.\n\nاگر در تمرین کمکت می‌کند، مهمان کردن من به یک قهوه روزم را می‌سازد ☕\nو اگر نمی‌توانی، اشکالی ندارد: یک ستاره در GitHub هم کافی است ⭐';
 
   @override
   String get perfSetting => 'کارایی';
@@ -6981,12 +5750,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get recapWatermark => 'دفترچه رایگان باشگاه';
 
   @override
-  String get recapTickSteps => 'قدم‌ها';
-
-  @override
-  String get recapTickFood => 'غذا';
-
-  @override
   String get recapCardioKicker => 'کاردیو';
 
   @override
@@ -7010,25 +5773,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String recapCardioTop(String name) {
     return 'محبوب تو: $name';
   }
-
-  @override
-  String get recapStepsKicker => 'راه رفتی';
-
-  @override
-  String get recapStepsWord => 'قدم';
-
-  @override
-  String recapStepsAvg(String value) {
-    return 'به‌طور میانگین $value در روز';
-  }
-
-  @override
-  String recapStepsBest(String value, String date) {
-    return 'بهترین روز: $value، $date';
-  }
-
-  @override
-  String get recapFoodKicker => 'در بشقاب تو';
 
   @override
   String get recapLiftRest => 'درست پشت سرش';
@@ -7118,35 +5862,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String recapFoodProtein(int goal) {
-    return 'پروتئین در روز · هدف $goal گرم';
-  }
-
-  @override
-  String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n روز در بشقاب تو');
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodProteinLabel => 'پروتئین · گرم/روز';
-
-  @override
-  String get recapFoodGoalDays => 'هدف محقق شد';
-
-  @override
-  String get recapFoodWaterLabel => 'آب/روز';
-
-  @override
-  String recapFoodTimes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n روز');
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodStarKicker => 'غذای ماه تو';
-
-  @override
   String get onbSpeedTitle => 'روان کار کند';
 
   @override
@@ -7177,9 +5892,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get notifSoundTrain => 'تمرین‌ها';
-
-  @override
-  String get notifSoundFood => 'غذا، مکمل‌ها و روزه';
 
   @override
   String get notifSoundOther => 'عکس‌ها و اندازه‌ها';
@@ -7249,45 +5961,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get noteFolderDeleteBody => 'یادداشت‌ها می‌مانند: فقط از پوشه بیرون می‌روند.';
 
   @override
-  String get foodArchivedToast => 'خوراکی بایگانی شد';
-
-  @override
   String get planArchivedToast => 'برنامه بایگانی شد';
-
-  @override
-  String get suppArchivedToast => 'مکمل بایگانی شد';
-
-  @override
-  String get voiceSetting => 'صدای تمرین';
-
-  @override
-  String get voiceSettingHint => 'با صدای گوشی ست بعدی را می‌گوید و پایان استراحت را معکوس می‌شمارد';
-
-  @override
-  String get voiceHello => 'صدا روشن شد';
-
-  @override
-  String voiceRest(String time) {
-    return 'استراحت $time.';
-  }
-
-  @override
-  String voiceNext(String name, String load) {
-    return 'بعدی: $name، $load.';
-  }
-
-  @override
-  String voiceLoad(int reps, String weight) {
-    return '$reps تکرار با $weight';
-  }
-
-  @override
-  String voiceReps(int reps) {
-    return '$reps تکرار';
-  }
-
-  @override
-  String get voiceGo => 'بزن بریم!';
 
   @override
   String get deloadSetting => 'هفته دیلود';
@@ -7329,100 +6003,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get deloadSkip => 'تمرین مثل همیشه';
 
   @override
-  String get voiceSheetTitle => 'صدا چطور کار می‌کند';
-
-  @override
-  String get voicePointRest => 'وقتی یک ست را تیک می‌زنی، زمان استراحت و حرکت بعدی را می‌گوید.';
-
-  @override
-  String get voicePointCount => 'آخر استراحت ۳، ۲، ۱ می‌شمارد و صدایت می‌کند.';
-
-  @override
-  String get voicePointPhone => 'از صدای گوشی‌ات استفاده می‌کند و روی موسیقی‌ات پخش می‌شود.';
-
-  @override
-  String get voiceTry => 'امتحان صدا';
-
-  @override
-  String get voiceNoEngine => 'روی گوشی‌ات هیچ موتور صدایی روشن نیست.';
-
-  @override
-  String get voiceNoLang => 'صدای زبانت نصب نیست. آن را از تنظیمات صدای گوشی دانلود کن.';
-
-  @override
-  String get voiceOpenSettings => 'تنظیمات صدا';
-
-  @override
-  String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count دقیقه');
-    return '$_temp0';
-  }
-
-  @override
-  String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ثانیه');
-    return '$_temp0';
-  }
-
-  @override
-  String get voiceAnd => 'و';
-
-  @override
   String get repRecordsTitle => 'بهترین وزن برای هر تعداد تکرار';
-
-  @override
-  String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'کپسول');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'قرص');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'اسکوپ');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'قطره');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'وعده');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppUnitIu => 'واحد';
-
-  @override
-  String get suppLeft => 'مانده';
-
-  @override
-  String get suppLeftHint => 'اختیاری';
-
-  @override
-  String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'برای $n روز کافی است');
-    return '$_temp0';
-  }
-
-  @override
-  String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n روز');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppRanOut => 'تمام شد';
 
   @override
   String get lightSession => 'جلسه سبک';
@@ -7466,169 +6047,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get groupMoveDown => 'انتقال گروه به پایین';
 
   @override
-  String get mealAiRow => 'از یک هوش مصنوعی بپرس';
-
-  @override
-  String get mealAiRowHint => 'یک درخواست کپی کن، جواب را بچسبان';
-
-  @override
-  String get mealAiTitle => 'وعده‌ها با هوش مصنوعی';
-
-  @override
-  String get mealAiSubtitle => 'با هر چت‌باتی کار می‌کند. برنامه آفلاین می‌ماند.';
-
-  @override
-  String get mealAiStepAsk => 'بپرس';
-
-  @override
-  String get mealAiStepPaste => 'بچسبان';
-
-  @override
-  String get mealAiWholeDay => 'کل روز';
-
-  @override
-  String get mealAiTarget => 'هدف';
-
-  @override
-  String mealAiLeft(String kcal, int protein) {
-    return 'امروز $kcal و $protein گرم پروتئین برایت مانده';
-  }
-
-  @override
-  String get mealAiStyle => 'سلیقه‌ات';
-
-  @override
-  String get mealAiTagProtein => 'پرپروتئین';
-
-  @override
-  String get mealAiTagVeggie => 'گیاه‌خواری';
-
-  @override
-  String get mealAiTagVegan => 'وگن';
-
-  @override
-  String get mealAiTagNoGluten => 'بدون گلوتن';
-
-  @override
-  String get mealAiTagNoLactose => 'بدون لاکتوز';
-
-  @override
-  String get mealAiTagQuick => 'سریع';
-
-  @override
-  String get mealAiTagNoCook => 'بدون پخت';
-
-  @override
-  String get mealAiTagCheap => 'ارزان';
-
-  @override
-  String get mealAiNotesHint => 'در خانه دارم… دوست ندارم… حساسیت‌ها…';
-
-  @override
-  String get mealAiOptions => 'گزینه‌ها';
-
-  @override
-  String get mealAiCopy => 'کپی درخواست';
-
-  @override
-  String get mealAiCopied => 'درخواست کپی شد';
-
-  @override
-  String get mealAiCopiedHint => 'آن را در هوش مصنوعی‌ات بچسبان و با جواب به اینجا برگرد';
-
-  @override
-  String get mealAiShowText => 'دیدن درخواست';
-
-  @override
-  String get mealAiHideText => 'پنهان کردن درخواست';
-
-  @override
-  String get mealAiPasteHint => 'جواب هوش مصنوعی را اینجا بچسبان';
-
-  @override
-  String get mealAiReview => 'بررسی جواب';
-
-  @override
-  String get mealAiUnreadable => 'در این متن هیچ خوراکی‌ای پیدا نکردم';
-
-  @override
-  String get mealAiUnreadableHint =>
-      'از هوش مصنوعی بخواه فقط JSON را، در یک بلوک کد و با قالب درخواست، بفرستد.';
-
-  @override
-  String get mealAiCopyFix => 'کپی آن جمله';
-
-  @override
-  String mealAiOption(int n) {
-    return 'گزینه $n';
-  }
-
-  @override
-  String mealAiAddTo(String meal) {
-    return 'افزودن به $meal';
-  }
-
-  @override
-  String get mealAiAddDay => 'افزودن به امروز';
-
-  @override
-  String get mealAiAddPick => 'افزودن';
-
-  @override
-  String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n خوراکی اضافه شد');
-    return '$_temp0';
-  }
-
-  @override
-  String get mealAiSaveRecipe => 'ذخیره به‌عنوان دستور پخت';
-
-  @override
-  String get mealAiSavePlan => 'ذخیره به‌عنوان برنامه';
-
-  @override
-  String get mealAiRecipeSaved => 'دستور پخت ذخیره شد';
-
-  @override
-  String get mealAiPlanSaved => 'برنامه ذخیره شد';
-
-  @override
-  String get mealAiFlagEstimated => 'تخمین هوش مصنوعی';
-
-  @override
-  String get mealAiFlagAdjusted => 'کالری مطابق درشت‌مغذی‌ها اصلاح شد';
-
-  @override
-  String get mealAiFlagDoubtful => 'جور درنمی‌آید، بررسی‌اش کن';
-
-  @override
-  String get mealAiFlagNoValues => 'بدون ارزش غذایی';
-
-  @override
-  String get mealAiFlagNoAmount => 'مقدار داده نشده';
-
-  @override
-  String get mealAiTruncated => 'جواب نیمه‌کاره به نظر می‌رسد. خوراکی‌های کامل را نگه داشتم.';
-
-  @override
-  String get mealAiAmount => 'مقدار';
-
-  @override
-  String mealAiTargetLine(String kcal) {
-    return 'هدف $kcal';
-  }
-
-  @override
-  String get mealAiNothingChosen => 'دست‌کم یک خوراکی را روشن کن';
-
-  @override
   String get cholesterolLabel => 'کلسترول';
-
-  @override
-  String get mealAiFlagMatched => 'همان خوراکی‌ای که ذخیره کرده‌ای';
-
-  @override
-  String get mealAiNotSame => 'یکی نیست';
 
   @override
   String get homeOrderRow => 'ترتیب بخش‌ها';
@@ -7685,9 +6104,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get changeRestHint => 'بعد از آخرین ست، پیش از حرکت بعدی';
 
   @override
-  String get notifSuppTake => 'خوردم';
-
-  @override
   String get sideRest => 'استراحت بین دو طرف';
 
   @override
@@ -7711,179 +6127,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gfxRestart => 'راه‌اندازی دوباره';
 
   @override
-  String get webSynced => 'با تغییرات دستگاهی دیگر به‌روز شد';
-
-  @override
-  String get webSyncedPhone => 'تغییرات گوشی‌ات رسید';
-
-  @override
-  String get webWelcomeBlurb => 'همه‌چیز روی سرور خودت می‌ماند. بدون حساب، بدون ابر، بدون پرداخت.';
-
-  @override
-  String get webOwnServer => 'سرور تو، قانون تو';
-
-  @override
-  String get webOwnServerWhy => 'نه حسابی، نه ابر شخص ثالث. داده‌هایت همان‌جایی است که اجرایش می‌کنی.';
-
-  @override
-  String get webServerSaved => 'روی سرورت ذخیره شد';
-
-  @override
-  String get webServerOffline => 'به سرورت دسترسی نیست';
-
-  @override
-  String get webServerLocal => 'در همین مرورگر ذخیره شد';
-
-  @override
-  String get webServerTitle => 'سرور تو';
-
-  @override
-  String webPhoneLast(String date) {
-    return 'آخرین نسخه از گوشی‌ات: $date';
-  }
-
-  @override
-  String get webPhoneNone => 'هنوز نسخه‌ای از گوشی‌ات نرسیده';
-
-  @override
-  String get webPhoneScan => 'آوردن از گوشی';
-
-  @override
-  String get webPhoneExport => 'فرستادن به گوشی';
-
-  @override
-  String get webPhoneExportDone => 'در پوشه مشترک گذاشته شد. گوشی‌ات هنگام همگام‌سازی برش می‌دارد';
-
-  @override
-  String get webPhoneImported => 'تغییرات گوشی‌ات رسید';
-
-  @override
-  String get webPhoneNothing => 'از گوشی‌ات چیز تازه‌ای نیست';
-
-  @override
-  String get webPhoneHow =>
-      'روی گوشی‌ات پشتیبان خودکار را در پوشه‌ای روشن کن که با Syncthing همگام می‌کنی. سرور و گوشی خودشان تغییرات همدیگر را می‌آورند و ادغام هرگز چیزی را پاک نمی‌کند.';
-
-  @override
-  String get webPhoneGuide => 'چطور راه‌اندازی کنم';
-
-  @override
-  String get webSignOut => 'خروج';
-
-  @override
-  String get wearSyncTitle => 'گوشی';
-
-  @override
-  String get wearSyncNever => 'هنوز همگام نشده';
-
-  @override
-  String wearSyncLast(String when) {
-    return 'همگام‌شده $when';
-  }
-
-  @override
-  String wearSyncWaiting(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n تمرین منتظر رفتن به گوشی است',
-      one: '۱ تمرین منتظر رفتن به گوشی است',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get wearSyncNow => 'همگام‌سازی کن';
-
-  @override
-  String get wearSyncHow => 'در گوشی، تنظیمات › ساعت Wear OS را روشن کن و TREN را در هر دو باز کن.';
-
-  @override
   String get routinesOrder => 'مرتب‌کردن روتین‌ها';
 
   @override
   String get routinesOrderHint => 'بکش تا ترتیب نمایش عوض شود.';
 
   @override
-  String get webPhoneOff => 'همگام‌سازی با گوشی روی این سرور خاموش است';
-
-  @override
   String get toolGroupBody => 'بدن';
-
-  @override
-  String get toolNameProtein => 'پروتئین';
-
-  @override
-  String get toolTitleProtein => 'پروتئین روزانه';
-
-  @override
-  String get toolDescProtein => 'روزی چقدر پروتئین';
-
-  @override
-  String get toolHintProtein => 'گرم در روز، پخش‌شده بین وعده‌ها';
-
-  @override
-  String get proteinGoalLabel => 'هدف';
-
-  @override
-  String get proteinExplain =>
-      'بر پایه بازه‌ای که بیشتر پژوهش‌ها برای ورزشکاران روی آن توافق دارند: وقتی وزن کم می‌کنی بیشتر، تا عضله‌ات را نگه داری. بالاتر رفتن از آن بی‌خطر است، فقط فایده زیادی ندارد.';
-
-  @override
-  String get toolNameWater => 'آب';
-
-  @override
-  String get toolTitleWater => 'آب روزانه';
-
-  @override
-  String get toolDescWater => 'روزی چقدر بنوشی';
-
-  @override
-  String get toolHintWater => 'لیتر در روز، با غذا';
-
-  @override
-  String get waterTrainingLabel => 'تمرین در روز';
-
-  @override
-  String get waterExplain =>
-      'حدود ۳۵ میلی‌لیتر برای هر کیلو وزن بدن، به‌علاوه کمی بیشتر برای هر دقیقه تمرین. روزهای گرم بیشتر بنوش.';
-
-  @override
-  String get autoBackupSync => 'همگام‌سازی همین حالا';
-
-  @override
-  String get autoBackupMerged => 'تغییرات دستگاه‌های دیگرت رسید';
-
-  @override
-  String get autoBackupSyncHint =>
-      'این پوشه را با Syncthing به اشتراک بگذار تا هر دستگاه آنچه دیگران اینجا می‌گذارند را بیاورد. ادغام هرگز چیزی را پاک نمی‌کند.';
-
-  @override
-  String get webPhoneFolder => 'پوشه مشترک';
-
-  @override
-  String get webPhoneFolderHow =>
-      'هنگام نصب سرور انتخاب می‌شود. برای تغییرش، TREN_SYNC را در فایل ‎.env سرور تنظیم کن و دوباره راه‌اندازی‌اش کن.';
-
-  @override
-  String get webPhoneOffHow =>
-      'برای روشن کردنش، TREN_SYNC=off را از فایل ‎.env سرور حذف کن و دوباره راه‌اندازی‌اش کن.';
-
-  @override
-  String webPhoneDevices(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n گوشی همگام شده',
-      zero: 'هنوز هیچ گوشی‌ای همگام نشده',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String webPhoneError(String error) {
-    return 'خواندن پوشه ممکن نشد: $error';
-  }
 
   @override
   String get duplicateExercise => 'تکثیر';
@@ -7892,72 +6142,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String exerciseCopyName(String name) {
     return '$name (کپی)';
   }
-
-  @override
-  String get foodAiRow => 'Fill in with an AI';
-
-  @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
-
-  @override
-  String get foodAiTitle => 'Food with AI';
-
-  @override
-  String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
-
-  @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
-
-  @override
-  String get foodAiFill => 'Fill in the food';
-
-  @override
-  String get foodAiFilled => 'Food filled in';
-
-  @override
-  String get foodAiFilledHint => 'Check the values before saving';
-
-  @override
-  String get fastAdd => 'Add a past fast';
-
-  @override
-  String get fastAddTitle => 'Add a fast';
-
-  @override
-  String get fastEditTitle => 'Edit fast';
-
-  @override
-  String get fastStartRow => 'Start';
-
-  @override
-  String get fastEndRow => 'End';
-
-  @override
-  String get fastEndedAt => 'When did you end it?';
-
-  @override
-  String fastLasted(String time) {
-    return 'Lasted $time';
-  }
-
-  @override
-  String get fastErrFuture => 'The end can\'t be later than now';
-
-  @override
-  String get fastErrOrder => 'The end has to come after the start';
-
-  @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
-
-  @override
-  String get fastErrOverlap => 'It overlaps another fast';
-
-  @override
-  String get fastSaved => 'Fast saved';
-
-  @override
-  String get fastAdjust => 'Adjust';
 
   @override
   String get keepCounting => 'ادامهٔ شمارش';
@@ -8086,11 +6270,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get helpFastQ => 'یادم رفت روزه‌ام را تمام کنم';
 
   @override
-  String helpFastA(String adjust) {
-    return 'تمامش کن و در اعلان «$adjust» را بزن، یا در برگهٔ روزه روی آن روزه بزن تا ساعت‌هایش را عوض کنی.';
-  }
-
-  @override
   String get helpGo => 'نشانم بده';
 
   @override
@@ -8126,14 +6305,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get helpStepsQ => 'چرا قدم‌هایم را نمی‌بینم؟';
-
-  @override
-  String helpStepsA(String row, String section) {
-    return 'قدم‌ها از Health Connect خوانده می‌شوند که در اندروید ۱۴ به بعد هست. در گوشی‌های قدیمی‌تر نیست. اگر داری، «$row» را در تنظیمات › $section روشن کن.';
-  }
-
-  @override
   String get helpNfcQ => 'می‌توانم با زدن گوشی تمرین را شروع کنم؟';
 
   @override
@@ -8142,115 +6313,15 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get helpCleanQ => 'صفحهٔ تغذیه را چطور خلوت‌تر کنم؟';
-
-  @override
-  String helpCleanA(String button) {
-    return 'در تغذیه، دکمهٔ لغزنده‌های بالا («$button») را بزن و هرچه دنبال نمی‌کنی خاموش کن.';
-  }
-
-  @override
   String alsoWorksMuscles(String muscles) {
     return 'همچنین $muscles را کار می‌دهد';
   }
-
-  @override
-  String get wearSyncAllow => 'اجازهٔ بلوتوث';
-
-  @override
-  String get wearSyncSearching => 'در جست‌وجوی گوشی…';
-
-  @override
-  String get wearSyncNotFound => 'گوشی پیدا نشد';
-
-  @override
-  String get wearSyncBluetoothOff => 'بلوتوث خاموش است';
-
-  @override
-  String get watchRow => 'ساعت Wear OS';
-
-  @override
-  String get watchTitle => 'ساعت Wear OS';
-
-  @override
-  String get watchSubtitle => 'روتین‌ها روی مچ، تمرین‌ها برگشته به گوشی';
-
-  @override
-  String get watchPoint1 => 'TREN را روی ساعت نصب کن';
-
-  @override
-  String get watchPoint1Body => 'همان برنامهٔ گوشی است. بزن تا راهنمای نصب را ببینی.';
-
-  @override
-  String get watchPoint2 => 'TREN را در هر دو باز کن';
-
-  @override
-  String get watchPoint2Body =>
-      'خودشان از راه بلوتوثی که گوشی و ساعت را به هم وصل کرده همگام می‌شوند. بدون اینترنت.';
-
-  @override
-  String get watchPoint3 => 'با ساعت تمرین کن';
-
-  @override
-  String get watchPoint3Body => 'هرچه روی ساعت انجام بدهی، دفعهٔ بعد که هر دو باز باشند به گوشی می‌رسد.';
-
-  @override
-  String get watchUse => 'همگام‌سازی با ساعت';
-
-  @override
-  String get watchUseHint => 'فقط اگر ساعت داری. اجازهٔ بلوتوث می‌خواهد';
-
-  @override
-  String get watchTurnOnBluetooth => 'روشن‌کردن بلوتوث';
-
-  @override
-  String get watchSyncNow => 'همگام‌سازی کن';
-
-  @override
-  String get watchSearching => 'در جست‌وجوی ساعت…';
-
-  @override
-  String get watchSearchingHint => 'اگر هنوز باز نیست، TREN را روی ساعت باز کن.';
-
-  @override
-  String get watchBluetoothOff => 'بلوتوث خاموش است.';
-
-  @override
-  String get watchNotFound => 'ساعت پیدا نشد. TREN را رویش باز کن و دوباره امتحان کن.';
-
-  @override
-  String get watchNever => 'هنوز همگام نشده.';
-
-  @override
-  String watchLast(String when) {
-    return 'همگام‌شده $when.';
-  }
-
-  @override
-  String watchLastWith(String name, String when) {
-    return 'با $name همگام‌شده $when.';
-  }
-
-  @override
-  String get watchTip => 'بتا: هنوز روی همهٔ ساعت‌ها آزمایش نشده. اگر کار نکرد، در GitHub بگو.';
-
-  @override
-  String get mineralsTracker => 'Iron and potassium';
 
   @override
   String get ironLabel => 'Iron';
 
   @override
   String get potassiumLabel => 'Potassium';
-
-  @override
-  String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
-  }
-
-  @override
-  String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
 
   @override
   String get qsRow => 'کاشی‌های تنظیمات سریع';
@@ -8291,8 +6362,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get qsAdded => 'افزوده شد';
 
   @override
-  String get qsManual =>
-      'تنظیمات سریع را پایین بکشید، روی مداد بزنید و کاشی TREN را به کاشی‌های خود بکشید.';
+  String get qsManual => 'تنظیمات سریع را پایین بکشید، روی مداد بزنید و کاشی TREN را به کاشی‌های خود بکشید.';
 
   @override
   String get qsPassUse => 'باز کردن از تنظیمات سریع';
@@ -8469,19 +6539,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get breathDone => 'Done';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
-
-  @override
-  String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
-
-  @override
-  String get mealAiCutOff => 'The answer got cut off';
-
-  @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
-
-  @override
   String get recoveryGoal => 'Goal';
 
   @override
@@ -8625,12 +6682,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get healthAddReading => 'Add a reading';
-
-  @override
-  String get healthFromYours => 'From Health Connect and your own readings · last 30 days';
-
-  @override
   String get reportKindSummary => 'Summary';
 
   @override
@@ -8643,34 +6694,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reportKindTrainingHint => 'For your coach: every workout with its sets, RPE and notes';
 
   @override
-  String get reportKindNutrition => 'Nutrition';
-
-  @override
-  String get reportKindNutritionHint => 'For your nutritionist: goals, daily totals and every meal';
-
-  @override
   String get reportKindFull => 'Everything';
 
   @override
-  String get reportKindFullHint => 'Training, nutrition, body and health, day by day';
-
-  @override
-  String get reportKindFullNoFoodHint => 'Training, body and health, day by day';
+  String get reportKindFullHint => 'Training, body measurements and daily activity, day by day.';
 
   @override
   String get reportKickerTraining => 'DETAILED TRAINING REPORT';
-
-  @override
-  String get reportKickerNutrition => 'NUTRITION REPORT';
 
   @override
   String get reportKickerFull => 'COMPLETE REPORT';
 
   @override
   String get reportWorkoutLog => 'Workout log';
-
-  @override
-  String get reportFoodLog => 'Food log';
 
   @override
   String get reportDayByDay => 'Day by day';
@@ -8680,12 +6716,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportGoalsRest => 'Goal on rest days';
-
-  @override
-  String get reportKcalOnTarget => 'Days within 10 % of the calorie goal';
-
-  @override
-  String get reportProteinMet => 'Days reaching the protein goal';
 
   @override
   String get reportDailyTotals => 'Daily totals';
@@ -8700,12 +6730,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get reportHealthAvg => 'Health · daily average';
-
-  @override
-  String get reportBodyHealth => 'Body and health';
-
-  @override
   String get reportCopyMarkdown => 'Copy as Markdown';
 
   @override
@@ -8714,17 +6738,20 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get nutritionCopyDay => 'Copy the day';
+  String get seeAll => 'See all';
 
   @override
-  String get nutritionCopyFood => 'Food only';
+  String get developedByAnadi => 'توسعه‌دهنده: آنادی راثور';
 
   @override
-  String get nutritionCopyFoodHint => 'Meals, foods, calories and macros';
+  String get githubProfileLabel => 'GitHub · github.com/Te4Kettle';
 
   @override
-  String get nutritionCopyAll => 'The whole day';
+  String get aboutTren => 'درباره Gymo';
 
   @override
-  String get nutritionCopyAllHint => 'Also your workout, weight and health data';
+  String get openSourceAttribution => 'انتساب متن‌باز';
+
+  @override
+  String get basedOnGymManeByInlitX => 'Based on GymMane by InlitX';
 }

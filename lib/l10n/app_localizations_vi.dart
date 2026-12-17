@@ -294,18 +294,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get widgetHintWeek => 'Kế hoạch tuần của bạn, từng ngày';
 
   @override
-  String get supportHintBug => 'Báo cho tôi biết lỗi gì, trên GitHub';
-
-  @override
-  String get supportHintFeature => 'Đề xuất ý tưởng cho ứng dụng';
-
-  @override
-  String get supportHintStar => 'Giúp nhiều người biết đến ứng dụng hơn';
-
-  @override
-  String get supportHintCoffee => 'Ủng hộ việc phát triển. Miễn phí và không quảng cáo';
-
-  @override
   String get bodyweightNoteHint => 'Thêm ghi chú: bạn cảm thấy thế nào, bạn đang thử gì… (không bắt buộc)';
 
   @override
@@ -647,9 +635,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homeCardFocus => 'Hôm nay';
 
   @override
-  String get homeCardSteps => 'Số bước';
-
-  @override
   String get homeCardWeek => 'Tuần này';
 
   @override
@@ -678,15 +663,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get calmMotionHint => 'Màn hình hiện ra mà không trượt vào';
-
-  @override
-  String get dishArchive => 'Lưu trữ';
-
-  @override
-  String get dishUnarchive => 'Khôi phục';
-
-  @override
-  String get dishArchivedToast => 'Đã lưu trữ món ăn';
 
   @override
   String get filterShowLabel => 'Hiển thị';
@@ -1251,21 +1227,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get resetDone => 'Đã xóa toàn bộ dữ liệu';
 
   @override
-  String get support => 'HỖ TRỢ';
-
-  @override
-  String get reportBug => 'Báo lỗi';
-
-  @override
-  String get requestFeature => 'Đề xuất tính năng';
-
-  @override
-  String get starOnGithub => 'Gắn sao trên GitHub';
-
-  @override
-  String get buyCoffee => 'Mời tôi một ly cà phê';
-
-  @override
   String get cantOpenLink => 'Không mở được liên kết';
 
   @override
@@ -1419,9 +1380,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get aboutTREN => 'Giới thiệu TREN';
-
-  @override
   String get yourProfile => 'HỒ SƠ CỦA BẠN';
 
   @override
@@ -1436,15 +1394,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sexLabel => 'GIỚI TÍNH';
-
-  @override
-  String get macroProtein => 'ĐẠM';
-
-  @override
-  String get macroCarbs => 'TINH BỘT';
-
-  @override
-  String get macroFat => 'CHẤT BÉO';
 
   @override
   String get male => 'Nam';
@@ -3108,48 +3057,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homeWeekStatsHint => 'Khối lượng, số hiệp và kỷ lục trong tuần';
 
   @override
-  String get stepsSetting => 'Số bước từ Health Connect';
-
-  @override
-  String get stepsSettingHint => 'Số bước hôm nay trên Trang chủ';
-
-  @override
-  String get stepsToday => 'Số bước hôm nay';
-
-  @override
-  String stepsOfGoal(String goal) {
-    return 'trên $goal';
-  }
-
-  @override
-  String stepsTodayCount(String count) {
-    return '$count bước hôm nay';
-  }
-
-  @override
-  String get stepsGoal => 'Mục tiêu số bước mỗi ngày';
-
-  @override
-  String get stepsNoAccess => 'Không có quyền truy cập số bước';
-
-  @override
-  String get stepsGrant => 'Chạm để cho phép trong Health Connect';
-
-  @override
-  String get stepsInfoRead =>
-      'Chỉ đọc số bước của bạn. Không bao giờ đọc gì khác hay ghi vào Health Connect.';
-
-  @override
-  String get stepsInfoLocal =>
-      'Số bước chỉ nằm trên điện thoại của bạn. TREN không bao giờ kết nối internet.';
-
-  @override
-  String get stepsInfoOff => 'Tắt bất cứ lúc nào trong Cài đặt hoặc trong Health Connect.';
-
-  @override
-  String get stepsManage => 'Quản lý quyền';
-
-  @override
   String get routineDoneToday => 'Đã xong hôm nay · làm tốt lắm';
 
   @override
@@ -3496,54 +3403,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get exerciseSettingsHint => 'Nghỉ, tăng tiến, khởi động và hơn nữa';
 
   @override
-  String get appIcon => 'Biểu tượng ứng dụng';
-
-  @override
-  String get appIconHint => 'TREN trông thế nào trên màn hình chính';
-
-  @override
-  String get appIconColors => 'Màu sắc';
-
-  @override
-  String get appIconDesigns => 'Thiết kế';
-
-  @override
-  String get appIconNote => 'Màn hình chính có thể mất vài giây để hiện thay đổi.';
-
-  @override
-  String get appIconDefault => 'Gốc';
-
-  @override
-  String get appIconLight => 'Sáng';
-
-  @override
-  String get appIconSand => 'Cát';
-
-  @override
-  String get appIconGraphite => 'Than chì';
-
-  @override
-  String get appIconSage => 'Xô thơm';
-
-  @override
-  String get appIconNight => 'Đêm';
-
-  @override
-  String get appIconMaterial => 'Material';
-
-  @override
-  String get appIconMedal => 'Huy chương';
-
-  @override
-  String get appIconGlass => 'Kính';
-
-  @override
-  String get appIconStopwatch => 'Đồng hồ bấm giờ';
-
-  @override
-  String get appIconMarble => 'Đá cẩm thạch';
-
-  @override
   String get nfcRow => 'Nhãn NFC';
 
   @override
@@ -3861,92 +3720,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mergedToast => 'Đã gộp lịch sử';
 
   @override
-  String get nutrition => 'Dinh dưỡng';
-
-  @override
-  String get nutritionHomeEmpty => 'Nước, đạm và calo';
-
-  @override
-  String nutritionHomeDetail(String energy, int protein) {
-    return '$energy · $protein g đạm';
-  }
-
-  @override
-  String get nutritionToday => 'Hôm nay';
-
-  @override
-  String get nutritionYesterday => 'Hôm qua';
-
-  @override
-  String get nutritionGoals => 'Mục tiêu hằng ngày';
-
-  @override
-  String get kcalLabel => 'CALO';
-
-  @override
-  String get kcalOver => 'vượt';
-
-  @override
-  String get waterLabel => 'NƯỚC';
-
-  @override
-  String get waterDone => 'Đã đạt mục tiêu';
-
-  @override
-  String get waterCustom => 'Lượng khác';
-
-  @override
   String get glassSize => 'Cỡ ly';
-
-  @override
-  String get supplementsLabel => 'THỰC PHẨM BỔ SUNG';
-
-  @override
-  String get supplementsEmpty => 'Chạm vào một loại để thêm, hoặc + để tự thêm.';
-
-  @override
-  String get addSupplement => 'Thực phẩm bổ sung mới';
-
-  @override
-  String get supplementNameHint => 'Creatin, vitamin D…';
-
-  @override
-  String removeSupplementTitle(String name) {
-    return 'Gỡ $name?';
-  }
-
-  @override
-  String get removeSupplementBody => 'Những ngày bạn đánh dấu đã dùng cũng sẽ bị xóa theo.';
-
-  @override
-  String get suppCreatine => 'Creatin';
-
-  @override
-  String get suppVitaminD => 'Vitamin D';
-
-  @override
-  String get suppOmega3 => 'Omega-3';
-
-  @override
-  String get suppMagnesium => 'Magie';
-
-  @override
-  String get suppMultivitamin => 'Vitamin tổng hợp';
-
-  @override
-  String get suppCaffeine => 'Caffein';
-
-  @override
-  String get myFoods => 'Thực phẩm của tôi';
-
-  @override
-  String get newFood => 'Thực phẩm mới';
-
-  @override
-  String get editFood => 'Sửa thực phẩm';
-
-  @override
-  String get foodNameHint => 'Whey protein, yến mạch, bánh mì…';
 
   @override
   String get servingLabel => 'KHẨU PHẦN';
@@ -3961,9 +3735,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get servingsLabel => 'Số khẩu phần';
 
   @override
-  String get foodPhotoHint => 'Trên nền trơn, ảnh sẽ biến thành nhãn dán.';
-
-  @override
   String get cutoutWorking => 'Đang tách nền…';
 
   @override
@@ -3973,99 +3744,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cutoutKeep => 'Giữ cả ảnh';
 
   @override
-  String deleteFoodTitle(String name) {
-    return 'Xóa $name?';
-  }
-
-  @override
-  String get deleteFoodBody => 'Sẽ bị gỡ khỏi danh sách thực phẩm của bạn. Những gì đã ghi vẫn được giữ.';
-
-  @override
-  String get mealBreakfast => 'Bữa sáng';
-
-  @override
-  String get mealLunch => 'Bữa trưa';
-
-  @override
-  String get mealDinner => 'Bữa tối';
-
-  @override
-  String get mealSnacks => 'Bữa phụ';
-
-  @override
   String get nothingLogged => 'Chưa ghi gì.';
-
-  @override
-  String addToMeal(String meal) {
-    return 'Thêm vào $meal';
-  }
 
   @override
   String get quickAdd => 'Thêm nhanh';
 
   @override
-  String get quickAddHint => 'Chỉ các con số, không lưu thành thực phẩm.';
-
-  @override
   String get quickAddName => 'Đó là gì? (không bắt buộc)';
-
-  @override
-  String get logFood => 'Thêm';
-
-  @override
-  String loggedToast(String meal) {
-    return 'Đã thêm vào $meal';
-  }
 
   @override
   String get entryRemoved => 'Đã gỡ';
 
   @override
   String get goalsFromProfile => 'Tính từ hồ sơ của tôi';
-
-  @override
-  String get goalsFromProfileHint => 'Calo theo hồ sơ của bạn, 1,8 g đạm và 35 ml nước cho mỗi kg cân nặng.';
-
-  @override
-  String get kcalEaten => 'Đã ăn';
-
-  @override
-  String get kcalRemaining => 'Còn lại';
-
-  @override
-  String waterTapHint(String amount) {
-    return 'Chạm vào ly: + $amount';
-  }
-
-  @override
-  String get shakeEmpty => 'Chạm để chọn ly shake của bạn';
-
-  @override
-  String shakeTapHint(String name) {
-    return 'Chạm: + $name';
-  }
-
-  @override
-  String get shakePick => 'Ly shake của bạn';
-
-  @override
-  String get shakePickHint => 'Chạm vào bình lắc và nó sẽ được ghi ngay.';
-
-  @override
-  String get proteinLetter => 'Đ';
-
-  @override
-  String get carbsLetter => 'T';
-
-  @override
-  String get fatLetter => 'B';
-
-  @override
-  String get addBurnedLabel => 'Cộng calo đã đốt';
-
-  @override
-  String get addBurnedHint =>
-      'Mục tiêu của bạn đã tính mức hoạt động thường ngày. Chỉ bật mục này nếu bạn chọn mức ít vận động: nó cộng thêm lượng calo mỗi buổi tập đốt được ngoài mức nghỉ ngơi.';
 
   @override
   String get amountLabel => 'Lượng';
@@ -4079,15 +3770,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bodyweightLabel => 'Cân nặng';
 
   @override
-  String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Đã sao chép $count thực phẩm');
-    return '$_temp0';
-  }
-
-  @override
-  String get deleteSavedMealBody => 'Những gì bạn đã ghi vẫn giữ nguyên.';
-
-  @override
   String get fiberLabel => 'Chất xơ';
 
   @override
@@ -4095,18 +3777,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sodiumLabel => 'Natri';
-
-  @override
-  String get foodDatabase => 'Cơ sở dữ liệu thực phẩm';
-
-  @override
-  String get kcalBurned => 'Đã đốt';
-
-  @override
-  String get mealOptions => 'Tùy chọn bữa ăn';
-
-  @override
-  String get moreNutrients => 'Chất xơ, đường và natri';
 
   @override
   String ofGoal(int goal, String unit) {
@@ -4120,9 +3790,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get perServingShort => 'mỗi khẩu phần';
-
-  @override
-  String get foodCategory => 'DANH MỤC';
 
   @override
   String portionUnit(int count) {
@@ -4167,22 +3834,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get recentFoods => 'Gần đây';
-
-  @override
-  String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count thực phẩm');
-    return '$_temp0';
-  }
-
-  @override
   String get renameLabel => 'Đổi tên';
 
   @override
   String get repeatFrom => 'Lặp lại từ';
-
-  @override
-  String get repeatNone => 'Chưa ghi gì cho bữa này vào các ngày khác.';
 
   @override
   String get restDayGoals => 'Mục tiêu khác cho ngày nghỉ';
@@ -4197,50 +3852,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get trainingDay => 'Ngày tập';
 
   @override
-  String get saveAsMeal => 'Lưu thành bữa ăn';
-
-  @override
-  String get savedMealNameHint => 'Ví dụ: Bữa sáng thường ngày';
-
-  @override
-  String get savedMealToast => 'Đã lưu bữa ăn';
-
-  @override
-  String get savedMeals => 'Bữa ăn đã lưu';
-
-  @override
-  String get searchFoodsHint => 'Tìm thực phẩm';
-
-  @override
-  String get searchFoodsEmpty => 'Tìm trong hơn 500 thực phẩm có ảnh, hoặc tự thêm.';
-
-  @override
-  String searchFoodsNone(String query) {
-    return 'Không tìm thấy gì cho “$query”. Hãy tạo thành thực phẩm của riêng bạn.';
-  }
-
-  @override
   String get servingWeight => 'GAM';
 
   @override
   String get weekAverage => 'Tuần này';
-
-  @override
-  String get weekAvgEnergy => 'Trung bình mỗi ngày';
-
-  @override
-  String get weekAvgProtein => 'Đạm mỗi ngày';
-
-  @override
-  String get weekEnergyOnTarget => 'Calo đạt mục tiêu';
-
-  @override
-  String get weekProteinOnTarget => 'Đạm đạt mục tiêu';
-
-  @override
-  String weekProteinAvg(int grams) {
-    return '$grams g đạm mỗi ngày';
-  }
 
   @override
   String weekDaysOnTarget(int met, int days) {
@@ -4255,10 +3870,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get weekNoData => 'Chưa ghi gì';
-
-  @override
-  String get weekOnTargetHint =>
-      'Đạt mục tiêu: calo chênh không quá 10% so với mục tiêu và đạm đạt ít nhất 90%.';
 
   @override
   String get weightGoalLabel => 'Cân nặng mục tiêu';
@@ -4290,104 +3901,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get aminoHis => 'histidin';
-
-  @override
-  String get aminoIle => 'isoleucin';
-
-  @override
-  String get aminoLeu => 'leucin';
-
-  @override
-  String get aminoLys => 'lysin';
-
-  @override
-  String get aminoSaa => 'methionin';
-
-  @override
-  String get aminoAaa => 'phenylalanin';
-
-  @override
-  String get aminoThr => 'threonin';
-
-  @override
-  String get aminoTrp => 'triptophan';
-
-  @override
-  String get aminoVal => 'valin';
-
-  @override
-  String get animalProtein => 'Đạm động vật';
-
-  @override
-  String get proteinQuality => 'Chất lượng đạm';
-
-  @override
-  String get qualityComplete => 'Đầy đủ';
-
-  @override
-  String get qualityAlmost => 'Gần đủ';
-
-  @override
-  String get qualityIncomplete => 'Chưa đủ';
-
-  @override
-  String get qualityNoData => 'Chưa có dữ liệu';
-
-  @override
-  String get qualityNoDataHint => 'Ghi thực phẩm từ cơ sở dữ liệu để xem các axit amin của bạn.';
-
-  @override
-  String get qualityAllCovered => 'Đã đủ cả chín axit amin thiết yếu.';
-
-  @override
-  String qualityLimiting(String amino) {
-    return 'Thiếu $amino. Hãy ăn kèm thực phẩm giàu chất này.';
-  }
-
-  @override
-  String qualityCoverage(int pct) {
-    return 'Dựa trên $pct% lượng đạm của bạn: thực phẩm tự thêm không có dữ liệu axit amin.';
-  }
-
-  @override
-  String get fatTypes => 'Các loại chất béo';
-
-  @override
-  String get fatSaturated => 'Bão hòa';
-
-  @override
-  String get fatMono => 'Đơn';
-
-  @override
-  String get fatPoly => 'Đa';
-
-  @override
-  String satLimitLine(String grams, int limit) {
-    return 'Bão hòa $grams g trên tối đa $limit g (10% lượng calo)';
-  }
-
-  @override
   String get sugarSodium => 'Đường và natri';
-
-  @override
-  String get shakeCard => 'Shake protein';
-
-  @override
-  String get mealOther => 'Bữa ăn';
-
-  @override
-  String get mealAdd => 'Thêm bữa ăn';
-
-  @override
-  String get mealAddHint => 'Ví dụ: Trước buổi tập';
-
-  @override
-  String get mealsOfDay => 'Các bữa trong ngày';
-
-  @override
-  String get mealsHint =>
-      'Tạo bao nhiêu tùy thích. Khi gỡ một bữa, những gì bạn đã ghi trong đó sẽ chuyển sang bữa phía trên.';
 
   @override
   String get trackersTitle => 'Tùy chỉnh';
@@ -4403,9 +3917,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get trackersCards => 'Thẻ';
-
-  @override
-  String get prepTitle => 'Nấu sẵn';
 
   @override
   String get prepNewShort => 'Mẻ mới';
@@ -4473,13 +3984,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get editValues => 'Sửa giá trị';
-
-  @override
-  String get editValuesHint =>
-      'Chỉ thay đổi mục này. Để sửa thực phẩm cho lần sau, hãy sửa trong Thực phẩm của tôi.';
-
-  @override
-  String get editLibraryHint => 'Lưu thành thực phẩm của riêng bạn, cùng ảnh';
 
   @override
   String per100Line(String energy, String unit) {
@@ -4554,23 +4058,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catSpice => 'Gia vị';
 
   @override
-  String get searchFoodsPrompt => 'Bạn đã ăn gì?';
-
-  @override
-  String get shelfEmpty =>
-      'Tìm một thực phẩm hoặc chụp ảnh món của bạn: những món bạn ghi nhiều nhất sẽ hiện ở đây.';
-
-  @override
   String get repeatEntry => 'Ghi lại lần nữa';
-
-  @override
-  String get notifSuppChannel => 'Thực phẩm bổ sung';
-
-  @override
-  String get notifSuppChannelWhy => 'Nhắc nhở hằng ngày để dùng thực phẩm bổ sung';
-
-  @override
-  String get energySplit => 'Calo đến từ đâu';
 
   @override
   String get typicalServing => 'Khẩu phần thường dùng';
@@ -4581,52 +4069,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get readyDishes => 'Món ăn';
-
-  @override
   String weightLastLine(String weight) {
     return 'Lần cân gần nhất $weight';
   }
 
   @override
-  String get proteinAnimalShort => 'Động vật';
-
-  @override
-  String get proteinPlantShort => 'Thực vật';
-
-  @override
-  String kcalFromMacros(String value) {
-    return 'Các chất đa lượng này cộng lại khoảng $value';
-  }
-
-  @override
   String get useValue => 'Dùng';
-
-  @override
-  String get suppRowHint => 'Chạm để đánh dấu · giữ để xem chi tiết';
-
-  @override
-  String get suppPhoto => 'Ảnh';
-
-  @override
-  String get suppDose => 'Liều dùng';
-
-  @override
-  String get suppDoseHint => '5 g, 2 viên…';
-
-  @override
-  String get suppRemind => 'Nhắc tôi';
-
-  @override
-  String mealPlanDefault(int n) {
-    return 'Kế hoạch $n';
-  }
-
-  @override
-  String get mealPlansTitle => 'Kế hoạch ăn uống';
-
-  @override
-  String get mealPlanNew => 'Kế hoạch mới';
 
   @override
   String fromPlan(String name) {
@@ -4638,19 +4086,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planFromDay => 'Sao chép ngày này';
-
-  @override
-  String get planNewHint =>
-      'Lên kế hoạch cho các ngày như với giáo án tập, rồi ghi cả bữa ăn chỉ với một lần chạm.';
-
-  @override
-  String get planLogDay => 'Ghi các bữa còn trống';
-
-  @override
-  String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Đã ghi $n thực phẩm');
-    return '$_temp0';
-  }
 
   @override
   String get planNoPlan => 'Không có kế hoạch';
@@ -4673,52 +4108,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sectionBeta => 'Beta';
 
   @override
-  String get nutritionBeta => 'Dinh dưỡng';
-
-  @override
-  String get nutritionBetaHint => 'Bữa ăn, nước và thực phẩm bổ sung';
-
-  @override
-  String get nutritionAboutTitle => 'Về Dinh dưỡng';
-
-  @override
-  String get nutritionAboutSub => 'Nó là gì, và những gì nó sẽ không bao giờ trở thành.';
-
-  @override
-  String get nutritionAboutWhatTitle => 'Một phần của việc tập luyện';
-
-  @override
-  String get nutritionAboutWhat =>
-      'Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. TREN trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.';
-
-  @override
-  String get nutritionAboutScanTitle => 'Không bao giờ quét mã';
-
-  @override
-  String get nutritionAboutScan =>
-      'Quét mã vạch và được điền sẵn mọi thông tin thì rất tiện. Nhưng việc đó cần internet và một cơ sở dữ liệu thực phẩm trực tuyến khổng lồ, và những gì bạn ăn sẽ nằm trên máy chủ của người khác. Dữ liệu đó cho thấy bạn ăn khi nào, ăn gì và chăm sóc cơ thể ra sao, và có thể bị dùng cho quảng cáo hoặc chuyển cho các công ty lớn. Vì vậy không có trình quét, và sẽ không bao giờ có.';
-
-  @override
-  String get nutritionAboutLocalTitle => 'Mọi thứ trên điện thoại của bạn';
-
-  @override
-  String get nutritionAboutLocal =>
-      'Hơn 500 thực phẩm có ảnh đi kèm sẵn trong ứng dụng. Bạn có thể tự thêm, đổi ảnh và sửa giá trị của chúng. Tất cả đều nằm trên điện thoại của bạn, như phần còn lại của TREN.';
-
-  @override
-  String get nutritionAboutBetaTitle => 'Vẫn đang beta';
-
-  @override
-  String get nutritionAboutBeta =>
-      'Nếu thiếu gì, hãy đề xuất trên GitHub. Chỉ trừ tính năng quét mã hay cơ sở dữ liệu thực phẩm lớn hơn: ngoài quyền riêng tư của bạn, chúng sẽ khiến ứng dụng nặng hơn nhiều. Không cần Dinh dưỡng? Tắt nó trong Cài đặt và dữ liệu của bạn vẫn được giữ.';
-
-  @override
-  String get nutritionAboutSuggest => 'Đề xuất ý tưởng';
-
-  @override
-  String get nutritionAboutOk => 'Đã hiểu';
-
-  @override
   String get planShare => 'Chia sẻ';
 
   @override
@@ -4729,9 +4118,6 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Đã nhập $n kế hoạch');
     return '$_temp0';
   }
-
-  @override
-  String get planImportNone => 'Tệp đó không có kế hoạch ăn uống nào.';
 
   @override
   String get planMoveUp => 'Chuyển lên';
@@ -4757,78 +4143,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cutoutByHand => 'Tách nền thủ công';
-
-  @override
-  String notifSuppTitleFor(String names) {
-    return 'Đến lúc dùng: $names';
-  }
-
-  @override
-  String get notifSuppTap => 'Đánh dấu trong TREN sau khi bạn đã dùng.';
-
-  @override
-  String get suppNoneToday => 'Hôm nay không cần dùng gì.';
-
-  @override
-  String get suppOtherDays => 'Ngày khác';
-
-  @override
-  String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Mỗi $n ngày', one: 'Mỗi ngày');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppDaily => 'Mỗi ngày';
-
-  @override
-  String suppFromDate(String date) {
-    return 'từ $date';
-  }
-
-  @override
-  String suppUntilDate(String date) {
-    return 'đến $date';
-  }
-
-  @override
-  String get suppSomeDays => 'Một số ngày';
-
-  @override
-  String get suppEveryShort => 'Mỗi X ngày';
-
-  @override
-  String get suppWhen => 'Khi nào';
-
-  @override
-  String get suppEveryLead => 'Mỗi';
-
-  @override
-  String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'ngày');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppStarts => 'Bắt đầu';
-
-  @override
-  String get suppEnds => 'Kết thúc';
-
-  @override
-  String get suppTomorrow => 'Ngày mai';
-
-  @override
-  String get suppPickDate => 'Chọn ngày';
-
-  @override
-  String get suppNever => 'Không bao giờ';
-
-  @override
-  String get suppOneWeek => 'Sau 1 tuần';
-
-  @override
-  String get suppOneMonth => 'Sau 1 tháng';
 
   @override
   String get planPickHint => 'Chọn kế hoạch cho ngày này, hoặc tạo kế hoạch mới.';
@@ -4860,14 +4174,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get planDaysQuestion => 'Những ngày nào?';
 
   @override
-  String get planDaysHint =>
-      'Vào những ngày đó, kế hoạch sẽ hiện trong Dinh dưỡng để bạn ghi chỉ với một lần chạm.';
-
-  @override
   String get planDaysNone => 'Hãy chọn ít nhất một ngày, nếu không kế hoạch sẽ không hiện ở đâu cả.';
-
-  @override
-  String get planNothingToLog => 'Các bữa đó đã được ghi rồi';
 
   @override
   String get planSave => 'Lưu kế hoạch';
@@ -4879,74 +4186,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get planLogRest => 'Ghi phần còn lại';
 
   @override
-  String get dishNew => 'Tạo món của tôi';
-
-  @override
-  String get dishNewHint => 'Chọn nguyên liệu và lượng, lưu lại và ghi chỉ với một lần chạm.';
-
-  @override
-  String get dishEdit => 'Sửa món';
-
-  @override
-  String get dishNameHint => 'Ví dụ: Canh đậu của mẹ';
-
-  @override
-  String get dishIngredients => 'Nguyên liệu';
-
-  @override
-  String get dishEmptyHint => 'Thêm những gì có trong món với lượng bạn thường ăn.';
-
-  @override
-  String get dishSave => 'Lưu món';
-
-  @override
-  String get dishNeedsName => 'Hãy đặt tên cho món';
-
-  @override
-  String get dishNeedsItems => 'Thêm ít nhất một nguyên liệu';
-
-  @override
-  String get suppHistory => '14 ngày qua';
-
-  @override
-  String suppTakenOf(int n, int total) {
-    return 'Đã dùng $n/$total';
-  }
-
-  @override
-  String get suppNoReminder => 'Không nhắc';
-
-  @override
-  String get suppMarkTaken => 'Đánh dấu đã dùng';
-
-  @override
-  String get suppUnmark => 'Bỏ đánh dấu';
-
-  @override
-  String get suppEdit => 'Sửa';
-
-  @override
-  String get mealMoveTo => 'Chuyển sang';
-
-  @override
-  String get mealClear => 'Xóa bữa ăn';
-
-  @override
-  String get mealCleared => 'Đã xóa bữa ăn';
-
-  @override
-  String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Đã chuyển $count thực phẩm');
-    return '$_temp0';
-  }
-
-  @override
   String get repeatWholeDay => 'Lặp lại cả ngày';
-
-  @override
-  String createFoodNamed(String name) {
-    return 'Tạo “$name”';
-  }
 
   @override
   String get entryDay => 'Ngày';
@@ -4955,35 +4195,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get movedToDay => 'Đã chuyển';
 
   @override
-  String get favFoodsHint => 'Chạm ☆ trên một thực phẩm';
-
-  @override
-  String get favFoodsEmpty =>
-      'Chạm vào ngôi sao trên bất kỳ thực phẩm nào để giữ nó ở đây, chỉ cách một lần chạm.';
-
-  @override
-  String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bữa ăn');
-    return '$_temp0';
-  }
-
-  @override
-  String get savedMealsEmpty => 'Lưu một bữa ăn từ menu ••• của nó, hoặc tự tạo món của bạn.';
-
-  @override
   String get sugarLimitLabel => 'Giới hạn đường';
 
   @override
   String get sodiumLimitLabel => 'Giới hạn natri';
-
-  @override
-  String get waterOptions => 'Tùy chọn nước';
-
-  @override
-  String get waterNone => 'Chưa ghi lượng nước nào.';
-
-  @override
-  String get waterDailyGoal => 'Nước mỗi ngày';
 
   @override
   String get trackersScreen => 'Màn hình';
@@ -5120,9 +4335,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moveDown => 'Chuyển xuống';
 
   @override
-  String get widgetNutritionOff => 'Bật Dinh dưỡng trong Cài đặt › Beta để dùng tiện ích này.';
-
-  @override
   String get widgetPickShake => 'Chọn ly shake của bạn';
 
   @override
@@ -5148,24 +4360,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pdfFooter => 'Miễn phí, mã nguồn mở và ngoại tuyến';
-
-  @override
-  String get shakeTag => 'Đây là shake';
-
-  @override
-  String get shakeTagHint => 'Sẽ hiện trong Ly shake của bạn';
-
-  @override
-  String get shakeNone => 'Đánh dấu các ly shake và chỉ chúng mới hiện ở đây.';
-
-  @override
-  String get shakeMarkLabel => 'ĐÁNH DẤU LÀ SHAKE';
-
-  @override
-  String get shakeNew => 'Shake mới';
-
-  @override
-  String get shakeUntag => 'Không phải shake';
 
   @override
   String get pdfKicker => 'KẾ HOẠCH TẬP LUYỆN';
@@ -5263,43 +4457,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stopwatch => 'Đồng hồ bấm giờ';
 
   @override
-  String get proteinSource => 'Nguồn đạm';
-
-  @override
-  String get proteinMixedShort => 'Hỗn hợp';
-
-  @override
-  String get kcalActive => 'hoạt động';
-
-  @override
-  String get kcalEstimated => 'ước tính';
-
-  @override
-  String get kcalYours => 'giá trị của bạn';
-
-  @override
-  String kcalTotalRest(String value) {
-    return 'Tổng cộng $value, tính cả lượng đốt khi nghỉ';
-  }
-
-  @override
   String get inclineLabel => 'Độ dốc';
-
-  @override
-  String get kcalUseOwn => 'Dùng giá trị của tôi';
-
-  @override
-  String get kcalBackToEstimate => 'Quay lại giá trị ước tính';
-
-  @override
-  String get kcalNeedsData => 'Thêm quãng đường và thời gian để ước tính calo';
-
-  @override
-  String get kcalHowEstimated =>
-      'Ước tính từ quãng đường, thời gian, độ dốc và cân nặng của bạn (công thức ACSM).';
-
-  @override
-  String get kcalOwnTitle => 'Calo hoạt động';
 
   @override
   String get planMine => 'Kế hoạch của tôi';
@@ -5407,21 +4565,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String leftAfterKcal(String kcal) {
-    return 'Bạn sẽ còn $kcal';
-  }
-
-  @override
-  String leftAfterBoth(String kcal, String grams) {
-    return 'Bạn sẽ còn $kcal và $grams g đạm';
-  }
-
-  @override
-  String leftAfterOver(String kcal) {
-    return 'Vượt mục tiêu $kcal';
-  }
-
-  @override
   String perDayUnit(String unit) {
     return '$unit mỗi ngày';
   }
@@ -5472,54 +4615,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get archivedRoutines => 'Đã lưu trữ';
 
   @override
-  String get autoBackup => 'Tự động sao lưu';
-
-  @override
-  String get autoBackupHint =>
-      'Lưu một tệp ZIP chứa toàn bộ dữ liệu của bạn vào thư mục bạn chọn. Trỏ Nextcloud, Syncthing hoặc ứng dụng đồng bộ bất kỳ vào thư mục đó để giữ một bản sao ngoài điện thoại.';
-
-  @override
-  String get autoBackupFolder => 'Chọn thư mục';
-
-  @override
-  String get autoBackupNoFolder => 'Chưa có thư mục';
-
-  @override
-  String get autoBackupOff => 'Tắt';
-
-  @override
-  String get autoBackupWorkout => 'Sau mỗi buổi tập';
-
-  @override
-  String get autoBackupDaily => 'Mỗi ngày một lần';
-
-  @override
-  String get autoBackupWeekly => 'Mỗi tuần một lần';
-
-  @override
-  String get autoBackupOnLeave => 'Khi bạn thoát ứng dụng';
-
-  @override
-  String get autoBackupKeep => 'Số bản sao giữ lại';
-
-  @override
-  String get autoBackupNow => 'Sao lưu ngay';
-
-  @override
-  String autoBackupLast(String when) {
-    return 'Sao lưu lần cuối $when';
-  }
-
-  @override
-  String get autoBackupNever => 'Chưa có bản sao lưu';
-
-  @override
-  String get autoBackupLost => 'Không lưu được bản sao lưu gần nhất. Hãy chọn lại thư mục.';
-
-  @override
-  String get autoBackupSaved => 'Đã lưu bản sao lưu';
-
-  @override
   String get prepPortions => 'Phần ăn';
 
   @override
@@ -5543,107 +4638,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get trainAnyway => 'Vẫn tập';
 
   @override
-  String get healthTitle => 'Sức khỏe';
-
-  @override
-  String get healthSetting => 'Dữ liệu sức khỏe';
-
-  @override
-  String get healthSettingHint => 'Dữ liệu Health Connect trong Tiến độ';
-
-  @override
-  String get healthPickTitle => 'Dữ liệu sức khỏe';
-
-  @override
-  String get healthPickHint =>
-      'Chọn những gì cần lấy từ Health Connect. Android sẽ hỏi một lần cho từng mục. Dữ liệu chỉ được đọc và không bao giờ rời khỏi điện thoại của bạn.';
-
-  @override
-  String get healthGroupHeart => 'Tim';
-
-  @override
-  String get healthGroupVitals => 'Chỉ số sinh tồn';
-
-  @override
-  String get healthGroupActivity => 'Hoạt động';
-
-  @override
-  String get healthRestingHr => 'Nhịp tim lúc nghỉ';
-
-  @override
-  String get healthHeartRate => 'Nhịp tim trung bình';
-
-  @override
-  String get healthHrv => 'Biến thiên nhịp tim';
-
-  @override
-  String get healthSpo2 => 'Oxy trong máu';
-
-  @override
-  String get healthRespiration => 'Nhịp thở';
-
-  @override
-  String get healthBloodPressure => 'Huyết áp';
-
-  @override
-  String get healthTemperature => 'Nhiệt độ cơ thể';
-
-  @override
-  String get healthSleep => 'Giấc ngủ';
-
-  @override
-  String get healthDistance => 'Quãng đường';
-
-  @override
-  String get healthFloors => 'Số tầng đã leo';
-
-  @override
-  String get healthElevation => 'Độ cao đã leo';
-
-  @override
-  String get healthActiveKcal => 'Calo hoạt động';
-
-  @override
-  String get healthNoData => 'Chưa có dữ liệu';
-
-  @override
-  String get healthReadFailed => 'Không đọc được';
-
-  @override
-  String get healthAllow => 'Chạm để cho phép';
-
-  @override
-  String get healthLast7 => '7 ngày qua';
-
-  @override
-  String get healthAvg30 => 'TB 30 ngày';
-
-  @override
-  String get healthLow => 'Thấp nhất';
-
-  @override
-  String get healthHigh => 'Cao nhất';
-
-  @override
-  String get healthFrom => 'Từ Health Connect · 30 ngày qua';
-
-  @override
-  String get healthBpm => 'nhịp/phút';
-
-  @override
-  String get healthBreaths => 'lần thở/phút';
-
-  @override
   String get weekTab => 'Tuần';
 
   @override
   String get muscleSetsList => 'Số hiệp mỗi nhóm cơ';
-
-  @override
-  String get fatTrans => 'Chuyển hóa';
-
-  @override
-  String get fatTypesHint => 'Không bắt buộc. Để trống những gì nhãn không ghi.';
 
   @override
   String get sessionPhotos => 'Ảnh buổi tập';
@@ -5713,18 +4711,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsGroupData => 'Dữ liệu và trợ giúp';
 
   @override
-  String get healthAllowAll => 'Bật tất cả';
-
-  @override
-  String get healthSeeAll => 'Xem tất cả';
-
-  @override
-  String get healthPinTitle => 'Trên thẻ';
-
-  @override
-  String get healthPinHint => 'Chọn tối đa 3 mục cho thẻ Tiến độ.';
-
-  @override
   String get blurSetting => 'Hiệu ứng làm mờ';
 
   @override
@@ -5781,15 +4767,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cardioNoSets => 'Cardio không được cộng vào số hiệp mỗi nhóm cơ trong tuần';
-
-  @override
-  String get countsAsWater => 'Tính vào lượng nước';
-
-  @override
-  String get countsAsWaterHint => 'Cho các ly shake pha với nước: khi ghi sẽ cộng cả vào lượng nước';
-
-  @override
-  String get waterPerServing => 'Lượng nước mỗi khẩu phần';
 
   @override
   String get estOneRm => '1RM ước tính';
@@ -6005,29 +4982,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get healthLinksTitle => 'Cùng các buổi tập';
-
-  @override
-  String get healthLinkHeart => 'Nhịp tim từ đồng hồ';
-
-  @override
-  String get healthLinkHeartHint =>
-      'Nhịp tim trung bình và cao nhất của mỗi buổi tập, từ bất kỳ đồng hồ nào đã ghi lại';
-
-  @override
-  String get healthLinkWeight => 'Các lần cân từ ứng dụng khác';
-
-  @override
-  String get healthLinkWeightHint =>
-      'Các lần cân từ cân điện tử của bạn trong 30 ngày qua. Không bao giờ ghi đè lần cân bạn tự nhập.';
-
-  @override
-  String get healthLinkDenied => 'Health Connect không cấp quyền';
-
-  @override
-  String get healthOpenSettings => 'Mở';
-
-  @override
   String hrMaxShort(int bpm) {
     return 'tối đa $bpm';
   }
@@ -6124,16 +5078,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String notifMeasureBody(int n) {
     return 'Đã $n ngày kể từ lần trước. Cùng vị trí, cùng thời điểm trong ngày.';
   }
-
-  @override
-  String get healthLinkWrite => 'Lưu buổi tập của bạn';
-
-  @override
-  String get healthLinkWriteHint =>
-      'Mỗi buổi tập hoàn thành được gửi đến Health Connect cùng thời gian và loại, để các ứng dụng khác cũng tính vào. Gửi cả 30 ngày qua.';
-
-  @override
-  String get healthWorkoutTitle => 'Buổi tập';
 
   @override
   String get circuits => 'Circuit tính giờ';
@@ -6237,31 +5181,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get circuitUpNext => 'Tiếp theo';
-
-  @override
-  String get foodGroupNew => 'Danh mục mới';
-
-  @override
-  String get foodGroupHint => 'Món ăn sẵn, đồ đông lạnh…';
-
-  @override
-  String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n thực phẩm',
-      zero: 'Chưa có thực phẩm',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String foodGroupDeleteTitle(String name) {
-    return 'Xóa $name?';
-  }
-
-  @override
-  String get foodGroupDeleteBody => 'Thực phẩm của bạn vẫn còn, chỉ không thuộc danh mục này nữa.';
 
   @override
   String onbHello(String name) {
@@ -6448,12 +5367,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportBody => 'Cơ thể và phục hồi';
 
   @override
-  String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Dinh dưỡng · trung bình $n ngày');
-    return '$_temp0';
-  }
-
-  @override
   String reportRecordsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kỷ lục mới');
     return '$_temp0';
@@ -6463,11 +5376,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String reportLiftsLine(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n bài tập');
     return '$_temp0';
-  }
-
-  @override
-  String reportFoodLine(String kcal, int protein, int days) {
-    return '$kcal và $protein g đạm mỗi ngày · đã ghi $days ngày';
   }
 
   @override
@@ -6486,146 +5394,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportSessionDetails => 'Chi tiết các buổi tập';
 
   @override
-  String get reportShareCsvBoth => 'Xuất CSV (buổi tập và dinh dưỡng)';
-
-  @override
-  String fastMinutes(int n) {
-    return '$n phút';
-  }
-
-  @override
-  String fastHours(int n) {
-    return '$n giờ';
-  }
-
-  @override
-  String fastHoursMinutes(int h, int m) {
-    return '$h giờ $m phút';
-  }
-
-  @override
-  String get fastTracker => 'Nhịn ăn gián đoạn';
-
-  @override
-  String fastTitle(int fast, int eat) {
-    return 'Nhịn ăn $fast:$eat';
-  }
-
-  @override
-  String get fastOptions => 'Tùy chọn nhịn ăn';
-
-  @override
-  String get fastWindowOpen => 'Đang trong khung giờ ăn';
-
-  @override
-  String get fastLeft => 'Còn lại';
-
-  @override
-  String get fastDoneLabel => 'Đã đạt mục tiêu';
-
-  @override
-  String get fastIdle => 'Bắt đầu sau bữa ăn cuối cùng';
-
-  @override
-  String fastLast(String time) {
-    return 'Lần nhịn gần nhất: $time';
-  }
-
-  @override
-  String fastStreak(int n) {
-    return '$n lần liên tiếp';
-  }
-
-  @override
-  String fastReached(String time) {
-    return 'Vượt mục tiêu $time';
-  }
-
-  @override
-  String fastEndsAt(String time) {
-    return 'Kết thúc lúc $time';
-  }
-
-  @override
-  String fastSince(String time) {
-    return 'Từ $time';
-  }
-
-  @override
-  String get fastStartedAt => 'Bạn bắt đầu nhịn ăn lúc nào?';
-
-  @override
-  String get fastStart => 'Bắt đầu nhịn ăn';
-
-  @override
-  String fastFromMeal(String time) {
-    return 'Từ $time';
-  }
-
-  @override
-  String get fastEnd => 'Kết thúc nhịn ăn';
-
-  @override
-  String get fastCancel => 'Hủy lần nhịn ăn này';
-
-  @override
-  String get fastPlan => 'Kế hoạch nhịn ăn';
-
-  @override
-  String get fastPlanHint => 'Số giờ nhịn : số giờ ăn';
-
-  @override
-  String get fastThisWeek => '7 ngày qua';
-
-  @override
-  String get fastCount => 'Lần nhịn';
-
-  @override
-  String get fastReachedCount => 'Đạt';
-
-  @override
-  String get fastAverage => 'Trung bình';
-
-  @override
-  String get fastHistory => 'Các lần nhịn gần đây';
-
-  @override
-  String get notifFastLiveChannel => 'Đang nhịn ăn';
-
-  @override
-  String get notifFastLiveChannelWhy => 'Đếm ngược lặng lẽ trong khi bạn nhịn ăn.';
-
-  @override
-  String get notifFastChannel => 'Nhịn ăn';
-
-  @override
-  String get notifFastChannelWhy => 'Báo cho bạn khi kết thúc thời gian nhịn ăn.';
-
-  @override
-  String get notifFastLiveTitle => 'Đang nhịn ăn';
-
-  @override
-  String notifFastLiveBody(String time) {
-    return 'Khung giờ ăn của bạn mở lúc $time';
-  }
-
-  @override
-  String get notifFastDoneTitle => 'Đã xong nhịn ăn';
-
-  @override
-  String notifFastDoneBody(int n) {
-    return '$n giờ. Khung giờ ăn của bạn đã mở.';
-  }
-
-  @override
   String get newExerciseHint => 'Chỉ cần tên. Phần còn lại có ích, nhưng bạn có thể thêm sau.';
-
-  @override
-  String get supportThanksTitle => 'Cảm ơn bạn đã ở đây 🤍';
-
-  @override
-  String get supportThanksBody =>
-      'TREN miễn phí và sẽ luôn như vậy, không quảng cáo và không có gì bị giấu.\n\nNếu ứng dụng giúp ích cho việc tập luyện của bạn, mời tôi một ly cà phê sẽ làm tôi vui cả ngày ☕\nCòn nếu không thể, đừng lo: một ngôi sao trên GitHub cũng vậy ⭐';
 
   @override
   String get perfSetting => 'Hiệu năng';
@@ -6922,12 +5691,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get recapWatermark => 'nhật ký tập gym miễn phí';
 
   @override
-  String get recapTickSteps => 'Số bước';
-
-  @override
-  String get recapTickFood => 'Ăn uống';
-
-  @override
   String get recapCardioKicker => 'Cardio';
 
   @override
@@ -6951,25 +5714,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String recapCardioTop(String name) {
     return 'Bài ruột của bạn: $name';
   }
-
-  @override
-  String get recapStepsKicker => 'Bạn đã đi bộ';
-
-  @override
-  String get recapStepsWord => 'bước';
-
-  @override
-  String recapStepsAvg(String value) {
-    return 'Trung bình $value mỗi ngày';
-  }
-
-  @override
-  String recapStepsBest(String value, String date) {
-    return 'Ngày tốt nhất: $value, $date';
-  }
-
-  @override
-  String get recapFoodKicker => 'Trên đĩa của bạn';
 
   @override
   String get recapLiftRest => 'Theo sát phía sau';
@@ -7064,40 +5808,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String recapFoodProtein(int goal) {
-    return 'đạm mỗi ngày · mục tiêu $goal g';
-  }
-
-  @override
-  String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Có trên đĩa $n ngày',
-      one: 'Có trên đĩa 1 ngày',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodProteinLabel => 'Đạm · g/ngày';
-
-  @override
-  String get recapFoodGoalDays => 'Đạt mục tiêu';
-
-  @override
-  String get recapFoodWaterLabel => 'Nước/ngày';
-
-  @override
-  String recapFoodTimes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ngày', one: '1 ngày');
-    return '$_temp0';
-  }
-
-  @override
-  String get recapFoodStarKicker => 'Món ăn của tháng';
-
-  @override
   String get onbSpeedTitle => 'Giúp ứng dụng chạy mượt';
 
   @override
@@ -7128,9 +5838,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notifSoundTrain => 'Buổi tập';
-
-  @override
-  String get notifSoundFood => 'Ăn uống, thực phẩm bổ sung và nhịn ăn';
 
   @override
   String get notifSoundOther => 'Ảnh và số đo';
@@ -7200,46 +5907,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noteFolderDeleteBody => 'Ghi chú vẫn được giữ: chúng chỉ rời khỏi thư mục.';
 
   @override
-  String get foodArchivedToast => 'Đã lưu trữ thực phẩm';
-
-  @override
   String get planArchivedToast => 'Đã lưu trữ kế hoạch';
-
-  @override
-  String get suppArchivedToast => 'Đã lưu trữ thực phẩm bổ sung';
-
-  @override
-  String get voiceSetting => 'Giọng nói khi tập';
-
-  @override
-  String get voiceSettingHint =>
-      'Đọc hiệp tiếp theo và đếm ngược lúc hết giờ nghỉ, bằng giọng nói của điện thoại';
-
-  @override
-  String get voiceHello => 'Đã bật giọng nói';
-
-  @override
-  String voiceRest(String time) {
-    return 'Nghỉ $time.';
-  }
-
-  @override
-  String voiceNext(String name, String load) {
-    return 'Tiếp theo: $name, $load.';
-  }
-
-  @override
-  String voiceLoad(int reps, String weight) {
-    return '$reps lần lặp với $weight';
-  }
-
-  @override
-  String voiceReps(int reps) {
-    return '$reps lần lặp';
-  }
-
-  @override
-  String get voiceGo => 'Bắt đầu nào!';
 
   @override
   String get deloadSetting => 'Tuần giảm tải';
@@ -7281,102 +5949,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deloadSkip => 'Tập như bình thường';
 
   @override
-  String get voiceSheetTitle => 'Cách hoạt động của giọng nói';
-
-  @override
-  String get voicePointRest =>
-      'Khi bạn đánh dấu một hiệp, giọng nói sẽ cho biết thời gian nghỉ và bài tiếp theo.';
-
-  @override
-  String get voicePointCount => 'Giọng nói đếm 3, 2, 1 khi hết giờ nghỉ và gọi bạn quay lại.';
-
-  @override
-  String get voicePointPhone => 'Dùng giọng nói của điện thoại và phát đè lên nhạc của bạn.';
-
-  @override
-  String get voiceTry => 'Thử giọng nói';
-
-  @override
-  String get voiceNoEngine => 'Điện thoại của bạn chưa bật công cụ giọng nói nào.';
-
-  @override
-  String get voiceNoLang =>
-      'Thiếu giọng nói cho ngôn ngữ của bạn. Hãy tải xuống trong cài đặt giọng nói của điện thoại.';
-
-  @override
-  String get voiceOpenSettings => 'Cài đặt giọng nói';
-
-  @override
-  String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count phút');
-    return '$_temp0';
-  }
-
-  @override
-  String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count giây');
-    return '$_temp0';
-  }
-
-  @override
-  String get voiceAnd => 'và';
-
-  @override
   String get repRecordsTitle => 'Mức tạ tốt nhất theo số lần';
-
-  @override
-  String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'viên nang');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'viên');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'muỗng');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'giọt');
-    return '$_temp0';
-  }
-
-  @override
-  String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'khẩu phần');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppUnitIu => 'IU';
-
-  @override
-  String get suppLeft => 'Còn lại';
-
-  @override
-  String get suppLeftHint => 'Không bắt buộc';
-
-  @override
-  String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Đủ dùng $n ngày');
-    return '$_temp0';
-  }
-
-  @override
-  String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ngày');
-    return '$_temp0';
-  }
-
-  @override
-  String get suppRanOut => 'Đã hết';
 
   @override
   String get lightSession => 'Buổi tập nhẹ';
@@ -7422,169 +5995,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get groupMoveDown => 'Đưa nhóm xuống';
 
   @override
-  String get mealAiRow => 'Hỏi AI';
-
-  @override
-  String get mealAiRowHint => 'Sao chép yêu cầu, dán câu trả lời';
-
-  @override
-  String get mealAiTitle => 'Bữa ăn với AI';
-
-  @override
-  String get mealAiSubtitle => 'Dùng được với mọi chatbot. Ứng dụng vẫn ngoại tuyến.';
-
-  @override
-  String get mealAiStepAsk => 'Hỏi';
-
-  @override
-  String get mealAiStepPaste => 'Dán';
-
-  @override
-  String get mealAiWholeDay => 'Cả ngày';
-
-  @override
-  String get mealAiTarget => 'Mục tiêu';
-
-  @override
-  String mealAiLeft(String kcal, int protein) {
-    return 'Hôm nay bạn còn $kcal và $protein g đạm';
-  }
-
-  @override
-  String get mealAiStyle => 'Khẩu vị của bạn';
-
-  @override
-  String get mealAiTagProtein => 'Nhiều đạm';
-
-  @override
-  String get mealAiTagVeggie => 'Ăn chay';
-
-  @override
-  String get mealAiTagVegan => 'Thuần chay';
-
-  @override
-  String get mealAiTagNoGluten => 'Không gluten';
-
-  @override
-  String get mealAiTagNoLactose => 'Không lactose';
-
-  @override
-  String get mealAiTagQuick => 'Nhanh';
-
-  @override
-  String get mealAiTagNoCook => 'Không cần nấu';
-
-  @override
-  String get mealAiTagCheap => 'Tiết kiệm';
-
-  @override
-  String get mealAiNotesHint => 'Nhà có sẵn… Không thích… dị ứng…';
-
-  @override
-  String get mealAiOptions => 'Lựa chọn';
-
-  @override
-  String get mealAiCopy => 'Sao chép yêu cầu';
-
-  @override
-  String get mealAiCopied => 'Đã sao chép yêu cầu';
-
-  @override
-  String get mealAiCopiedHint => 'Dán vào AI của bạn rồi quay lại đây với câu trả lời';
-
-  @override
-  String get mealAiShowText => 'Xem yêu cầu';
-
-  @override
-  String get mealAiHideText => 'Ẩn yêu cầu';
-
-  @override
-  String get mealAiPasteHint => 'Dán câu trả lời của AI vào đây';
-
-  @override
-  String get mealAiReview => 'Xem lại câu trả lời';
-
-  @override
-  String get mealAiUnreadable => 'Mình không tìm thấy món ăn nào trong đoạn văn bản đó';
-
-  @override
-  String get mealAiUnreadableHint =>
-      'Hãy nhờ AI chỉ gửi JSON, trong một khối mã, theo đúng định dạng của yêu cầu.';
-
-  @override
-  String get mealAiCopyFix => 'Sao chép câu đó';
-
-  @override
-  String mealAiOption(int n) {
-    return 'Lựa chọn $n';
-  }
-
-  @override
-  String mealAiAddTo(String meal) {
-    return 'Thêm vào $meal';
-  }
-
-  @override
-  String get mealAiAddDay => 'Thêm vào hôm nay';
-
-  @override
-  String get mealAiAddPick => 'Thêm';
-
-  @override
-  String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Đã thêm $n món');
-    return '$_temp0';
-  }
-
-  @override
-  String get mealAiSaveRecipe => 'Lưu thành công thức';
-
-  @override
-  String get mealAiSavePlan => 'Lưu thành kế hoạch';
-
-  @override
-  String get mealAiRecipeSaved => 'Đã lưu công thức';
-
-  @override
-  String get mealAiPlanSaved => 'Đã lưu kế hoạch';
-
-  @override
-  String get mealAiFlagEstimated => 'AI ước tính';
-
-  @override
-  String get mealAiFlagAdjusted => 'Đã chỉnh calo cho khớp với macro';
-
-  @override
-  String get mealAiFlagDoubtful => 'Số liệu không khớp, hãy kiểm tra';
-
-  @override
-  String get mealAiFlagNoValues => 'Không có giá trị dinh dưỡng';
-
-  @override
-  String get mealAiFlagNoAmount => 'Không có lượng cụ thể';
-
-  @override
-  String get mealAiTruncated => 'Câu trả lời có vẻ bị cắt. Mình giữ lại các món đầy đủ.';
-
-  @override
-  String get mealAiAmount => 'Lượng';
-
-  @override
-  String mealAiTargetLine(String kcal) {
-    return 'Mục tiêu $kcal';
-  }
-
-  @override
-  String get mealAiNothingChosen => 'Hãy bật ít nhất một món';
-
-  @override
   String get cholesterolLabel => 'Cholesterol';
-
-  @override
-  String get mealAiFlagMatched => 'Giống một món bạn đã lưu';
-
-  @override
-  String get mealAiNotSame => 'Không giống';
 
   @override
   String get homeOrderRow => 'Thứ tự các mục';
@@ -7641,9 +6052,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get changeRestHint => 'Sau hiệp cuối, trước bài tập tiếp theo';
 
   @override
-  String get notifSuppTake => 'Đã uống';
-
-  @override
   String get sideRest => 'Nghỉ giữa hai bên';
 
   @override
@@ -7667,178 +6075,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gfxRestart => 'Khởi động lại';
 
   @override
-  String get webSynced => 'Đã cập nhật thay đổi từ thiết bị khác';
-
-  @override
-  String get webSyncedPhone => 'Đã có thay đổi từ điện thoại của bạn';
-
-  @override
-  String get webWelcomeBlurb =>
-      'Mọi thứ nằm trên máy chủ của riêng bạn. Không tài khoản, không đám mây, không phải trả tiền.';
-
-  @override
-  String get webOwnServer => 'Máy chủ của bạn, luật của bạn';
-
-  @override
-  String get webOwnServerWhy => 'Không tài khoản, không đám mây bên thứ ba. Dữ liệu nằm ở nơi bạn chạy nó.';
-
-  @override
-  String get webServerSaved => 'Đã lưu trên máy chủ của bạn';
-
-  @override
-  String get webServerOffline => 'Không kết nối được máy chủ của bạn';
-
-  @override
-  String get webServerLocal => 'Đã lưu trong trình duyệt này';
-
-  @override
-  String get webServerTitle => 'Máy chủ của bạn';
-
-  @override
-  String webPhoneLast(String date) {
-    return 'Bản sao gần nhất từ điện thoại: $date';
-  }
-
-  @override
-  String get webPhoneNone => 'Chưa có bản sao nào từ điện thoại';
-
-  @override
-  String get webPhoneScan => 'Lấy từ điện thoại';
-
-  @override
-  String get webPhoneExport => 'Gửi sang điện thoại';
-
-  @override
-  String get webPhoneExportDone => 'Đã để trong thư mục chung. Điện thoại sẽ lấy khi đồng bộ';
-
-  @override
-  String get webPhoneImported => 'Đã có thay đổi từ điện thoại của bạn';
-
-  @override
-  String get webPhoneNothing => 'Không có gì mới từ điện thoại';
-
-  @override
-  String get webPhoneHow =>
-      'Bật sao lưu tự động trên điện thoại vào một thư mục bạn đồng bộ bằng Syncthing. Máy chủ và điện thoại tự lấy thay đổi của nhau, và việc gộp không bao giờ xóa gì cả.';
-
-  @override
-  String get webPhoneGuide => 'Cách thiết lập';
-
-  @override
-  String get webSignOut => 'Đăng xuất';
-
-  @override
-  String get wearSyncTitle => 'Điện thoại';
-
-  @override
-  String get wearSyncNever => 'Chưa đồng bộ';
-
-  @override
-  String wearSyncLast(String when) {
-    return 'Đã đồng bộ $when';
-  }
-
-  @override
-  String wearSyncWaiting(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n buổi tập đang chờ gửi sang điện thoại',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get wearSyncNow => 'Đồng bộ ngay';
-
-  @override
-  String get wearSyncHow => 'Trên điện thoại, bật Cài đặt › Đồng hồ Wear OS và mở TREN trên cả hai.';
-
-  @override
   String get routinesOrder => 'Sắp xếp giáo án';
 
   @override
   String get routinesOrderHint => 'Kéo để đổi thứ tự hiển thị.';
 
   @override
-  String get webPhoneOff => 'Đồng bộ điện thoại đang tắt trên máy chủ này';
-
-  @override
   String get toolGroupBody => 'Cơ thể';
-
-  @override
-  String get toolNameProtein => 'Đạm';
-
-  @override
-  String get toolTitleProtein => 'Đạm mỗi ngày';
-
-  @override
-  String get toolDescProtein => 'Bao nhiêu đạm mỗi ngày';
-
-  @override
-  String get toolHintProtein => 'Gam mỗi ngày, chia đều cho các bữa';
-
-  @override
-  String get proteinGoalLabel => 'Mục tiêu';
-
-  @override
-  String get proteinExplain =>
-      'Dựa trên khoảng mà phần lớn nghiên cứu thống nhất cho người tập luyện: nhiều hơn khi bạn giảm cân, để giữ cơ. Vượt qua mức này vẫn an toàn, chỉ là không thêm được bao nhiêu.';
-
-  @override
-  String get toolNameWater => 'Nước';
-
-  @override
-  String get toolTitleWater => 'Nước mỗi ngày';
-
-  @override
-  String get toolDescWater => 'Nên uống bao nhiêu mỗi ngày';
-
-  @override
-  String get toolHintWater => 'Lít mỗi ngày, tính cả thức ăn';
-
-  @override
-  String get waterTrainingLabel => 'Thời gian tập mỗi ngày';
-
-  @override
-  String get waterExplain =>
-      'Khoảng 35 ml cho mỗi kg cân nặng, cộng thêm một chút cho mỗi phút tập. Uống nhiều hơn vào ngày nóng.';
-
-  @override
-  String get autoBackupSync => 'Đồng bộ ngay';
-
-  @override
-  String get autoBackupMerged => 'Đã có thay đổi từ các thiết bị khác của bạn';
-
-  @override
-  String get autoBackupSyncHint =>
-      'Chia sẻ thư mục này bằng Syncthing và mỗi thiết bị sẽ lấy những gì các thiết bị khác để lại. Việc gộp không bao giờ xóa gì cả.';
-
-  @override
-  String get webPhoneFolder => 'Thư mục chung';
-
-  @override
-  String get webPhoneFolderHow =>
-      'Được chọn khi cài máy chủ. Để đổi, đặt TREN_SYNC trong tệp .env của máy chủ rồi khởi động lại.';
-
-  @override
-  String get webPhoneOffHow => 'Để bật, xóa TREN_SYNC=off khỏi tệp .env của máy chủ rồi khởi động lại.';
-
-  @override
-  String webPhoneDevices(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Đã đồng bộ $n điện thoại',
-      zero: 'Chưa có điện thoại nào đồng bộ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String webPhoneError(String error) {
-    return 'Không đọc được thư mục: $error';
-  }
 
   @override
   String get duplicateExercise => 'Nhân bản';
@@ -7847,72 +6090,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String exerciseCopyName(String name) {
     return '$name (bản sao)';
   }
-
-  @override
-  String get foodAiRow => 'Fill in with an AI';
-
-  @override
-  String get foodAiRowHint => 'From a label, a screenshot or a link';
-
-  @override
-  String get foodAiTitle => 'Food with AI';
-
-  @override
-  String get foodAiHow =>
-      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
-
-  @override
-  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
-
-  @override
-  String get foodAiFill => 'Fill in the food';
-
-  @override
-  String get foodAiFilled => 'Food filled in';
-
-  @override
-  String get foodAiFilledHint => 'Check the values before saving';
-
-  @override
-  String get fastAdd => 'Add a past fast';
-
-  @override
-  String get fastAddTitle => 'Add a fast';
-
-  @override
-  String get fastEditTitle => 'Edit fast';
-
-  @override
-  String get fastStartRow => 'Start';
-
-  @override
-  String get fastEndRow => 'End';
-
-  @override
-  String get fastEndedAt => 'When did you end it?';
-
-  @override
-  String fastLasted(String time) {
-    return 'Lasted $time';
-  }
-
-  @override
-  String get fastErrFuture => 'The end can\'t be later than now';
-
-  @override
-  String get fastErrOrder => 'The end has to come after the start';
-
-  @override
-  String get fastErrShort => 'A fast lasts at least 10 minutes';
-
-  @override
-  String get fastErrOverlap => 'It overlaps another fast';
-
-  @override
-  String get fastSaved => 'Fast saved';
-
-  @override
-  String get fastAdjust => 'Adjust';
 
   @override
   String get keepCounting => 'Đếm tiếp';
@@ -8040,11 +6217,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get helpFastQ => 'Tôi quên kết thúc nhịn ăn';
 
   @override
-  String helpFastA(String adjust) {
-    return 'Kết thúc nó rồi chạm “$adjust” trên thông báo, hoặc chạm lần nhịn ăn trong bảng nhịn ăn để đổi giờ.';
-  }
-
-  @override
   String get helpGo => 'Chỉ cho tôi';
 
   @override
@@ -8080,14 +6252,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get helpStepsQ => 'Sao tôi không thấy số bước?';
-
-  @override
-  String helpStepsA(String row, String section) {
-    return 'Số bước lấy từ Health Connect, có sẵn từ Android 14 trở lên. Điện thoại cũ hơn thì không có. Nếu có, bật “$row” trong Cài đặt › $section.';
-  }
-
-  @override
   String get helpNfcQ => 'Có bắt đầu buổi tập bằng cách chạm điện thoại được không?';
 
   @override
@@ -8096,115 +6260,15 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get helpCleanQ => 'Làm màn hình Dinh dưỡng gọn hơn thế nào?';
-
-  @override
-  String helpCleanA(String button) {
-    return 'Trong Dinh dưỡng, chạm nút thanh trượt ở trên (“$button”) và tắt những gì bạn không theo dõi.';
-  }
-
-  @override
   String alsoWorksMuscles(String muscles) {
     return 'Cũng tập $muscles';
   }
-
-  @override
-  String get wearSyncAllow => 'Cho phép Bluetooth';
-
-  @override
-  String get wearSyncSearching => 'Đang tìm điện thoại…';
-
-  @override
-  String get wearSyncNotFound => 'Không thấy điện thoại';
-
-  @override
-  String get wearSyncBluetoothOff => 'Bluetooth đang tắt';
-
-  @override
-  String get watchRow => 'Đồng hồ Wear OS';
-
-  @override
-  String get watchTitle => 'Đồng hồ Wear OS';
-
-  @override
-  String get watchSubtitle => 'Giáo án trên cổ tay, buổi tập quay về điện thoại';
-
-  @override
-  String get watchPoint1 => 'Cài TREN lên đồng hồ';
-
-  @override
-  String get watchPoint1Body => 'Cùng một ứng dụng như trên điện thoại. Chạm để xem hướng dẫn cài.';
-
-  @override
-  String get watchPoint2 => 'Mở TREN trên cả hai';
-
-  @override
-  String get watchPoint2Body =>
-      'Chúng tự đồng bộ qua Bluetooth vốn đã nối điện thoại và đồng hồ. Không cần Internet.';
-
-  @override
-  String get watchPoint3 => 'Tập với đồng hồ';
-
-  @override
-  String get watchPoint3Body => 'Những gì bạn làm trên đồng hồ sẽ về điện thoại vào lần tới cả hai cùng mở.';
-
-  @override
-  String get watchUse => 'Đồng bộ với đồng hồ';
-
-  @override
-  String get watchUseHint => 'Chỉ khi bạn có đồng hồ. Sẽ xin quyền Bluetooth';
-
-  @override
-  String get watchTurnOnBluetooth => 'Bật Bluetooth';
-
-  @override
-  String get watchSyncNow => 'Đồng bộ ngay';
-
-  @override
-  String get watchSearching => 'Đang tìm đồng hồ…';
-
-  @override
-  String get watchSearchingHint => 'Mở TREN trên đồng hồ nếu chưa mở.';
-
-  @override
-  String get watchBluetoothOff => 'Bluetooth đang tắt.';
-
-  @override
-  String get watchNotFound => 'Không thấy đồng hồ. Mở TREN trên đồng hồ rồi thử lại.';
-
-  @override
-  String get watchNever => 'Chưa đồng bộ.';
-
-  @override
-  String watchLast(String when) {
-    return 'Đã đồng bộ $when.';
-  }
-
-  @override
-  String watchLastWith(String name, String when) {
-    return 'Đã đồng bộ với $name $when.';
-  }
-
-  @override
-  String get watchTip => 'Beta: chưa thử trên mọi đồng hồ. Nếu lỗi, hãy báo trên GitHub.';
-
-  @override
-  String get mineralsTracker => 'Iron and potassium';
 
   @override
   String get ironLabel => 'Iron';
 
   @override
   String get potassiumLabel => 'Potassium';
-
-  @override
-  String mineralsCoverage(int known, int total) {
-    return '$known of $total foods today have iron and potassium';
-  }
-
-  @override
-  String get mineralsHint =>
-      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
 
   @override
   String get qsRow => 'Ô trong Cài đặt nhanh';
@@ -8422,19 +6486,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get breathDone => 'Done';
 
   @override
-  String get mealAiNoData => 'The AI answered in words, with no data';
-
-  @override
-  String get mealAiNoDataHint =>
-      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
-
-  @override
-  String get mealAiCutOff => 'The answer got cut off';
-
-  @override
-  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
-
-  @override
   String get recoveryGoal => 'Goal';
 
   @override
@@ -8578,12 +6629,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get healthAddReading => 'Add a reading';
-
-  @override
-  String get healthFromYours => 'From Health Connect and your own readings · last 30 days';
-
-  @override
   String get reportKindSummary => 'Summary';
 
   @override
@@ -8596,34 +6641,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportKindTrainingHint => 'For your coach: every workout with its sets, RPE and notes';
 
   @override
-  String get reportKindNutrition => 'Nutrition';
-
-  @override
-  String get reportKindNutritionHint => 'For your nutritionist: goals, daily totals and every meal';
-
-  @override
   String get reportKindFull => 'Everything';
 
   @override
-  String get reportKindFullHint => 'Training, nutrition, body and health, day by day';
-
-  @override
-  String get reportKindFullNoFoodHint => 'Training, body and health, day by day';
+  String get reportKindFullHint => 'Training, body measurements and daily activity, day by day.';
 
   @override
   String get reportKickerTraining => 'DETAILED TRAINING REPORT';
-
-  @override
-  String get reportKickerNutrition => 'NUTRITION REPORT';
 
   @override
   String get reportKickerFull => 'COMPLETE REPORT';
 
   @override
   String get reportWorkoutLog => 'Workout log';
-
-  @override
-  String get reportFoodLog => 'Food log';
 
   @override
   String get reportDayByDay => 'Day by day';
@@ -8633,12 +6663,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reportGoalsRest => 'Goal on rest days';
-
-  @override
-  String get reportKcalOnTarget => 'Days within 10 % of the calorie goal';
-
-  @override
-  String get reportProteinMet => 'Days reaching the protein goal';
 
   @override
   String get reportDailyTotals => 'Daily totals';
@@ -8653,12 +6677,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get reportHealthAvg => 'Health · daily average';
-
-  @override
-  String get reportBodyHealth => 'Body and health';
-
-  @override
   String get reportCopyMarkdown => 'Copy as Markdown';
 
   @override
@@ -8667,17 +6685,20 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get nutritionCopyDay => 'Copy the day';
+  String get seeAll => 'See all';
 
   @override
-  String get nutritionCopyFood => 'Food only';
+  String get developedByAnadi => 'Phát triển bởi Anadi Rathore';
 
   @override
-  String get nutritionCopyFoodHint => 'Meals, foods, calories and macros';
+  String get githubProfileLabel => 'GitHub · github.com/Te4Kettle';
 
   @override
-  String get nutritionCopyAll => 'The whole day';
+  String get aboutTren => 'Giới thiệu TREN';
 
   @override
-  String get nutritionCopyAllHint => 'Also your workout, weight and health data';
+  String get openSourceAttribution => 'Ghi nhận nguồn mở';
+
+  @override
+  String get basedOnGymManeByInlitX => 'Based on GymMane by InlitX';
 }
