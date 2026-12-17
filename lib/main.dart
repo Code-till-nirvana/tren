@@ -6,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/tren_app.dart';
 import 'services/alarm_store.dart';
+import 'services/auth_service.dart';
 import 'services/home_widget_bridge.dart';
 import 'services/live_workout.dart';
 import 'services/local_store.dart';
@@ -14,6 +15,8 @@ import 'services/nfc_tags.dart';
 import 'services/graphics_mode.dart';
 import 'services/rest_alarm.dart';
 import 'services/screen_awake.dart';
+import 'services/supabase_config.dart';
+import 'services/sync_service.dart';
 import 'state/fit_state.dart';
 import 'services/quick_tiles.dart';
 
@@ -30,11 +33,14 @@ Future<void> main() async {
 
   await initializeDateFormatting();
   await Store.instance.init();
+  await SupabaseConfig.tryInitialize();
+  await AuthService.instance.init();
   await MediaStore.init();
   await AlarmStore.init();
   await RestAlarm.instance.init();
   GraphicsMode.load();
   fit.loadFromStore();
+  await SyncService.instance.init();
   NfcTags.load();
   fit.syncPhotoReminder();
   fit.syncMeasureReminder();

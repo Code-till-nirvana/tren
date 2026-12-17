@@ -31,6 +31,7 @@ import '../screens/routines_screen.dart';
 import '../screens/session_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/start_sheet.dart';
+import '../screens/sync_security_screen.dart';
 import '../screens/timeline_screen.dart';
 import '../screens/tool_detail_screen.dart';
 import '../screens/tools_screen.dart';
@@ -566,6 +567,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return GymPassScreen();
       case 'about':
         return AboutScreen();
+      case 'sync-security':
+        return const SyncSecurityScreen();
       case 'routines':
         return RoutinesScreen();
       case 'ai-plan':

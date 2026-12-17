@@ -12,6 +12,7 @@ import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
 import '../services/device_kind.dart';
 import '../state/fit_state.dart';
+import 'auth_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/tren_tokens.dart';
@@ -283,6 +284,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           const SizedBox(width: 8),
+          if (_index == 0) ...[
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showAuthSheet(context),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: gc.accentSoft,
+                  borderRadius: BorderRadius.circular(TrenRadius.xs),
+                  border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
+                ),
+                child: Icon(PhosphorIconsBold.cloudCheck, size: 14, color: gc.accent),
+              ),
+            ),
+            const SizedBox(width: 8),
+          ],
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _finish,

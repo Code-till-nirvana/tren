@@ -8,7 +8,9 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
+import '../services/auth_service.dart';
 import '../services/media_store.dart';
+import '../services/sync_service.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -211,6 +213,65 @@ class _ProfileScreenState extends State<ProfileScreen> with TickerProviderStateM
                           count: fit.sessions.isEmpty ? null : '${fit.sessions.length}',
                           onMore: fit.sessions.isEmpty ? null : fit.goHistory,
                           child: _year(gc),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Rise(
+                        index: 5,
+                        child: AnimatedBuilder(
+                          animation: Listenable.merge([AuthService.instance, SyncService.instance]),
+                          builder: (context, _) {
+                            final auth = AuthService.instance;
+                            final sync = SyncService.instance;
+                            return Pressable(
+                              onTap: () => fit.pushRoute('sync-security'),
+                              child: Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: gc.bgRaised,
+                                  borderRadius: BorderRadius.circular(TrenRadius.md),
+                                  border: Border.all(color: gc.border),
+                                ),
+                                child: Row(children: [
+                                  Container(
+                                    width: 38,
+                                    height: 38,
+                                    decoration: BoxDecoration(
+                                      color: auth.isSignedIn ? gc.accentSoft : gc.bgRaised2,
+                                      borderRadius: BorderRadius.circular(TrenRadius.xs),
+                                      border: Border.all(
+                                        color: auth.isSignedIn ? gc.accent.withValues(alpha: 0.4) : gc.border,
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      auth.isSignedIn ? PhosphorIconsFill.cloudCheck : PhosphorIconsBold.shieldCheck,
+                                      size: 18,
+                                      color: auth.isSignedIn ? gc.accent : gc.textSecondary,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      Text(
+                                        'Cloud Sync & E2EE Vault',
+                                        style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        auth.isSignedIn
+                                            ? '${auth.email ?? auth.displayName} · ${sync.pendingCount} pending'
+                                            : 'Guest Mode (Local-First) · ${sync.pendingCount} queued',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTheme.mono(11.5, color: gc.textSecondary),
+                                      ),
+                                    ]),
+                                  ),
+                                  Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+                                ]),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],

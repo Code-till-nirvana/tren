@@ -707,6 +707,7 @@ class SettingsScreen extends StatelessWidget {
       case 'data':
         return [
           _linkGroup(gc, [
+              (PhosphorIconsRegular.cloudCheck, 'Cloud Sync & Encryption', () => fit.pushRoute('sync-security')),
               (PhosphorIconsRegular.arrowSquareIn, t.importFromApp, () => _openImportApps(context)),
               (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
@@ -817,6 +818,11 @@ class SettingsScreen extends StatelessWidget {
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
         ]),
+      _Category('cloud', PhosphorIconsRegular.cloudCheck, 'Cloud & Encryption', [
+        ('Encrypted Sync & Vault', PhosphorIconsRegular.shieldCheck),
+        ('Google & Email Sign-In', PhosphorIconsRegular.userCircle),
+        ('Recovery Key (Argon2id)', PhosphorIconsRegular.key),
+      ]),
       _Category('data', PhosphorIconsRegular.database, _sectionTitle('data'), [
         (t.exportCsv, PhosphorIconsRegular.fileCsv),
         (t.reportTitle, PhosphorIconsRegular.fileText),
@@ -836,6 +842,8 @@ class SettingsScreen extends StatelessWidget {
   static void _openCategory(String id) {
     if (_deskOn) {
       _desk.value = id;
+    } else if (id == 'cloud') {
+      fit.pushRoute('sync-security');
     } else if (id == 'about') {
       fit.goAbout();
     } else {
@@ -2603,7 +2611,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets'}, t.settingsGroupHome),
-                              (const {'data', 'about'}, t.settingsGroupData),
+                              (const {'cloud', 'data', 'about'}, t.settingsGroupData),
                             ]) ...[
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(4, 6, 0, 10),

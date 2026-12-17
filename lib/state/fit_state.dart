@@ -1453,6 +1453,8 @@ class FitState extends FitCore
         closeExerciseDetail();
       case 'about':
         backFromAbout();
+      case 'sync-security':
+        popRoute(fallback: 'settings');
       case 'tools':
         backFromTools();
       case 'tools-detail':
