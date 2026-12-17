@@ -1075,7 +1075,7 @@ class _Sidebar extends StatelessWidget {
                     style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.6),
                   ),
                   Text(
-                    'ATHLETIC OS',
+                    t.brandTagline,
                     maxLines: 1,
                     style: AppTheme.mono(9, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.4),
                   ),

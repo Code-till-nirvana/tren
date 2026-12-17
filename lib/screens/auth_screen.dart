@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../services/sync_service.dart';
 import '../theme/app_colors.dart';
@@ -48,13 +49,13 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
     final pass = _passCtrl.text;
     if (email.isEmpty || !email.contains('@')) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid email address.')),
+        SnackBar(content: Text(t.cloudInvalidEmail)),
       );
       return;
     }
     if (pass.length < 6) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Password must be at least 6 characters.')),
+        SnackBar(content: Text(t.cloudShortPassword)),
       );
       return;
     }
@@ -125,12 +126,12 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _signUp ? 'CREATE TREN ACCOUNT' : 'TREN CLOUD SYNC',
+                            _signUp ? t.cloudCreateAccountCaps : t.cloudSyncCaps,
                             style: AppTheme.d(17, weight: FontWeight.w800, color: gc.text, letterSpacing: 0.8),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'End-to-end AES-256-GCM encrypted backup & sync',
+                            t.cloudSyncSubtitle,
                             style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary),
                           ),
                         ],
@@ -152,25 +153,25 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'Local-First Guest Mode active. Cloud endpoints connect automatically once SUPABASE_URL and SUPABASE_ANON_KEY are supplied at build time.',
+                            t.cloudGuestBanner,
                             style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4),
                           ),
                         ),
                       ]),
                     ),
                   SegToggle([
-                    SegOption('Sign In', !_signUp, () => setState(() => _signUp = false)),
-                    SegOption('Create Account', _signUp, () => setState(() => _signUp = true)),
+                    SegOption(t.cloudSignInTab, !_signUp, () => setState(() => _signUp = false)),
+                    SegOption(t.cloudCreateAccountTab, _signUp, () => setState(() => _signUp = true)),
                   ]),
                   const SizedBox(height: 14),
                   if (_signUp) ...[
-                    _inputField(gc, controller: _nameCtrl, label: 'Display Name', icon: PhosphorIconsRegular.user),
+                    _inputField(gc, controller: _nameCtrl, label: t.cloudDisplayName, icon: PhosphorIconsRegular.user),
                     const SizedBox(height: 10),
                   ],
                   _inputField(
                     gc,
                     controller: _emailCtrl,
-                    label: 'Email',
+                    label: t.cloudEmail,
                     icon: PhosphorIconsRegular.envelopeSimple,
                     keyboardType: TextInputType.emailAddress,
                   ),
@@ -178,7 +179,7 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
                   _inputField(
                     gc,
                     controller: _passCtrl,
-                    label: 'Password',
+                    label: t.cloudPassword,
                     icon: PhosphorIconsRegular.lockKey,
                     obscure: _obscure,
                     trailing: IconButton(
@@ -223,8 +224,8 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
                   const SizedBox(height: 16),
                   PrimaryButton(
                     label: auth.busy
-                        ? 'Working...'
-                        : (_signUp ? 'Create Account & Verify Email' : 'Sign In'),
+                        ? t.cloudWorking
+                        : (_signUp ? t.cloudCreateAndVerify : t.cloudSignInTab),
                     onTap: auth.busy ? null : _submitEmail,
                   ),
                   if (!_signUp && _emailCtrl.text.trim().contains('@'))
@@ -233,14 +234,14 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
                       child: TextButton(
                         onPressed: auth.busy ? null : () => auth.sendPasswordReset(_emailCtrl.text),
                         child: Text(
-                          'Reset password',
+                          t.cloudResetPassword,
                           style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
                         ),
                       ),
                     ),
                   const SizedBox(height: 8),
                   GhostButton(
-                    label: 'Continue with Google',
+                    label: t.cloudContinueGoogle,
                     icon: PhosphorIconsBold.googleLogo,
                     onTap: () {
                       if (!auth.busy) _googleSignIn();
@@ -248,7 +249,7 @@ class _AuthSheetBodyState extends State<_AuthSheetBody> {
                   ),
                   const SizedBox(height: 8),
                   GhostButton(
-                    label: 'Continue in Guest Mode (Offline Only)',
+                    label: t.cloudContinueGuest,
                     icon: PhosphorIconsRegular.userCheck,
                     onTap: () {
                       if (!auth.busy) _guestMode();

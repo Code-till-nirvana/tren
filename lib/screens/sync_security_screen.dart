@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../services/crypto_service.dart';
 import '../services/sync_service.dart';
@@ -37,7 +38,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
   Future<void> _setupRecovery() async {
     final pass = _passphraseCtrl.text.trim();
     if (pass.length < 8) {
-      setState(() => _feedback = 'Enter a recovery passphrase of at least 8 characters.');
+      setState(() => _feedback = t.cloudNeedPassphrase);
       return;
     }
     setState(() {
@@ -53,11 +54,11 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
       setState(() {
         _generatedCode = result.recoveryCode;
         _feedback = AuthService.instance.isSignedIn
-            ? 'Argon2id recovery key wrapped and synced to your private vault.'
-            : 'Recovery bundle created locally. Save your code safely.';
+            ? t.cloudRecoverySyncedMsg
+            : t.cloudRecoveryLocalMsg;
       });
     } catch (e) {
-      if (mounted) setState(() => _feedback = 'Recovery setup failed: $e');
+      if (mounted) setState(() => _feedback = e.toString());
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -66,7 +67,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
   Future<void> _restoreKey() async {
     final secret = _restoreCtrl.text.trim();
     if (secret.isEmpty) {
-      setState(() => _feedback = 'Enter your recovery code or passphrase first.');
+      setState(() => _feedback = t.cloudEnterSecretMsg);
       return;
     }
     setState(() {
@@ -77,7 +78,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
       final bundle = await SyncService.instance.fetchRecoveryMetadata() ??
           await CryptoService.instance.loadLocalRecoveryBundle();
       if (bundle == null) {
-        setState(() => _feedback = 'No recovery bundle found locally or on server.');
+        setState(() => _feedback = t.cloudNoBundleMsg);
         return;
       }
       await CryptoService.instance.restoreFromRecoveryBundle(
@@ -86,10 +87,10 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
         useRecoveryCode: _restoreByCode,
       );
       if (mounted) {
-        setState(() => _feedback = 'Encryption key unlocked (Fingerprint: ${CryptoService.instance.keyFingerprint}).');
+        setState(() => _feedback = 'OK · ${CryptoService.instance.keyFingerprint ?? ''}');
       }
     } catch (_) {
-      if (mounted) setState(() => _feedback = 'Incorrect passphrase or recovery code.');
+      if (mounted) setState(() => _feedback = t.cloudBadSecretMsg);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -112,13 +113,11 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
       final path = await SyncService.instance.uploadEncryptedFullBackup();
       if (mounted) {
         setState(() {
-          _feedback = path == null
-              ? 'Sign in and unlock your key to upload an encrypted cloud backup.'
-              : 'Uploaded encrypted archive to private Storage.';
+          _feedback = path == null ? t.cloudSignInBackupMsg : t.cloudBackupUploadedMsg;
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _feedback = 'Backup upload failed: $e');
+      if (mounted) setState(() => _feedback = e.toString());
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -130,11 +129,11 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
       final ok = await SyncService.instance.restoreLatestEncryptedBackup();
       if (mounted) {
         setState(() {
-          _feedback = ok ? 'Restored latest encrypted backup.' : 'No encrypted backup found or key mismatch.';
+          _feedback = ok ? t.cloudBackupRestoredMsg : t.cloudNoBackupMsg;
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _feedback = 'Restore failed: $e');
+      if (mounted) setState(() => _feedback = e.toString());
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -147,16 +146,16 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
         final gc = ctx.gc;
         return AlertDialog(
           backgroundColor: gc.bgRaised,
-          title: Text('Delete Cloud Account?', style: AppTheme.d(17, weight: FontWeight.w800, color: gc.text)),
+          title: Text(t.cloudDeleteAccountTitle, style: AppTheme.d(17, weight: FontWeight.w800, color: gc.text)),
           content: Text(
-            'This permanently removes your cloud auth user, encrypted sync rows, and private storage photos. Local workouts stay on this phone unless wiped separately.',
+            t.cloudDeleteAccountBody,
             style: AppTheme.f(13.5, color: gc.textSecondary, height: 1.4),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t.cancel)),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: Text('Delete Account', style: TextStyle(color: gc.danger, fontWeight: FontWeight.w700)),
+              child: Text(t.cloudDeleteAccountBtn, style: TextStyle(color: gc.danger, fontWeight: FontWeight.w700)),
             ),
           ],
         );
@@ -168,9 +167,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
     if (mounted) {
       setState(() {
         _busy = false;
-        _feedback = ok
-            ? 'Cloud account deleted. Local offline workouts kept safe.'
-            : (AuthService.instance.lastError ?? 'Account deletion failed.');
+        _feedback = ok ? t.cloudDeletedMsg : (AuthService.instance.lastError ?? t.cloudDeleteFailedMsg);
       });
     }
   }
@@ -193,9 +190,9 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ScreenHeader(
-                  title: 'Cloud & Encryption',
+                  title: t.cloudAndEncryption,
                   onBack: () => fit.popRoute(fallback: 'settings'),
-                  subtitle: auth.isSignedIn ? (auth.email ?? 'Signed in') : 'Guest Mode · Local-First',
+                  subtitle: auth.isSignedIn ? (auth.email ?? t.cloudSignInTab) : t.cloudGuestSubtitle,
                 ),
                 const SizedBox(height: 18),
                 SoftCard(
@@ -226,14 +223,14 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                auth.isSignedIn ? auth.displayName : 'Guest Mode (Offline-First)',
+                                auth.isSignedIn ? auth.displayName : t.cloudGuestCardTitle,
                                 style: AppTheme.d(15.5, weight: FontWeight.w800, color: gc.text),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 auth.isSignedIn
-                                    ? 'Provider: ${auth.authProvider} · ${auth.isEmailVerified ? 'Verified' : 'Pending Verification'}'
-                                    : 'Zero data uploaded until you sign in',
+                                    ? t.cloudProviderMeta(auth.authProvider, auth.isEmailVerified)
+                                    : t.cloudGuestZeroUpload,
                                 style: AppTheme.f(12, color: gc.textSecondary),
                               ),
                             ],
@@ -249,21 +246,21 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                       const SizedBox(height: 14),
                       if (!auth.isSignedIn)
                         PrimaryButton(
-                          label: 'Sign In / Connect Supabase Account',
+                          label: t.cloudConnectBtn,
                           onTap: () => showAuthSheet(context),
                         )
                       else
                         Row(children: [
                           Expanded(
                             child: PrimaryButton(
-                              label: _busy ? 'Syncing...' : 'Sync Now',
+                              label: _busy ? t.cloudSyncing : t.cloudSyncNow,
                               onTap: _busy ? null : _runSync,
                             ),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: GhostButton(
-                              label: 'Sign Out',
+                              label: t.cloudSignOut,
                               icon: PhosphorIconsRegular.signOut,
                               onTap: () {
                                 if (!_busy) auth.signOut();
@@ -287,21 +284,21 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                   ),
                 ],
                 const SizedBox(height: 22),
-                const SectionLabel('RECOVERY & KEY WRAP (ARGON2ID)'),
+                SectionLabel(t.cloudRecoverySection),
                 SoftCard(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Protect your client-side Data Encryption Key with an Argon2id passphrase and offline recovery code.',
+                        t.cloudRecoveryBlurb,
                         style: AppTheme.f(12.5, color: gc.textSecondary, height: 1.4),
                       ),
                       const SizedBox(height: 12),
-                      _field(gc, _passphraseCtrl, 'Recovery passphrase (min 8 chars)', obscure: true),
+                      _field(gc, _passphraseCtrl, t.cloudPassphraseHint, obscure: true),
                       const SizedBox(height: 10),
                       GhostButton(
-                        label: 'Generate Argon2id Recovery Key',
+                        label: t.cloudGenerateRecoveryBtn,
                         icon: PhosphorIconsRegular.key,
                         onTap: () {
                           if (!_busy) _setupRecovery();
@@ -312,7 +309,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                         GestureDetector(
                           onTap: () {
                             Clipboard.setData(ClipboardData(text: _generatedCode!));
-                            setState(() => _feedback = 'Recovery code copied to clipboard.');
+                            setState(() => _feedback = t.cloudCopiedMsg);
                           },
                           child: Container(
                             padding: const EdgeInsets.all(12),
@@ -335,19 +332,19 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                       ],
                       const SizedBox(height: 16),
                       SegToggle([
-                        SegOption('Recovery Code', _restoreByCode, () => setState(() => _restoreByCode = true)),
-                        SegOption('Passphrase', !_restoreByCode, () => setState(() => _restoreByCode = false)),
+                        SegOption(t.cloudRecoveryCodeTab, _restoreByCode, () => setState(() => _restoreByCode = true)),
+                        SegOption(t.cloudPassphraseTab, !_restoreByCode, () => setState(() => _restoreByCode = false)),
                       ]),
                       const SizedBox(height: 10),
                       _field(
                         gc,
                         _restoreCtrl,
-                        _restoreByCode ? 'TREN-XXXX-XXXX-...' : 'Enter passphrase',
+                        _restoreByCode ? 'TREN-XXXX-XXXX-...' : t.cloudCodeHint,
                         obscure: !_restoreByCode,
                       ),
                       const SizedBox(height: 10),
                       GhostButton(
-                        label: 'Unlock Key from Recovery',
+                        label: t.cloudUnlockKeyBtn,
                         icon: PhosphorIconsRegular.lockOpen,
                         onTap: () {
                           if (!_busy) _restoreKey();
@@ -357,26 +354,26 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                   ),
                 ),
                 const SizedBox(height: 22),
-                const SectionLabel('ENCRYPTED STORAGE BACKUPS'),
+                SectionLabel(t.cloudStorageSection),
                 SoftCard(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       GhostButton(
-                        label: 'Queue Local Encrypted Snapshot',
+                        label: t.cloudQueueSnapshotBtn,
                         icon: PhosphorIconsRegular.queue,
                         onTap: () async {
                           if (_busy) return;
                           final n = await SyncService.instance.queueLocalDeltaFromFit();
                           if (mounted) {
-                            setState(() => _feedback = 'Queued $n encrypted entities in offline store.');
+                            setState(() => _feedback = t.cloudQueuedCountMsg(n));
                           }
                         },
                       ),
                       const SizedBox(height: 8),
                       GhostButton(
-                        label: 'Upload Encrypted .trenbak to Cloud',
+                        label: t.cloudUploadBackupBtn,
                         icon: PhosphorIconsRegular.cloudArrowUp,
                         onTap: () {
                           if (!_busy) _uploadEncryptedBackup();
@@ -384,7 +381,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                       ),
                       const SizedBox(height: 8),
                       GhostButton(
-                        label: 'Restore Latest Encrypted Cloud Backup',
+                        label: t.cloudRestoreBackupBtn,
                         icon: PhosphorIconsRegular.cloudArrowDown,
                         onTap: () {
                           if (!_busy) _restoreCloudBackup();
@@ -403,7 +400,7 @@ class _SyncSecurityScreenState extends State<SyncSecurityScreen> {
                               border: Border.all(color: gc.danger.withValues(alpha: 0.4)),
                             ),
                             child: Text(
-                              'Delete Cloud Account & Storage',
+                              t.cloudDeleteCloudBtn,
                               style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger),
                             ),
                           ),

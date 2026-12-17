@@ -707,7 +707,7 @@ class SettingsScreen extends StatelessWidget {
       case 'data':
         return [
           _linkGroup(gc, [
-              (PhosphorIconsRegular.cloudCheck, 'Cloud Sync & Encryption', () => fit.pushRoute('sync-security')),
+              (PhosphorIconsRegular.cloudCheck, t.cloudAndEncryption, () => fit.pushRoute('sync-security')),
               (PhosphorIconsRegular.arrowSquareIn, t.importFromApp, () => _openImportApps(context)),
               (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
@@ -818,10 +818,10 @@ class SettingsScreen extends StatelessWidget {
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
         ]),
-      _Category('cloud', PhosphorIconsRegular.cloudCheck, 'Cloud & Encryption', [
-        ('Encrypted Sync & Vault', PhosphorIconsRegular.shieldCheck),
-        ('Google & Email Sign-In', PhosphorIconsRegular.userCircle),
-        ('Recovery Key (Argon2id)', PhosphorIconsRegular.key),
+      _Category('cloud', PhosphorIconsRegular.cloudCheck, t.cloudAndEncryption, [
+        (t.cloudVaultRow, PhosphorIconsRegular.shieldCheck),
+        (t.cloudGoogleEmail, PhosphorIconsRegular.userCircle),
+        (t.cloudRecoveryKeyLabel, PhosphorIconsRegular.key),
       ]),
       _Category('data', PhosphorIconsRegular.database, _sectionTitle('data'), [
         (t.exportCsv, PhosphorIconsRegular.fileCsv),

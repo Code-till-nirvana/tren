@@ -253,14 +253,14 @@ class _ProfileScreenState extends State<ProfileScreen> with TickerProviderStateM
                                   Expanded(
                                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                       Text(
-                                        'Cloud Sync & E2EE Vault',
+                                        t.cloudSyncVault,
                                         style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text),
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
                                         auth.isSignedIn
-                                            ? '${auth.email ?? auth.displayName} · ${sync.pendingCount} pending'
-                                            : 'Guest Mode (Local-First) · ${sync.pendingCount} queued',
+                                            ? t.cloudProfileSignedMeta(auth.email ?? auth.displayName, sync.pendingCount)
+                                            : t.cloudProfileGuestMeta(sync.pendingCount),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: AppTheme.mono(11.5, color: gc.textSecondary),
