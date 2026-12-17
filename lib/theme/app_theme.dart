@@ -223,6 +223,7 @@ class AppTheme {
         color: color,
         letterSpacing: letterSpacing ?? -0.4,
         height: height,
+        decoration: TextDecoration.none,
       );
 
   /// UI Label / Heading typography (Plus Jakarta Sans).
@@ -241,6 +242,7 @@ class AppTheme {
         color: color,
         letterSpacing: letterSpacing,
         height: height,
+        decoration: TextDecoration.none,
       );
 
   /// Body / Editorial typography (Plus Jakarta Sans).
@@ -259,6 +261,7 @@ class AppTheme {
         color: color,
         letterSpacing: letterSpacing,
         height: height,
+        decoration: TextDecoration.none,
       );
 
   /// Precision Telemetry / Tabular Numeric typography (JetBrains Mono).
@@ -278,5 +281,6 @@ class AppTheme {
         color: color,
         letterSpacing: letterSpacing,
         height: height,
+        decoration: TextDecoration.none,
       );
 }

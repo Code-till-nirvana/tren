@@ -422,8 +422,12 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              width: 4,
-              color: done ? gc.sage : (rest != null ? gc.accent : gc.ember),
+              width: 3.5,
+              margin: const EdgeInsets.fromLTRB(14, 18, 0, 18),
+              decoration: BoxDecoration(
+                color: done ? gc.sage : (rest != null ? gc.accent : gc.ember),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
             Expanded(
               child: Padding(
