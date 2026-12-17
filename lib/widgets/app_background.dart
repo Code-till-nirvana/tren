@@ -1,4 +1,4 @@
-import 'dart:ui' as ui;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -53,89 +53,89 @@ class AppBackground extends StatelessWidget {
       child: RepaintBoundary(
         child: CustomPaint(
           size: Size.infinite,
-          painter: _BgPainter(pattern: pattern, color: gc.border, accent: gc.accent),
+          painter: _AthleticBgPainter(
+            pattern: pattern,
+            border: gc.border,
+            accent: gc.accent,
+            ember: gc.ember,
+          ),
         ),
       ),
     );
   }
 }
 
-class _BgPainter extends CustomPainter {
-  _BgPainter({required this.pattern, required this.color, required this.accent});
+class _AthleticBgPainter extends CustomPainter {
+  _AthleticBgPainter({
+    required this.pattern,
+    required this.border,
+    required this.accent,
+    required this.ember,
+  });
 
   final String pattern;
-  final Color color;
+  final Color border;
   final Color accent;
+  final Color ember;
 
   @override
   void paint(Canvas canvas, Size size) {
     final short = size.shortestSide;
-    final soft = Paint()
+
+    // Subtle ambient telemetry glow at top-right
+    final glow = Paint()
+      ..shader = RadialGradient(
+        colors: [accent.withValues(alpha: 0.08), Colors.transparent],
+      ).createShader(Rect.fromCircle(center: Offset(size.width * 0.86, size.height * 0.14), radius: short * 0.62));
+    canvas.drawRect(Offset.zero & size, glow);
+
+    final line = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 1.4
-      ..color = color.withValues(alpha: 0.36);
+      ..strokeWidth = 0.8
+      ..color = border.withValues(alpha: 0.24);
 
     if (pattern == 'flow') {
-      for (var i = 0; i < 5; i++) {
-        final y = size.height * (0.26 + i * 0.115);
-        final path = Path()
-          ..moveTo(-short * 0.12, y + short * 0.12)
-          ..cubicTo(size.width * 0.22, y - short * 0.32, size.width * 0.48, y + short * 0.32,
-              size.width * 0.74, y - short * 0.06)
-          ..cubicTo(size.width * 0.9, y - short * 0.24, size.width * 1.08, y - short * 0.1,
-              size.width * 1.14, y - short * 0.24);
-        soft
-          ..color = (i.isEven ? accent : color).withValues(alpha: i == 2 ? 0.22 : 0.11)
-          ..strokeWidth = i == 2 ? 2.2 : 1.1;
-        canvas.drawPath(path, soft);
+      // Precision architectural micro-grid + subtle kinetic diagonal
+      const step = 44.0;
+      for (double x = 0; x < size.width; x += step) {
+        canvas.drawLine(Offset(x, 0), Offset(x, size.height), line);
       }
-      final glow = Paint()
-        ..shader = RadialGradient(
-          colors: [accent.withValues(alpha: 0.10), Colors.transparent],
-        ).createShader(Rect.fromCircle(center: Offset(size.width * 0.78, size.height * 0.34), radius: short * 0.48));
-      canvas.drawRect(Offset.zero & size, glow);
+      for (double y = 0; y < size.height; y += step) {
+        canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
+      }
+      final sweep = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..color = ember.withValues(alpha: 0.08);
+      for (var i = 0; i < 3; i++) {
+        final y = size.height * (0.28 + i * 0.16);
+        canvas.drawLine(Offset(-20, y + 60), Offset(size.width + 20, y - 90), sweep);
+      }
       return;
     }
 
     if (pattern == 'contours') {
-      for (var i = 0; i < 11; i++) {
-        final inset = i * short * 0.055;
-        final rect = Rect.fromLTWH(
-          size.width * 0.12 + inset * 0.35,
-          size.height * 0.18 + inset,
-          size.width * 0.92 - inset * 0.45,
-          size.height * 0.72 - inset * 1.2,
-        );
-        final path = Path()
-          ..moveTo(rect.left, rect.bottom)
-          ..cubicTo(rect.left - short * 0.08, rect.top + short * 0.24,
-              rect.left + short * 0.28, rect.top - short * 0.08, rect.center.dx, rect.top)
-          ..cubicTo(rect.right - short * 0.22, rect.top + short * 0.04,
-              rect.right + short * 0.08, rect.bottom - short * 0.25, rect.right, rect.bottom);
-        soft
-          ..color = (i % 3 == 0 ? accent : color).withValues(alpha: i % 3 == 0 ? 0.14 : 0.10)
-          ..strokeWidth = 1.0;
-        canvas.drawPath(path, soft);
+      final center = Offset(size.width * 0.5, size.height * 0.25);
+      for (var i = 1; i <= 9; i++) {
+        final r = short * 0.14 * i;
+        line.color = (i % 3 == 0 ? accent : border).withValues(alpha: i % 3 == 0 ? 0.14 : 0.16);
+        canvas.drawCircle(center, r, line);
       }
       return;
     }
 
-    final center = Offset(size.width * 0.88, size.height * 0.08);
-    final radius = size.longestSide * 1.15;
-    for (var i = 0; i < 28; i++) {
-      final p = Offset(center.dx + radius * ui.lerpDouble(0.78, 1.0, i / 27)! * ui.lerpDouble(-0.92, 0.92, i / 27)!, center.dy + radius * (i / 27) * 0.92);
-      final path = Path()
-        ..moveTo(center.dx + short * 0.06, center.dy + short * 0.04)
-        ..quadraticBezierTo(center.dx + short * 0.12, p.dy * 0.38, p.dx, p.dy);
-      soft
-        ..color = (i % 4 == 0 ? accent : color).withValues(alpha: i % 4 == 0 ? 0.13 : 0.07)
-        ..strokeWidth = 1.0;
-      canvas.drawPath(path, soft);
+    // 'rays': angular athletic velocity vectors
+    final origin = Offset(size.width * 0.92, 0);
+    final reach = size.longestSide * 1.25;
+    for (var i = 0; i < 16; i++) {
+      final angle = math.pi * (0.52 + i * 0.032);
+      final end = origin + Offset(math.cos(angle) * reach, math.sin(angle) * reach);
+      line.color = (i % 4 == 0 ? accent : border).withValues(alpha: i % 4 == 0 ? 0.14 : 0.10);
+      canvas.drawLine(origin, end, line);
     }
   }
 
   @override
-  bool shouldRepaint(_BgPainter old) =>
-      old.pattern != pattern || old.color != color || old.accent != accent;
+  bool shouldRepaint(_AthleticBgPainter old) =>
+      old.pattern != pattern || old.border != border || old.accent != accent || old.ember != ember;
 }

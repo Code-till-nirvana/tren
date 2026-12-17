@@ -99,22 +99,21 @@ void main() {
     fit.persistNow();
   });
 
-  testWidgets('holding a tab lets the pill slide to another one', (tester) async {
+  testWidgets('tapping docked command bar tabs switches routes cleanly', (tester) async {
     await tester.pumpWidget(const TrenApp());
     await tester.pump();
 
-    final home = tester.getCenter(find.bySemanticsLabel(t.home));
-    final profile = tester.getCenter(find.bySemanticsLabel(t.profile.toUpperCase()));
-    final gesture = await tester.startGesture(home);
-    await tester.pump(const Duration(milliseconds: 700));
-    for (var i = 1; i <= 10; i++) {
-      await gesture.moveTo(Offset.lerp(home, profile, i / 10)!);
-      await tester.pump(const Duration(milliseconds: 16));
-    }
     expect(fit.route, 'home');
-    await gesture.up();
-    await tester.pump();
+    await tester.tap(find.bySemanticsLabel(t.profile.toUpperCase()));
+    await tester.pumpAndSettle();
     expect(fit.route, 'settings');
-    await tester.pump(const Duration(seconds: 1));
+
+    await tester.tap(find.bySemanticsLabel(t.progress));
+    await tester.pumpAndSettle();
+    expect(fit.route, 'progress');
+
+    await tester.tap(find.bySemanticsLabel(t.exercises));
+    await tester.pumpAndSettle();
+    expect(fit.route, 'exercises');
   });
 }
