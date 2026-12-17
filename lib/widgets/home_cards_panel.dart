@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
 
@@ -26,7 +27,11 @@ class HomeCardsPanel extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
         padding: const EdgeInsets.fromLTRB(18, 18, 14, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(TrenRadius.md),
+          border: Border.all(color: gc.border),
+        ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 2),

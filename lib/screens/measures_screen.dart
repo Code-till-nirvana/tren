@@ -9,6 +9,7 @@ import '../models/measure.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
@@ -96,7 +97,7 @@ class _MeasureReminder extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: on ? gc.ember : Colors.transparent,
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(TrenRadius.xs),
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -124,7 +125,11 @@ class _MeasureReminder extends StatelessWidget {
       const SizedBox(height: 10),
       Container(
         padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(TrenRadius.sm),
+          border: Border.all(color: gc.border),
+        ),
         child: Row(children: [
           for (final days in _kMeasureEvery)
             tab(days <= 0 ? t.photoEveryOff : '$days', current == days, () => fit.setMeasureEvery(days)),

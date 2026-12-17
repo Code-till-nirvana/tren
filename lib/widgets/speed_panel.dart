@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import 'ui_kit.dart';
 
 class SpeedPanel extends StatelessWidget {
@@ -20,7 +21,11 @@ class SpeedPanel extends StatelessWidget {
     final motion = rows.length > 1 && rows[1].$3;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(TrenRadius.md),
+        border: Border.all(color: gc.border),
+      ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
           flex: 11,

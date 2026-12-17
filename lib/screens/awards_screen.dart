@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/entrance.dart';
 import '../widgets/medal.dart';
 import '../widgets/medal_shelf.dart';
@@ -72,7 +73,11 @@ class _AwardsScreenState extends State<AwardsScreen> {
   Widget _summary(GymColors gc, int won, int total) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 18, 18),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(TrenRadius.md),
+        border: Border.all(color: gc.border),
+      ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(
           children: [
@@ -90,9 +95,9 @@ class _AwardsScreenState extends State<AwardsScreen> {
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     RollIn('$won',
-                        style: AppTheme.f(32, weight: FontWeight.w900, color: gc.text, letterSpacing: -1, height: 1)),
+                        style: AppTheme.mono(30, weight: FontWeight.w700, color: gc.text, height: 1)),
                     const SizedBox(width: 5),
-                    Text('/ $total', style: AppTheme.f(16, weight: FontWeight.w800, color: gc.textTertiary)),
+                    Text('/ $total', style: AppTheme.mono(15, weight: FontWeight.w700, color: gc.textTertiary)),
                   ],
                 )),
                 const SizedBox(height: 3),
@@ -184,8 +189,8 @@ class _AwardsScreenState extends State<AwardsScreen> {
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: pickable && shown ? gc.text.withValues(alpha: 0.6) : Colors.transparent, width: 1.5),
+            borderRadius: BorderRadius.circular(TrenRadius.md),
+            border: Border.all(color: pickable && shown ? gc.ember : gc.border, width: pickable && shown ? 1.5 : 1),
           ),
           child: Stack(
             children: [

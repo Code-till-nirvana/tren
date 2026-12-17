@@ -7,6 +7,7 @@ import '../models/exercise.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/tool_art.dart';
 import 'tool_detail_screen.dart';
 import '../widgets/ui_kit.dart';
@@ -91,7 +92,11 @@ class ToolsScreen extends StatelessWidget {
         width: 400,
         margin: const EdgeInsets.only(top: 26),
         padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),
-        decoration: BoxDecoration(color: gc.bgRaised.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(26)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(TrenRadius.md),
+          border: Border.all(color: gc.border),
+        ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           layoutBuilder: (current, previous) => Stack(
@@ -114,8 +119,8 @@ class ToolsScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent, width: 1.4),
+          borderRadius: BorderRadius.circular(TrenRadius.md),
+          border: Border.all(color: on ? gc.ember : gc.border, width: on ? 1.5 : 1),
         ),
         child: Row(children: [
           const SizedBox(width: 4),

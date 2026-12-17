@@ -7,6 +7,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
@@ -98,11 +99,15 @@ class _Totals extends StatelessWidget {
           const SizedBox(width: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(100)),
+            decoration: BoxDecoration(
+              color: gc.accentSoft,
+              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
+            ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(PhosphorIconsFill.trophy, size: 12, color: gc.accent),
               const SizedBox(width: 5),
-              Text('$records', style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.accent)),
+              Text('$records', style: AppTheme.mono(12.5, weight: FontWeight.w800, color: gc.accent)),
             ]),
           ),
         ],

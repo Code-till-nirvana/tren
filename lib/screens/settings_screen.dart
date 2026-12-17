@@ -27,6 +27,7 @@ import '../services/workout_import.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../services/nfc_tags.dart';
 import '../services/quick_tiles.dart';
 import 'help_topics.dart';
@@ -728,7 +729,11 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _card(GymColors gc, List<Widget> rows) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(TrenRadius.md),
+          border: Border.all(color: gc.border),
+        ),
         child: Column(children: rows),
       );
 
@@ -1071,8 +1076,9 @@ class SettingsScreen extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: (color ?? gc.text).withValues(alpha: 0.09),
-            shape: BoxShape.circle,
+            color: (color ?? gc.text).withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(TrenRadius.xs),
+            border: Border.all(color: (color ?? gc.text).withValues(alpha: 0.14)),
           ),
           child: Icon(icon, size: 17, color: color ?? gc.text),
         ),
@@ -1082,7 +1088,8 @@ class SettingsScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(TrenRadius.md),
+        border: Border.all(color: gc.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -2214,7 +2221,8 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               child: Container(
                 decoration: BoxDecoration(
                   color: gc.bgRaised2,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(TrenRadius.md),
+                  border: Border.all(color: gc.border),
                   image: DecorationImage(
                     image: banner == null ? kDefaultBanner : MemoryImage(banner),
                     fit: BoxFit.cover,
@@ -2236,7 +2244,11 @@ class _ProfileSheetState extends State<_ProfileSheet> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(color: sheet, shape: BoxShape.circle),
+                    decoration: BoxDecoration(
+                      color: sheet,
+                      borderRadius: BorderRadius.circular(TrenRadius.lg),
+                      border: Border.all(color: gc.border),
+                    ),
                     child: ProfileAvatar(size: 82),
                   ),
                   Positioned(right: 0, bottom: 2, child: chip(PhosphorIconsRegular.camera)),

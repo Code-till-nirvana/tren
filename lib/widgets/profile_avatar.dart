@@ -18,31 +18,41 @@ class ProfileAvatar extends StatelessWidget {
   Widget _avatar(BuildContext context) {
     final gc = context.gc;
     final bytes = fit.profilePhoto;
+    final radius = BorderRadius.circular((size * 0.24).clamp(6.0, 20.0));
+    final img = Image(
+      image: bytes != null ? MemoryImage(bytes) : defaultPhoto,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.high,
+      gaplessPlayback: true,
+      errorBuilder: (context, error, stackTrace) => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [gc.bgRaised2, gc.bg],
+          ),
+        ),
+        child: Icon(Icons.fitness_center, size: size * 0.46, color: gc.ember),
+      ),
+    );
     return Container(
       width: size,
       height: size,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: radius,
+      ),
       foregroundDecoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: gc.border),
+        borderRadius: radius,
+        border: Border.all(color: bytes == null ? gc.accent.withValues(alpha: 0.65) : gc.border, width: 1.5),
       ),
-      child: Image(
-        image: bytes != null ? MemoryImage(bytes) : defaultPhoto,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.high,
-        gaplessPlayback: true,
-        errorBuilder: (context, error, stackTrace) => DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF632B42), Color(0xFF17171C)],
+      child: bytes != null
+          ? img
+          : ColorFiltered(
+              colorFilter: ColorFilter.mode(gc.accent.withValues(alpha: 0.35), BlendMode.color),
+              child: img,
             ),
-          ),
-          child: Icon(Icons.fitness_center, size: size * 0.46, color: Colors.white.withValues(alpha: 0.92)),
-        ),
-      ),
     );
   }
 }

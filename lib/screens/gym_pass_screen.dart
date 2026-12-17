@@ -14,6 +14,7 @@ import '../services/quick_tiles.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/gym_pass_card.dart';
@@ -265,9 +266,10 @@ class _PassView extends StatelessWidget {
                 padding: EdgeInsets.all(pass.photo ? 14 : pass.square ? 22 : 20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(28),
+                  borderRadius: BorderRadius.circular(TrenRadius.lg),
+                  border: Border.all(color: gc.border),
                   boxShadow: [
-                    BoxShadow(color: passHue(pass.hue).withValues(alpha: 0.25), blurRadius: 60, spreadRadius: 4),
+                    BoxShadow(color: passHue(pass.hue).withValues(alpha: 0.25), blurRadius: 40, spreadRadius: 2),
                   ],
                 ),
                 child: SizedBox(
@@ -603,7 +605,8 @@ class _PassEditorState extends State<_PassEditor> {
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                     decoration: BoxDecoration(
                       color: f == _format ? gc.ember : gc.bgRaised2,
-                      borderRadius: BorderRadius.circular(100),
+                      borderRadius: BorderRadius.circular(TrenRadius.xs),
+                      border: Border.all(color: f == _format ? gc.ember : gc.border),
                     ),
                     child: Text(passFormatLabel(f),
                         style: AppTheme.f(12.5,

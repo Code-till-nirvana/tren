@@ -6,6 +6,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 
@@ -42,7 +43,7 @@ class StartSheet extends StatelessWidget {
           const SheetHandle(),
           const SizedBox(height: 16),
           Text(day == null ? t.startTitle : t.logTitle,
-              style: AppTheme.f(21, weight: FontWeight.w700, color: gc.text)),
+              style: AppTheme.d(22, weight: FontWeight.w700, color: gc.text)),
           const SizedBox(height: 4),
           Text(t.longDate(day ?? DateTime.now()),
               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
@@ -99,8 +100,8 @@ class StartSheet extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: gc.emberSoft,
-          border: Border.all(color: gc.ember.withValues(alpha: 0.4)),
-          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: gc.ember.withValues(alpha: 0.45)),
+          borderRadius: BorderRadius.circular(TrenRadius.md),
         ),
         child: Row(children: [
           Expanded(
@@ -108,25 +109,28 @@ class StartSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(day == null ? t.todaysRoutine : t.plannedRoutine,
-                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.brass, letterSpacing: 1.4)),
+                    style: AppTheme.mono(10, weight: FontWeight.w700, color: gc.ember, letterSpacing: 1.4)),
                 const SizedBox(height: 6),
                 Text(fit.routineTitle(r),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
+                    style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 2),
                 Text(_detail(r),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                    style: AppTheme.s(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ],
             ),
           ),
           const SizedBox(width: 12),
           Container(
-            width: 46,
-            height: 46,
-            decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: gc.ember,
+              borderRadius: BorderRadius.circular(TrenRadius.sm),
+            ),
             child: Icon(PhosphorIconsFill.play, size: 18, color: gc.onEmber),
           ),
         ]),

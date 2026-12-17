@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
@@ -33,7 +34,8 @@ class ToolDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(TrenRadius.md),
+            border: Border.all(color: gc.border),
           ),
           child: Column(children: [
             Text(t.result.toUpperCase(),

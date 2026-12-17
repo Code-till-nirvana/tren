@@ -11,6 +11,8 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
+import '../widgets/tren_brand_mark.dart';
 import '../widgets/celebration.dart';
 import '../widgets/check_in.dart';
 import '../widgets/dialogs.dart';
@@ -865,7 +867,11 @@ class SessionScreen extends StatelessWidget {
         if (fit.inSuperset) ...[
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+            decoration: BoxDecoration(
+              color: gc.bgRaised2,
+              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              border: Border.all(color: gc.border),
+            ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(fit.inJumpSet ? PhosphorIconsRegular.arrowsLeftRight : PhosphorIconsRegular.link,
                   size: 11, color: gc.brass),
@@ -888,7 +894,11 @@ class SessionScreen extends StatelessWidget {
         Row(children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
+            decoration: BoxDecoration(
+              color: gc.emberSoft,
+              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              border: Border.all(color: gc.ember.withValues(alpha: 0.3)),
+            ),
             child: Text(muscleLabel(ex?.primary ?? ''),
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.ember)),
           ),
@@ -903,7 +913,7 @@ class SessionScreen extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
+                    borderRadius: BorderRadius.circular(TrenRadius.xs),
                     border: Border.all(color: gc.border),
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -1388,7 +1398,7 @@ class SessionScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
             decoration: BoxDecoration(
               color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(100),
+              borderRadius: BorderRadius.circular(TrenRadius.sm),
               border: Border.all(color: gc.border),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -1856,7 +1866,8 @@ class SessionScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
               color: own == null ? gc.bgRaised : gc.accentSoft,
-              borderRadius: BorderRadius.circular(100),
+              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              border: Border.all(color: own == null ? gc.border : gc.accent.withValues(alpha: 0.35)),
             ),
             child: Text(value ?? t.restChange,
                 style: AppTheme.f(12.5, weight: FontWeight.w700, color: own == null ? gc.text : gc.accent)),
@@ -2293,31 +2304,31 @@ class SessionScreen extends StatelessWidget {
   Widget _nextRoutineCard(GymColors gc, Routine next) {
     final today = fit.routinesOn(DateTime.now());
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: gc.accent.withValues(alpha: 0.35), width: 1.2),
+        borderRadius: BorderRadius.circular(TrenRadius.md),
+        border: Border.all(color: gc.accent.withValues(alpha: 0.45), width: 1.2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(t.nextToday.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.4)),
+              style: AppTheme.mono(10, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.4)),
           const SizedBox(height: 7),
           Text(fit.routineTitle(next),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+              style: AppTheme.d(22, weight: FontWeight.w700, color: gc.text, height: 1.15)),
           const SizedBox(height: 5),
           Text(
               [
                 t.exerciseCount(next.exerciseIds.length),
                 if (today.length > 1) t.routineOfDay(today.indexOf(next) + 1, today.length),
               ].join(' · '),
-              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+              style: AppTheme.s(13, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 16),
-          PrimaryButton(label: t.startWorkout, icon: Ic.play, height: 52, onTap: fit.startNextRoutine),
+          PrimaryButton(label: t.startWorkout, icon: Ic.play, height: 50, onTap: fit.startNextRoutine),
         ],
       ),
     );
@@ -2408,69 +2419,67 @@ class SessionScreen extends StatelessWidget {
   Widget _finishHero(BuildContext context, GymColors gc,
       {required int prs, required int streak, required bool goalHit}) {
     final filed = fit.sessionRoutine == null ? fit.filedSession : null;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        decoration: BoxDecoration(
-          color: gc.bgRaised,
-
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Stack(
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(TrenRadius.lg),
+        border: Border.all(color: gc.border),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Positioned(
-              left: -45,
-              bottom: -45,
-              child: Container(
-                width: 150,
-                height: 150,
-                decoration: BoxDecoration(color: gc.accentSoft, shape: BoxShape.circle),
-              ),
-            ),
-            Positioned(
-              right: -14,
-              top: -6,
-              bottom: -6,
-              child: Opacity(
-                opacity: 0.45,
-                child: Image.asset('assets/icon/tren-logo-exact.png', fit: BoxFit.fitHeight),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            Container(width: 4, color: gc.ember),
+            Expanded(
+              child: Stack(
                 children: [
-                  Row(children: [
-                    Text(t.sessionComplete.toUpperCase(),
-                        style: AppTheme.f(11, weight: FontWeight.w600, color: gc.brass, letterSpacing: 1.4)),
-                    if (prs > 0) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration:
-                            BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(100)),
-                        child: Text(t.prCount(prs),
-                            style: AppTheme.f(10, weight: FontWeight.w700, color: gc.accent)),
-                      ),
-                    ],
-                  ]),
-                  const SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 210),
-                    child: Text(t.finishHeadline(prs: prs, streak: streak, goalHit: goalHit),
-                        style: AppTheme.f(28, weight: FontWeight.w700, color: gc.text, height: 1.05)),
+                  Positioned(
+                    right: 12,
+                    top: 12,
+                    child: const TrenBrandMark(size: 72, opacity: 0.25),
                   ),
-                  const SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 230),
-                    child: Text(t.finishBody(prs: prs, streak: streak, goalHit: goalHit),
-                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                  Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(children: [
+                          Text(t.sessionComplete.toUpperCase(),
+                              style: AppTheme.mono(10.5, weight: FontWeight.w700, color: gc.ember, letterSpacing: 1.4)),
+                          if (prs > 0) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: gc.accentSoft,
+                                borderRadius: BorderRadius.circular(TrenRadius.xs),
+                                border: Border.all(color: gc.accent.withValues(alpha: 0.4)),
+                              ),
+                              child: Text(t.prCount(prs),
+                                  style: AppTheme.mono(10, weight: FontWeight.w700, color: gc.accent)),
+                            ),
+                          ],
+                        ]),
+                        const SizedBox(height: 8),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 220),
+                          child: Text(t.finishHeadline(prs: prs, streak: streak, goalHit: goalHit),
+                              style: AppTheme.d(26, weight: FontWeight.w700, color: gc.text, height: 1.06)),
+                        ),
+                        const SizedBox(height: 8),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 240),
+                          child: Text(t.finishBody(prs: prs, streak: streak, goalHit: goalHit),
+                              style: AppTheme.s(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                        ),
+                        if (filed != null) ...[
+                          const SizedBox(height: 14),
+                          _namePill(context, gc, filed),
+                        ],
+                      ],
+                    ),
                   ),
-                  if (filed != null) ...[
-                    const SizedBox(height: 14),
-                    _namePill(context, gc, filed),
-                  ],
                 ],
               ),
             ),
@@ -2496,7 +2505,8 @@ class SessionScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
               color: name == null ? gc.bgRaised2 : gc.accentSoft,
-              borderRadius: BorderRadius.circular(100),
+              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              border: Border.all(color: name == null ? gc.border : gc.accent.withValues(alpha: 0.4)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(PhosphorIconsRegular.pencilSimple, size: 13, color: name == null ? gc.textSecondary : gc.accent),
@@ -2595,7 +2605,11 @@ class SessionScreen extends StatelessWidget {
             child: Container(
               height: 46,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: gc.sageSoft, borderRadius: BorderRadius.circular(100)),
+              decoration: BoxDecoration(
+                color: gc.sageSoft,
+                borderRadius: BorderRadius.circular(TrenRadius.sm),
+                border: Border.all(color: gc.sage.withValues(alpha: 0.35)),
+              ),
               child: Text(inRoutine ? t.levelUpSwap(fit.routineTitle(fit.sessionRoutine!)) : t.levelUpSee,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -3338,7 +3352,8 @@ class _HoldToUnlockState extends State<_HoldToUnlock> with SingleTickerProviderS
                 padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
                 decoration: BoxDecoration(
                   color: gc.emberSoft,
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(TrenRadius.sm),
+                  border: Border.all(color: gc.ember.withValues(alpha: 0.35)),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   SizedBox(
@@ -3557,7 +3572,8 @@ class _ExtrasCardState extends State<_ExtrasCard> {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: _added.contains(e.id) ? gc.sageSoft : gc.bgRaised2,
-                    borderRadius: BorderRadius.circular(100),
+                    borderRadius: BorderRadius.circular(TrenRadius.xs),
+                    border: Border.all(color: _added.contains(e.id) ? gc.sage.withValues(alpha: 0.35) : gc.border),
                   ),
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),

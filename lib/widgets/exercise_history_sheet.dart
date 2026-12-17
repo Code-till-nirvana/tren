@@ -8,6 +8,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import 'charts.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
@@ -146,7 +147,11 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+                    decoration: BoxDecoration(
+                      color: gc.bgRaised2,
+                      borderRadius: BorderRadius.circular(TrenRadius.sm),
+                      border: Border.all(color: gc.border),
+                    ),
                     child: Text(t.historyMore((_history.length - _shown).clamp(0, _page)),
                         style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
                   ),
@@ -289,7 +294,10 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                     decoration: BoxDecoration(
-                        color: up ? gc.sageSoft : gc.accentSoft, borderRadius: BorderRadius.circular(100)),
+                      color: up ? gc.sageSoft : gc.accentSoft,
+                      borderRadius: BorderRadius.circular(TrenRadius.xs),
+                      border: Border.all(color: (up ? gc.sage : gc.accent).withValues(alpha: 0.35)),
+                    ),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       Icon(delta >= 0 ? PhosphorIconsBold.trendUp : PhosphorIconsBold.trendDown,
                           size: 12, color: up ? gc.sage : gc.accent),

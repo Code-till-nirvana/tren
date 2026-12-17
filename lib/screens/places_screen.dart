@@ -8,6 +8,7 @@ import '../models/place.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
@@ -344,7 +345,7 @@ class PlacesScreen extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? gc.emberSoft : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(TrenRadius.xs),
             border: Border.all(color: on ? gc.ember : gc.border),
           ),
           child: Text(fmt(size),
@@ -369,7 +370,7 @@ class PlacesScreen extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: gc.bgRaised2,
-              borderRadius: BorderRadius.circular(100),
+              borderRadius: BorderRadius.circular(TrenRadius.xs),
               border: Border.all(color: gc.border),
             ),
             child: Icon(PhosphorIconsBold.plus, size: 13, color: gc.textSecondary),
@@ -391,7 +392,7 @@ class PlacesScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
             color: on ? gc.emberSoft : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(TrenRadius.xs),
             border: Border.all(color: on ? gc.ember : gc.border),
           ),
           child: Row(

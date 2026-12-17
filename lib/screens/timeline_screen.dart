@@ -10,6 +10,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/body_map.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/file_thumb.dart';
@@ -163,7 +164,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 height: 40,
                 decoration: BoxDecoration(
                   color: on ? gc.ember : Colors.transparent,
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(TrenRadius.xs),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -185,7 +186,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
       decoration: BoxDecoration(
         color: gc.bgRaised,
         border: Border.all(color: gc.border),
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: BorderRadius.circular(TrenRadius.sm),
       ),
       child: Row(
         children: [
@@ -485,7 +486,8 @@ class _TimelineScreenState extends State<TimelineScreen> {
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(TrenRadius.sm),
+            border: Border.all(color: gc.border),
           ),
           child: Row(
             children: [
@@ -534,7 +536,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? gc.ember : Colors.transparent,
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(TrenRadius.xs),
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,

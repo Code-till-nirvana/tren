@@ -10,6 +10,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/dialogs.dart';
@@ -159,7 +160,7 @@ class _MomentsScreenState extends State<MomentsScreen> {
         );
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(TrenRadius.md), border: Border.all(color: gc.border)),
       child: Row(children: [
         cell('${shots.length}', t.photosCard),
         cell('$month', t.momentsThisMonth),

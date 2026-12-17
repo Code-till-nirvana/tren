@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import 'dialogs.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
@@ -146,7 +147,11 @@ class _WeightStackSheetState extends State<_WeightStackSheet> {
                     onTap: () => _edit(i),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+                      decoration: BoxDecoration(
+                        color: gc.bgRaised2,
+                        borderRadius: BorderRadius.circular(TrenRadius.xs),
+                        border: Border.all(color: gc.border),
+                      ),
                       child: Text(_shown(_kg[i]),
                           style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)
                               .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
@@ -159,7 +164,8 @@ class _WeightStackSheetState extends State<_WeightStackSheet> {
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: gc.accentSoft,
-                      borderRadius: BorderRadius.circular(100),
+                      borderRadius: BorderRadius.circular(TrenRadius.xs),
+                      border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
                     ),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       Icon(PhosphorIconsBold.plus, size: 12, color: gc.accent),

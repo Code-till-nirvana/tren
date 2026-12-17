@@ -14,6 +14,7 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/body_map.dart';
 import '../widgets/check_in.dart';
 import '../widgets/charts.dart';
@@ -50,7 +51,7 @@ class ProgressScreen extends StatelessWidget {
           child: Text(t.progressTitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+              style: AppTheme.d(28, weight: FontWeight.w700, color: gc.text, height: 1.1)),
         ),
         const SizedBox(width: 12),
         _headerActions(context, gc),
@@ -97,7 +98,7 @@ class ProgressScreen extends StatelessWidget {
                   child: Text(t.progressTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+                      style: AppTheme.d(28, weight: FontWeight.w700, color: gc.text, height: 1.1)),
                 ),
                 const SizedBox(width: 12),
                 _headerActions(context, gc),
@@ -151,8 +152,8 @@ class ProgressScreen extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: gc.border.withValues(alpha: 0.6)),
+        borderRadius: BorderRadius.circular(TrenRadius.sm),
+        border: Border.all(color: gc.border),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (fit.sessions.isNotEmpty) ...[
@@ -188,15 +189,19 @@ class ProgressScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      decoration: BoxDecoration(
+        color: gc.bgRaised,
+        borderRadius: BorderRadius.circular(TrenRadius.md),
+        border: Border.all(color: gc.border),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
             Expanded(
               child: FitText(label.toUpperCase(),
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  style: AppTheme.mono(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3)),
             ),
             ?badge,
           ]),
@@ -208,10 +213,10 @@ class ProgressScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                RollIn(value, style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text)),
+                RollIn(value, style: AppTheme.mono(26, weight: FontWeight.w700, color: gc.text)),
                 if (unit.isNotEmpty) ...[
                   const SizedBox(width: 5),
-                  Text(unit, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                  Text(unit, style: AppTheme.mono(12, weight: FontWeight.w500, color: gc.textSecondary)),
                 ],
               ],
             )),

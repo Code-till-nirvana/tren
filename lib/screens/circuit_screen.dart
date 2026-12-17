@@ -14,6 +14,7 @@ import '../services/screen_awake.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
@@ -234,8 +235,12 @@ class _CircuitEditorState extends State<_CircuitEditor> {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(color: tone.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(100)),
-          child: Text('$label $value', style: AppTheme.f(12, weight: FontWeight.w700, color: tone)),
+          decoration: BoxDecoration(
+            color: tone.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(TrenRadius.xs),
+            border: Border.all(color: tone.withValues(alpha: 0.3)),
+          ),
+          child: Text('$label $value', style: AppTheme.mono(12, weight: FontWeight.w700, color: tone)),
         ),
       );
 
@@ -811,9 +816,13 @@ class _CircuitPlayerState extends State<_CircuitPlayer> {
         const SizedBox(width: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(TrenRadius.xs),
+            border: Border.all(color: gc.border),
+          ),
           child: Text(t.circuitRoundOf(phase.round, _c.rounds),
-              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
+              style: AppTheme.mono(12, weight: FontWeight.w700, color: gc.textSecondary)),
         ),
       ]),
       const SizedBox(height: 18),
@@ -857,7 +866,11 @@ class _CircuitPlayerState extends State<_CircuitPlayer> {
             key: ValueKey('${phase.kind}-${phase.step}'),
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+            decoration: BoxDecoration(
+              color: gc.bgRaised,
+              borderRadius: BorderRadius.circular(TrenRadius.lg),
+              border: Border.all(color: gc.border),
+            ),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               if (ex != null)
                 SizedBox(

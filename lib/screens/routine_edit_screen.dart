@@ -9,6 +9,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/tren_tokens.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -141,9 +142,9 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: gc.bgRaised2,
-                        borderRadius: BorderRadius.circular(100),
+                        borderRadius: BorderRadius.circular(TrenRadius.sm),
                         border: Border.all(color: gc.textTertiary.withValues(alpha: 0.45), width: 1.2),
-                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.28), blurRadius: 14, offset: const Offset(0, 4))],
+                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.24), blurRadius: 12, offset: const Offset(0, 4))],
                       ),
                       child: Text(titleCase(t.save), style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text)),
                     ),
@@ -1574,8 +1575,8 @@ class _ShareArt extends StatelessWidget {
             height: 80,
             decoration: BoxDecoration(
               color: gc.emberSoft,
-              borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: gc.bgRaised, width: 3),
+              borderRadius: BorderRadius.circular(TrenRadius.lg),
+              border: Border.all(color: gc.ember.withValues(alpha: 0.35), width: 1.5),
             ),
             child: Icon(PhosphorIconsFill.paperPlaneTilt, size: 34, color: gc.ember),
           ),
