@@ -1098,14 +1098,17 @@ class RoutinesScreen extends StatelessWidget {
     final gc = context.gc;
     showAppSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheet) => Container(
         padding: sheetPad(sheet),
         decoration: sheetDecoration(gc),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+        child: SingleChildScrollView(
+          physics: const ClampingScrollPhysics(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
             const SheetHandle(),
             const SizedBox(height: 16),
             SheetTitle(name, subtitle: t.routineCount(count)),
@@ -1147,7 +1150,8 @@ class RoutinesScreen extends StatelessWidget {
                 if (ok) fit.deleteGroup(name);
               }),
             ]),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1356,14 +1360,17 @@ void showRoutineMenu(BuildContext context, Routine r) {
   final gc = context.gc;
   showAppSheet<void>(
     context: context,
+    isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (sheet) => Container(
       padding: sheetPad(sheet),
       decoration: sheetDecoration(gc),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+      child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           const SheetHandle(),
           const SizedBox(height: 16),
           SheetTitle(fit.routineTitle(r), subtitle: t.exerciseCount(r.exerciseIds.length)),
@@ -1423,7 +1430,8 @@ void showRoutineMenu(BuildContext context, Routine r) {
               if (ok) fit.deleteRoutine(r.id);
             }),
           ]),
-        ],
+          ],
+        ),
       ),
     ),
   );

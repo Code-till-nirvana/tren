@@ -10,7 +10,6 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'exercise_media.dart';
 import 'glass.dart';
 import 'shimmer.dart';
@@ -96,7 +95,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
         color: gc.bgRaised,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(TrenRadius.lg),
+          borderRadius: BorderRadius.circular(28),
           side: BorderSide(color: gc.border),
         ),
         child: AnimatedBuilder(
@@ -278,7 +277,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
             height: 26,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              borderRadius: BorderRadius.circular(100),
               border: Border.all(color: gc.border),
             ),
             child: Icon(PhosphorIconsRegular.pushPin, size: 13, color: gc.textTertiary),
@@ -297,11 +296,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
           height: 26,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: gc.accentSoft,
-            borderRadius: BorderRadius.circular(TrenRadius.xs),
-            border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
-          ),
+          decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(100)),
           child: Text(_clock(ms), style: AppTheme.f(12, weight: FontWeight.w700, color: gc.accent)),
         ),
       );

@@ -334,7 +334,7 @@ class _EdgeBlurState extends State<EdgeBlur> {
         height: widget.height,
         child: Stack(
           children: [
-            if (!blurEffects)
+            if (!blurEffects || !fineEffects)
               const SizedBox.shrink()
             else if (program != null)
               for (final f in _layers(program, edgeBlurRaster.value ?? MediaQuery.devicePixelRatioOf(context)))

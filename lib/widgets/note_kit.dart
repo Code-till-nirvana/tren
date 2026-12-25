@@ -11,7 +11,6 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'exercise_media.dart';
 import 'exercise_preview.dart';
 import 'dialogs.dart';
@@ -345,7 +344,7 @@ class NoteFilterBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
             decoration: BoxDecoration(
               color: on ? color.withValues(alpha: 0.16) : gc.bgRaised,
-              borderRadius: BorderRadius.circular(TrenRadius.xs),
+              borderRadius: BorderRadius.circular(100),
               border: Border.all(color: on ? color : gc.border),
             ),
             child: Center(
@@ -514,8 +513,7 @@ class NoteCard extends StatelessWidget {
                             padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
                             decoration: BoxDecoration(
                               color: gc.text.withValues(alpha: 0.06),
-                              borderRadius: BorderRadius.circular(TrenRadius.xs),
-                              border: Border.all(color: gc.border),
+                              borderRadius: BorderRadius.circular(100),
                             ),
                             child: Row(mainAxisSize: MainAxisSize.min, children: [
                               Container(
@@ -785,11 +783,7 @@ class _NoteSheetView extends StatelessWidget {
               Flexible(
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(10, 6, 12, 6),
-                  decoration: BoxDecoration(
-                    color: gc.text.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(TrenRadius.xs),
-                    border: Border.all(color: gc.border),
-                  ),
+                  decoration: BoxDecoration(color: gc.text.withValues(alpha: 0.06), borderRadius: BorderRadius.circular(100)),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Container(
                       width: 9,

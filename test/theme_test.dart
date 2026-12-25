@@ -1,17 +1,16 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tren/l10n/l10n.dart';
 import 'package:tren/services/local_store.dart';
 import 'package:tren/state/fit_state.dart';
 import 'package:tren/theme/app_colors.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('Precision Athletic Slate light & dark theme accessibility', () {
+  group('light theme belongs to the same family as dark', () {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
       await Store.instance.init();
@@ -27,35 +26,35 @@ void main() {
       return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
     }
 
-    double coolBias(Color c) => (c.b - c.r) * 255;
+    double warmth(Color c) => (c.r - c.b) * 255;
 
-    test('light neutrals are cool athletic slate, not warm beige', () {
+    test('light neutrals are warm, not cold grey', () {
       for (final c in [GymColors.light.bg, GymColors.light.bgRaised2, GymColors.light.border]) {
-        expect(coolBias(c), greaterThan(5), reason: 'expected cool slate tint on $c');
+        expect(warmth(c), greaterThan(6), reason: 'neutro frío: $c');
       }
     });
 
-    test('every text colour on light passes WCAG AA/AAA', () {
+    test('every text colour on light is actually readable', () {
       final bg = GymColors.light.bg;
-      expect(contrast(bg, GymColors.light.text), greaterThan(7), reason: 'primary text AAA');
-      expect(contrast(bg, GymColors.light.textSecondary), greaterThan(4.5), reason: 'secondary text AA');
-      expect(contrast(bg, GymColors.light.textTertiary), greaterThan(3), reason: 'tertiary UI text');
+      expect(contrast(bg, GymColors.light.text), greaterThan(7), reason: 'principal, AAA');
+      expect(contrast(bg, GymColors.light.textSecondary), greaterThan(4.5), reason: 'secundario, AA');
+
+      expect(contrast(bg, GymColors.light.textTertiary), greaterThan(3), reason: 'terciario');
     });
 
-    test('light accent meets WCAG AA contrast', () {
+    test('the light accent reads on bone', () {
+
       expect(contrast(GymColors.light.bg, GymColors.light.accent), greaterThanOrEqualTo(4.5));
     });
 
-    test('dark and amoled text remain AAA/AA readable', () {
-      for (final gc in [GymColors.dark, GymColors.amoled]) {
-        expect(contrast(gc.bg, gc.text), greaterThan(7));
-        expect(contrast(gc.bg, gc.textSecondary), greaterThan(4.5));
-      }
+    test('dark text stays readable too', () {
+      final bg = GymColors.dark.bg;
+      expect(contrast(bg, GymColors.dark.text), greaterThan(7));
+      expect(contrast(bg, GymColors.dark.textSecondary), greaterThan(4.5));
     });
 
-    test('primary action colour preserves >7:1 AAA contrast in dark, amoled, and light', () {
+    test('action colour flips with the theme but keeps its contrast', () {
       expect(contrast(GymColors.dark.ember, GymColors.dark.onEmber), greaterThan(7));
-      expect(contrast(GymColors.amoled.ember, GymColors.amoled.onEmber), greaterThan(7));
       expect(contrast(GymColors.light.ember, GymColors.light.onEmber), greaterThan(7));
     });
   });

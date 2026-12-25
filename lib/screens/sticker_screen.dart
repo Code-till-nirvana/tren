@@ -16,8 +16,6 @@ import '../services/gallery.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
-import '../widgets/tren_brand_mark.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/ui_kit.dart';
 
@@ -404,7 +402,14 @@ class _Sticker extends StatelessWidget {
     );
   }
 
-  Widget _mark({double size = 12}) => TrenBrandMark(size: size + 10);
+  Widget _mark({double size = 12}) => Image.asset(
+        'assets/icon/tren-logo-exact.png',
+        width: size * 4.2,
+        height: size + 5,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
+        semanticLabel: 'TREN',
+      );
 
   Widget _kicker(String text) =>
       Text(text.toUpperCase(), style: _s(10.5, FontWeight.w800, alpha: 0.75, spacing: 2.2));
@@ -426,7 +431,7 @@ class _Sticker extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         decoration: BoxDecoration(
           color: (_light ? Colors.black : Colors.white).withValues(alpha: 0.34),
-          borderRadius: BorderRadius.circular(TrenRadius.md),
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(color: color.withValues(alpha: 0.18)),
         ),
         child: child,

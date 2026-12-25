@@ -7,20 +7,19 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'rolling_text.dart';
 import 'svg_icon.dart';
 
-const kSheetRadius = TrenRadius.sheet;
+const kSheetRadius = 26.0;
 
 BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
       color: gc.bgRaised,
-      border: Border.all(color: gc.border),
+      border: Border.all(color: gc.border.withValues(alpha: 0.6)),
       borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
     );
 
 ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
-      side: BorderSide(color: gc.border),
+      side: BorderSide(color: gc.border.withValues(alpha: 0.6)),
       borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
     );
 
@@ -76,12 +75,12 @@ class FloatingActions extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [gc.bgRaised.withValues(alpha: 0), gc.bgRaised.withValues(alpha: 0.96)],
+                  colors: [gc.bgRaised.withValues(alpha: 0), gc.bgRaised.withValues(alpha: 0.92)],
                 ),
               ),
             ),
           ),
-          ColoredBox(color: gc.bgRaised.withValues(alpha: 0.96), child: actions),
+          ColoredBox(color: gc.bgRaised.withValues(alpha: 0.92), child: actions),
         ]),
       ),
     ]);
@@ -95,32 +94,16 @@ class SectionLabel extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 3,
-            height: 11,
-            margin: const EdgeInsetsDirectional.only(end: 7),
-            decoration: BoxDecoration(
-              color: color ?? context.gc.accent,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          Flexible(
-            child: Text(
-              text.toUpperCase(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: kickerStyle(context.gc, color: color),
-            ),
-          ),
-        ],
+  Widget build(BuildContext context) => Text(
+        text.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: kickerStyle(context.gc, color: color),
       );
 }
 
 TextStyle kickerStyle(GymColors gc, {Color? color}) =>
-    AppTheme.mono(10.5, weight: FontWeight.w700, color: color ?? gc.textTertiary, letterSpacing: 1.4);
+    AppTheme.f(10.5, weight: FontWeight.w700, color: color ?? gc.textTertiary, letterSpacing: 1.4);
 
 class Ltr extends StatelessWidget {
   const Ltr({super.key, required this.child});
@@ -135,8 +118,8 @@ class SoftCard extends StatelessWidget {
   const SoftCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(18),
-    this.radius = TrenRadius.md,
+    this.padding = const EdgeInsets.all(20),
+    this.radius = 18,
     this.borderColor,
     this.color,
     this.clip = false,
@@ -189,14 +172,13 @@ class SearchField extends StatelessWidget {
     final gc = context.gc;
     return Container(
       height: 48,
-      padding: const EdgeInsets.only(left: 14, right: 6),
+      padding: const EdgeInsets.only(left: 16, right: 6),
       decoration: BoxDecoration(
         color: color ?? gc.bgRaised,
-        borderRadius: BorderRadius.circular(TrenRadius.sm),
-        border: Border.all(color: gc.border),
+        borderRadius: BorderRadius.circular(100),
       ),
       child: Row(children: [
-        SvgPathIcon(Ic.search, size: 16, color: gc.accent),
+        SvgPathIcon(Ic.search, size: 16, color: gc.textSecondary),
         const SizedBox(width: 10),
         Expanded(
           child: TextField(
@@ -204,13 +186,10 @@ class SearchField extends StatelessWidget {
             controller: controller,
             onChanged: onChanged,
             style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
-            cursorColor: gc.ember,
+            cursorColor: gc.accent,
             decoration: InputDecoration(
               isCollapsed: true,
-              filled: false,
               border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
               hintText: hint,
               hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary),
             ),
@@ -234,12 +213,9 @@ class SearchField extends StatelessWidget {
                       height: 48,
                       child: Center(
                         child: Container(
-                          width: 22,
-                          height: 22,
-                          decoration: BoxDecoration(
-                            color: gc.bgRaised2,
-                            borderRadius: BorderRadius.circular(TrenRadius.xs),
-                          ),
+                          width: 20,
+                          height: 20,
+                          decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
                           child: Center(child: SvgPathIcon(Ic.close, size: 10, color: gc.textSecondary)),
                         ),
                       ),
@@ -261,22 +237,22 @@ class TinySwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return AnimatedContainer(
-      duration: TrenMotion.fast,
-      width: 46,
+      duration: const Duration(milliseconds: 140),
+      width: 44,
       height: 26,
       padding: const EdgeInsets.all(3),
       alignment: on ? Alignment.centerRight : Alignment.centerLeft,
       decoration: BoxDecoration(
         color: on ? gc.ember : gc.bgRaised2,
-        borderRadius: BorderRadius.circular(TrenRadius.xs),
+        borderRadius: BorderRadius.circular(100),
         border: Border.all(color: on ? gc.ember : gc.border),
       ),
       child: Container(
-        width: 18,
-        height: 18,
+        width: 20,
+        height: 20,
         decoration: BoxDecoration(
           color: on ? gc.onEmber : gc.textTertiary,
-          borderRadius: BorderRadius.circular(5),
+          shape: BoxShape.circle,
         ),
       ),
     );
@@ -313,8 +289,8 @@ class _PressableState extends State<Pressable> {
       onTapCancel: () => _set(false),
       child: AnimatedScale(
         scale: _down ? widget.scale : 1,
-        duration: Duration(milliseconds: _down ? 85 : 220),
-        curve: _down ? Curves.easeOut : TrenMotion.spring,
+        duration: Duration(milliseconds: _down ? 90 : 260),
+        curve: _down ? Curves.easeOut : Curves.easeOutBack,
         child: widget.child,
       ),
     );
@@ -337,17 +313,16 @@ class GhostButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: 46,
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(TrenRadius.sm),
-          border: Border.all(color: gc.border),
+          color: context.gc.bgRaised2,
+          borderRadius: BorderRadius.circular(100),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: gc.accent),
+            Icon(icon, size: 16, color: gc.ember),
             const SizedBox(width: 8),
             Flexible(
               child: Text(titleCase(label),
@@ -371,11 +346,11 @@ class SheetHandle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
         child: Container(
-          width: 44,
+          width: 40,
           height: 4,
           margin: margin,
           decoration: BoxDecoration(
-            color: color ?? context.gc.border,
+            color: color ?? context.gc.bgRaised2,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -394,7 +369,7 @@ class SheetTitle extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(text, textAlign: TextAlign.center, style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text, height: 1.15)),
+        Text(text, textAlign: TextAlign.center, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.2)),
         if (subtitle != null) ...[
           const SizedBox(height: 5),
           Text(subtitle!,
@@ -437,7 +412,7 @@ class OptionGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final divider = Divider(height: 1, thickness: 1, indent: 14, endIndent: 14, color: gc.border);
+    final divider = Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border);
     final Widget body = scroll
         ? ListView.separated(
             shrinkWrap: true,
@@ -455,14 +430,9 @@ class OptionGroup extends StatelessWidget {
               ],
             ],
           );
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: gc.bgRaised2,
-        borderRadius: BorderRadius.circular(TrenRadius.md),
-        border: Border.all(color: gc.border),
-      ),
-      child: body,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: ColoredBox(color: gc.bgRaised2, child: body),
     );
   }
 }
@@ -512,7 +482,7 @@ class _OptionRow extends StatelessWidget {
               ),
               if (o.selected) ...[
                 const SizedBox(width: 10),
-                Icon(PhosphorIconsFill.checkSquare, size: 18, color: gc.ember),
+                Icon(PhosphorIconsFill.checkCircle, size: 18, color: gc.ember),
               ],
               if (o.trailing != null) ...[
                 const SizedBox(width: 6),
@@ -532,7 +502,7 @@ class RoundAction extends StatelessWidget {
     required this.child,
     required this.onTap,
     this.label,
-    this.size = 38,
+    this.size = 36,
     this.filled = false,
   });
 
@@ -553,7 +523,7 @@ class RoundAction extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           color: filled ? gc.ember : gc.bgRaised,
-          borderRadius: BorderRadius.circular(TrenRadius.sm),
+          shape: BoxShape.circle,
           border: Border.all(color: filled ? gc.ember : gc.border),
         ),
         child: Center(child: child),
@@ -582,7 +552,7 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     required this.onBack,
     this.subtitle,
-    this.titleSize = 21,
+    this.titleSize = 20,
     this.titleSpacing = 2,
     this.actions = const [],
     this.badge,
@@ -638,19 +608,19 @@ class BetaTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = context.gc.accent;
+    final tone = context.gc.bg.computeLuminance() < 0.5 ? const Color(0xFFD08CF2) : const Color(0xFF9333C4);
     return Container(
-      padding: EdgeInsetsDirectional.fromSTEB(small ? 6 : 7, small ? 2 : 3, small ? 7 : 8, small ? 2 : 3),
+      padding: EdgeInsetsDirectional.fromSTEB(small ? 5 : 6, small ? 2 : 3, small ? 6 : 7, small ? 2 : 3),
       decoration: BoxDecoration(
-        color: tone.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(TrenRadius.xs),
-        border: Border.all(color: tone.withValues(alpha: 0.45), width: 0.9),
+        color: tone.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: tone.withValues(alpha: 0.5), width: 0.8),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(PhosphorIconsFill.flask, size: small ? 9 : 10.5, color: tone),
-        const SizedBox(width: 4),
+        const SizedBox(width: 3),
         Text(label.toUpperCase(),
-            style: AppTheme.mono(small ? 8.5 : 9.5, weight: FontWeight.w700, color: tone, letterSpacing: 1.0, height: 1.1)),
+            style: AppTheme.f(small ? 8.5 : 9.5, weight: FontWeight.w800, color: tone, letterSpacing: 1.1, height: 1.1)),
       ]),
     );
   }
@@ -667,7 +637,7 @@ ReorderItemProxyDecorator liftedRow(double radius) => (child, _, animation) => A
       builder: (context, kid) {
         final t = Curves.easeOutCubic.transform(animation.value);
         return Transform.scale(
-          scale: 1 + 0.025 * t,
+          scale: 1 + 0.03 * t,
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radius),
@@ -717,7 +687,7 @@ class ScreenTitle extends StatelessWidget {
   final double spacing;
   @override
   Widget build(BuildContext context) =>
-      MarqueeText(titleCase(text), style: AppTheme.d(size, weight: FontWeight.w700, color: context.gc.text));
+      MarqueeText(titleCase(text), style: AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text));
 }
 
 class MarqueeText extends StatefulWidget {
@@ -827,14 +797,14 @@ class _MarqueeTextState extends State<MarqueeText> with SingleTickerProviderStat
 }
 
 class Kicker extends StatelessWidget {
-  const Kicker(this.text, {super.key, required this.color, this.size = 11.5, this.spacing = 2.4});
+  const Kicker(this.text, {super.key, required this.color, this.size = 12, this.spacing = 3});
   final String text;
   final Color color;
   final double size;
   final double spacing;
   @override
   Widget build(BuildContext context) =>
-      Text(text, style: AppTheme.mono(size, weight: FontWeight.w700, color: color, letterSpacing: spacing));
+      Text(text, style: AppTheme.f(size, weight: FontWeight.w600, color: color, letterSpacing: spacing));
 }
 
 class StepperControl extends StatelessWidget {
@@ -846,9 +816,9 @@ class StepperControl extends StatelessWidget {
     this.onEdit,
     this.onLongPress,
     this.minWidth = 70,
-    this.btnSize = 32,
-    this.gap = 12,
-    this.fontSize = 15.5,
+    this.btnSize = 30,
+    this.gap = 14,
+    this.fontSize = 16,
     this.btnRadius = 8,
   });
 
@@ -871,19 +841,15 @@ class StepperControl extends StatelessWidget {
           child: Container(
             width: btnSize,
             height: btnSize,
-            decoration: BoxDecoration(
-              color: gc.bgRaised2,
-              borderRadius: BorderRadius.circular(btnRadius),
-              border: Border.all(color: gc.border),
-            ),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
             alignment: Alignment.center,
-            child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w600)),
+            child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
           ),
         );
     Widget label = Container(
       constraints: BoxConstraints(minWidth: minWidth),
       alignment: Alignment.center,
-      child: RollingText(value, style: AppTheme.mono(fontSize, weight: FontWeight.w700, color: gc.text)),
+      child: RollingText(value, style: AppTheme.f(fontSize, weight: FontWeight.w700, color: gc.text)),
     );
     if (onEdit != null) {
       label = GestureDetector(behavior: HitTestBehavior.opaque, onTap: onEdit, onLongPress: onLongPress, child: label);
@@ -910,7 +876,8 @@ class ToolRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SoftCard(
-      radius: TrenRadius.md,
+      radius: 22,
+      borderColor: Colors.transparent,
       padding: EdgeInsets.zero,
       child: _line(context),
     );
@@ -927,7 +894,7 @@ class ToolRow extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(
-                  child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text))),
+                  child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
               const SizedBox(width: 12),
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: math.max(0.0, box.maxWidth - 84)),
@@ -949,19 +916,17 @@ class ToolGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: ColoredBox(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(TrenRadius.md),
-        border: Border.all(color: gc.border),
+        child: Column(children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
+            rows[i]._line(context),
+          ],
+        ]),
       ),
-      child: Column(children: [
-        for (var i = 0; i < rows.length; i++) ...[
-          if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border),
-          rows[i]._line(context),
-        ],
-      ]),
     );
   }
 }
@@ -984,14 +949,10 @@ class SegToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final picked = options.indexWhere((o) => o.selected);
-    const motion = Duration(milliseconds: 260);
+    const motion = Duration(milliseconds: 320);
     return Container(
       padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: gc.bgRaised2,
-        borderRadius: BorderRadius.circular(TrenRadius.sm),
-        border: Border.all(color: gc.border),
-      ),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
       child: IntrinsicWidth(
         child: Stack(
           children: [
@@ -999,16 +960,13 @@ class SegToggle extends StatelessWidget {
               Positioned.fill(
                 child: AnimatedAlign(
                   duration: motion,
-                  curve: TrenMotion.easeOut,
+                  curve: Curves.easeOutCubic,
                   alignment: Alignment(options.length < 2 ? 0 : -1 + 2 * picked / (options.length - 1), 0),
                   child: FractionallySizedBox(
                     widthFactor: 1 / options.length,
                     heightFactor: 1,
                     child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: gc.ember,
-                        borderRadius: BorderRadius.circular(TrenRadius.xs),
-                      ),
+                      decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
                     ),
                   ),
                 ),
@@ -1027,10 +985,10 @@ class SegToggle extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
                         child: AnimatedDefaultTextStyle(
                           duration: motion,
-                          curve: TrenMotion.easeOut,
+                          curve: Curves.easeOutCubic,
                           textAlign: TextAlign.center,
                           style: AppTheme.f(fontSize,
-                              weight: FontWeight.w700, color: o.selected ? gc.onEmber : gc.textSecondary),
+                              weight: FontWeight.w600, color: o.selected ? gc.onEmber : gc.textSecondary),
                           child: Text(o.label, maxLines: 1, softWrap: false),
                         ),
                       ),
@@ -1115,15 +1073,12 @@ class Pill extends StatelessWidget {
       scale: 0.94,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(TrenRadius.xs),
-        ),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(100)),
         child: Align(
           widthFactor: 1,
           heightFactor: 1,
           child: Text(titleCase(label),
-              style: AppTheme.f(fontSize, weight: FontWeight.w700, color: fg)),
+              style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg)),
         ),
       ),
     );
@@ -1156,10 +1111,7 @@ class PrimaryButton extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: height,
-        decoration: BoxDecoration(
-          color: bg ?? gc.ember,
-          borderRadius: BorderRadius.circular(TrenRadius.sm),
-        ),
+        decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(100)),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -1173,7 +1125,7 @@ class PrimaryButton extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Text(titleCase(label),
                     maxLines: 1,
-                    style: AppTheme.d(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
+                    style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
               ),
             ),
           ],
@@ -1196,8 +1148,8 @@ class FavoriteStar extends StatelessWidget {
       height: 18,
       child: Stack(children: [
         if (on)
-          SvgPathIcon(const [IconPath('M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z', fill: true)], size: 18, color: gc.ember),
-        SvgPathIcon(Ic.star, size: 18, color: on ? gc.ember : gc.textSecondary),
+          SvgPathIcon(const [IconPath('M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z', fill: true)], size: 18, color: gc.accent),
+        SvgPathIcon(Ic.star, size: 18, color: on ? gc.accent : gc.textSecondary),
       ]),
     );
   }

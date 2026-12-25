@@ -7,7 +7,6 @@ import '../models/exercise.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../widgets/body_map.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -99,17 +98,16 @@ class _TrainScreenState extends State<TrainScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(t.step1.toUpperCase(),
-            style: AppTheme.mono(10.5,
-                weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.5)),
+            style: AppTheme.f(10.5,
+                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
         const SizedBox(height: 4),
-        Text(t.chooseFocus, style: AppTheme.d(28, weight: FontWeight.w700, color: gc.text)),
-        const SizedBox(height: 16),
+        Text(t.chooseFocus, style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text)),
+        const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(TrenRadius.md),
-            border: Border.all(color: gc.border),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: BodyMap(
             selected: fit.selectedMuscles.toSet(),
@@ -161,16 +159,12 @@ class _TrainScreenState extends State<TrainScreen> {
         onTap: () => fit.startKindWorkout(kind),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(TrenRadius.md),
-            border: Border.all(color: gc.border),
-          ),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 36,
               height: 36,
-              decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(TrenRadius.xs)),
+              decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(12)),
               child: Icon(icon, size: 19, color: gc.accent),
             ),
             const SizedBox(height: 14),
@@ -183,14 +177,10 @@ class _TrainScreenState extends State<TrainScreen> {
 
   Widget _chip(GymColors gc, String id) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-      decoration: BoxDecoration(
-        color: gc.emberSoft,
-        borderRadius: BorderRadius.circular(TrenRadius.xs),
-        border: Border.all(color: gc.ember.withValues(alpha: 0.45)),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(t.muscle(id), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.ember)),
+        Text(t.muscle(id), style: AppTheme.f(13, weight: FontWeight.w600, color: gc.ember)),
         const SizedBox(width: 6),
         GestureDetector(
           onTap: () => fit.toggleMuscle(id),
@@ -334,14 +324,13 @@ class _TrainScreenState extends State<TrainScreen> {
         Expanded(
           child: Container(
             height: 48,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
               color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(TrenRadius.sm),
-              border: Border.all(color: gc.border),
+              borderRadius: BorderRadius.circular(100),
             ),
             child: Row(children: [
-              SvgPathIcon(Ic.search, size: 16, color: gc.accent),
+              SvgPathIcon(Ic.search, size: 16, color: gc.textSecondary),
               const SizedBox(width: 10),
               Expanded(
                 child: TextField(
@@ -487,8 +476,8 @@ class _TrainScreenState extends State<TrainScreen> {
             height: 26,
             decoration: BoxDecoration(
               color: picked ? gc.ember : Colors.transparent,
-              borderRadius: BorderRadius.circular(TrenRadius.xs),
-              border: Border.all(color: picked ? gc.ember : gc.textTertiary, width: 1.8),
+              shape: BoxShape.circle,
+              border: Border.all(color: picked ? gc.ember : gc.textTertiary, width: 2),
             ),
             child: picked ? Center(child: SvgPathIcon(Ic.checkBold, size: 13, color: gc.onEmber)) : null,
           ),

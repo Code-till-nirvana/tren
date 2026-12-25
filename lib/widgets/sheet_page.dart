@@ -97,7 +97,7 @@ class _SheetPageState extends State<SheetPage> {
                 builder: (context, child) {
                   final p = (_y / header).clamp(0.0, 1.0);
                   Widget layer = child!;
-                  if (p > 0.01 && fit.blurOn) {
+                  if (p > 0.01 && fit.blurOn && fit.fineOn) {
                     layer = ImageFiltered(
                       imageFilter: ui.ImageFilter.blur(sigmaX: 6 * p, sigmaY: 6 * p),
                       child: layer,

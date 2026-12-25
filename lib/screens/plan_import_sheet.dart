@@ -12,7 +12,6 @@ import '../services/plan_share.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/ui_kit.dart';
@@ -272,11 +271,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          decoration: BoxDecoration(
-            color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(TrenRadius.sm),
-            border: Border.all(color: gc.border),
-          ),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, size: 15, color: gc.text),
             const SizedBox(width: 7),
@@ -294,11 +289,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: gc.bgRaised2,
-        borderRadius: BorderRadius.circular(TrenRadius.md),
-        border: Border.all(color: gc.border),
-      ),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
       child: Row(children: [
         Container(
           width: 38,
@@ -327,11 +318,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-            decoration: BoxDecoration(
-              color: gc.sageSoft,
-              borderRadius: BorderRadius.circular(TrenRadius.xs),
-              border: Border.all(color: gc.sage.withValues(alpha: 0.35)),
-            ),
+            decoration: BoxDecoration(color: gc.sageSoft, borderRadius: BorderRadius.circular(100)),
             child: Text(t.importOwned, style: AppTheme.f(11, weight: FontWeight.w700, color: gc.sage)),
           ),
         ],

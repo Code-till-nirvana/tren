@@ -7,7 +7,6 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../widgets/entrance.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/tren_brand_mark.dart';
@@ -74,10 +73,6 @@ class AboutScreen extends StatelessWidget {
             Text(t.aboutBlurb,
                 textAlign: TextAlign.center,
                 style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.6)),
-            const SizedBox(height: 8),
-            Text(t.basedOnGymManeByInlitX,
-                textAlign: TextAlign.center,
-                style: AppTheme.f(10.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.5)),
           ];
 
   Widget _developerCredit(GymColors gc) => Material(
@@ -142,32 +137,16 @@ class AboutScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: gc.bgRaised,
         borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: gc.ember.withValues(alpha: 0.28)),
       ),
       child: Stack(
         children: [
+          Positioned.fill(child: TrenBannerBackdrop(gc: gc)),
           Positioned(
-            left: -46,
-            bottom: -56,
-            child: Container(
-              width: 162,
-              height: 162,
-              decoration: BoxDecoration(color: gc.accentSoft, shape: BoxShape.circle),
-            ),
-          ),
-          Positioned(
-            left: 128,
-            top: -42,
-            child: Container(
-              width: 88,
-              height: 88,
-              decoration: BoxDecoration(color: gc.emberSoft, shape: BoxShape.circle),
-            ),
-          ),
-          Positioned(
-            right: 6,
-            top: 14,
-            bottom: 14,
-            child: const TrenBrandMark(),
+            right: 10,
+            top: 12,
+            bottom: 12,
+            child: const TrenBrandMark(size: 154),
           ),
           Padding(
             padding: const EdgeInsets.all(22),
@@ -176,17 +155,16 @@ class AboutScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text('TREN',
-                    style: AppTheme.d(33, weight: FontWeight.w800, color: gc.text, letterSpacing: 1.4)),
+                    style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
                   decoration: BoxDecoration(
                     color: gc.bgRaised2,
-                    borderRadius: BorderRadius.circular(TrenRadius.xs),
-                    border: Border.all(color: gc.border),
+                    borderRadius: BorderRadius.circular(100),
                   ),
                   child: Text(t.version(kAppVersion),
-                      style: AppTheme.mono(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
                 ),
               ],
             ),
@@ -201,8 +179,7 @@ class AboutScreen extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(TrenRadius.md),
-        border: Border.all(color: gc.border),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         children: [

@@ -115,7 +115,7 @@ class FitState extends FitCore
         profile.handle = kDefaultHandle;
       }
 
-      themePref = _themeFrom(data, fallback: 'dark');
+      themePref = _themeFrom(data, fallback: 'amoled');
       units = data['units'] as String? ?? 'kg';
       lengthUnits = FitCore._lengthFrom(data['lengthUnits']);
 
@@ -818,6 +818,7 @@ class FitState extends FitCore
     sessionPicks.clear();
     selectedMuscles.clear();
     profile = Profile();
+    themePref = 'amoled';
     showFocus = true;
     textSize = 'normal';
     calmMotion = false;
@@ -1453,8 +1454,6 @@ class FitState extends FitCore
         closeExerciseDetail();
       case 'about':
         backFromAbout();
-      case 'sync-security':
-        popRoute(fallback: 'settings');
       case 'tools':
         backFromTools();
       case 'tools-detail':

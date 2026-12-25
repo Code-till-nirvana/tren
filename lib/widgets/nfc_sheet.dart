@@ -13,7 +13,6 @@ import '../services/nfc_tags.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'tren_brand_mark.dart';
 import 'exercise_media.dart';
 import 'glass.dart';
 import 'svg_icon.dart';
@@ -103,7 +102,8 @@ class _Sticker extends StatelessWidget {
               Center(
                 child: Padding(
                   padding: EdgeInsets.all(size * 0.17),
-                  child: TrenBrandMark(size: size * 0.66),
+                  child: Image.asset('assets/icon/tren-logo-exact.png',
+                      color: const Color(0xFF1C1411), colorBlendMode: BlendMode.srcIn, fit: BoxFit.contain),
                 ),
               ),
             ]),
@@ -374,7 +374,8 @@ class _PhoneBack extends StatelessWidget {
             ),
           ),
           Center(
-            child: TrenBrandMark(size: w * 0.34, opacity: 0.25),
+            child: Image.asset('assets/icon/tren-logo-exact.png',
+                height: w * 0.3, color: Colors.white.withValues(alpha: 0.2), colorBlendMode: BlendMode.srcIn),
           ),
         ]),
       ),

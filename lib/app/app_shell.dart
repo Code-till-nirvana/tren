@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -9,7 +10,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
-import '../screens/awards_screen.dart';
 import '../screens/compare_screen.dart';
 import '../screens/exercise_detail_screen.dart';
 import '../screens/exercises_screen.dart';
@@ -17,21 +17,21 @@ import '../screens/gym_pass_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/measures_screen.dart';
-import '../screens/moments_screen.dart';
 import '../screens/note_edit_screen.dart';
 import '../screens/notes_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
 import '../screens/plan_import_sheet.dart';
-import '../screens/profile_screen.dart';
 import '../screens/progress_screen.dart';
 import '../screens/recovery_screen.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
 import '../screens/session_screen.dart';
-import '../screens/settings_screen.dart';
 import '../screens/start_sheet.dart';
-import '../screens/sync_security_screen.dart';
+import '../screens/awards_screen.dart';
+import '../screens/moments_screen.dart';
+import '../screens/profile_screen.dart';
+import '../screens/settings_screen.dart';
 import '../screens/timeline_screen.dart';
 import '../screens/tool_detail_screen.dart';
 import '../screens/tools_screen.dart';
@@ -42,15 +42,13 @@ import '../services/incoming_share.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../widgets/app_background.dart';
 import '../widgets/award_celebration.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/rest_glow.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
-import '../widgets/rest_glow.dart';
 import '../widgets/start_countdown.dart';
-import '../widgets/tren_brand_mark.dart';
 import '../widgets/ui_kit.dart';
 import 'desktop.dart';
 
@@ -75,13 +73,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'tools-detail',
   };
 
-  static const _dockHeight = 66.0;
-  static const _pillSpace = 62.0;
+  static const _pillSpace = 68.0;
   static const _firstAwardWait = Duration(milliseconds: 4000);
   static const _nextAwardWait = Duration(milliseconds: 6000);
 
   String _lastRoute = fit.route;
   int _lastDepth = fit.routeDepth;
+  int _routeSeq = 0;
   bool _sideways = false;
   bool _forward = true;
   AwardId? _celebrating;
@@ -91,16 +89,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   late final AnimationController _collapse;
   bool _collapsed = false;
   int _restTick = fit.restDoneTick;
-  final _snap = SnapshotController();
   final _appKey = GlobalKey();
   ui.Image? _blurred;
   bool _blurQueued = false;
-  Timer? _blurAgain;
 
   @override
   void initState() {
     super.initState();
-    _collapse = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+    _collapse = AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
     WidgetsBinding.instance.addObserver(this);
     sheetRecede.addListener(_syncBlurSnap);
     fit.addListener(_fitChanged);
@@ -183,6 +179,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
   }
 
+  Timer? _blurAgain;
+
+
   void _syncBlurSnap() {
     final p = sheetRecede.value;
     if (p <= 0.001 || !blurEffects) {
@@ -206,7 +205,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         edgeBlurRaster.value = null;
         return;
       }
-      final scale = fineEffects ? 0.5 : 0.3;
+      final scale = fineEffects ? 0.5 : 0.22;
       final ratio = MediaQuery.devicePixelRatioOf(context) * scale;
       if (edgeBlurRaster.value != ratio) {
         edgeBlurRaster.value = ratio;
@@ -222,11 +221,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         final small = box.toImageSync(pixelRatio: ratio);
         final sigma = 2 * ratio;
         final recorder = ui.PictureRecorder();
-        Canvas(recorder).drawImage(
-          small,
-          Offset.zero,
-          Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma, tileMode: TileMode.mirror),
-        );
+        Canvas(recorder).drawImage(small, Offset.zero,
+            Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma, tileMode: TileMode.mirror));
         final soft = recorder.endRecording().toImageSync(small.width, small.height);
         small.dispose();
         final old = _blurred;
@@ -245,7 +241,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     _blurAgain?.cancel();
     _blurred?.dispose();
     fit.removeListener(_fitChanged);
-    _snap.dispose();
     _collapse.dispose();
     fit.removeListener(_restOver);
     fit.removeListener(_offerIncoming);
@@ -302,9 +297,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         }
         final wide = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
         final parked = fit.sessionParked && fit.showNav && !wide;
-        final bottomPad = MediaQuery.viewInsetsOf(context).bottom > 0
-            ? 0.0
-            : MediaQuery.viewPaddingOf(context).bottom + (fit.showNav && !wide ? _dockHeight : 0) + (parked ? _pillSpace : 0);
 
         return PopScope(
           canPop: false,
@@ -327,138 +319,155 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: fit.dark ? _overlayDark : _overlayLight,
             child: ColoredBox(
-              color: fit.dark ? TrenPrimitives.slate950 : TrenPrimitives.slate200,
+              color: fit.themePref == 'amoled'
+                  ? Colors.black
+                  : (fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E)),
               child: ValueListenableBuilder<double>(
-                valueListenable: sheetRecede,
-                child: RepaintBoundary(
-                  key: _appKey,
-                  child: BackdropGroup(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: SnapshotWidget(
-                            controller: _snap,
-                            mode: SnapshotMode.permissive,
-                            autoresize: true,
-                            child: Stack(children: [
-                              Positioned.fill(child: ColoredBox(color: context.gc.bg)),
-                              Positioned.fill(
-                                child: AppBackground(
-                                  pattern: fit.bgPattern,
-                                  photo: fit.bgPhotoPath,
-                                  dim: fit.bgDim,
-                                ),
-                              ),
-                              Scaffold(
-                                backgroundColor: Colors.transparent,
-                                body: Padding(
-                                  padding: EdgeInsetsDirectional.only(
-                                    start: wide ? DesktopScope.sidebarWidth : 0,
-                                    bottom: bottomPad,
-                                  ),
-                                  child: DesktopScope(
-                                    wide: wide,
-                                    child: NotificationListener<ScrollNotification>(
-                                      onNotification: _onScroll,
-                                      child: RepaintBoundary(child: _animatedScreen()),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        ),
-                        if (wide)
-                          const PositionedDirectional(
-                            start: 16,
-                            top: 16,
-                            bottom: 16,
-                            width: DesktopScope.sidebarWidth - 32,
-                            child: Material(type: MaterialType.transparency, child: _Sidebar()),
-                          ),
-                        PositionedDirectional(
-                          start: wide ? DesktopScope.sidebarWidth : 0,
-                          end: 0,
-                          top: 0,
-                          child: _blurTop.contains(fit.route)
-                              ? _CollapsedBar(progress: _collapse, title: _compactTitle())
-                              : const SizedBox.shrink(),
-                        ),
-                        if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
-                          if (parked)
-                            Positioned(
-                              left: 16,
-                              right: 16,
-                              bottom: _dockHeight + 10 + MediaQuery.viewPaddingOf(context).bottom,
-                              child: const _ParkedBanner(),
-                            ),
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            child: RepaintBoundary(
-                              child: Directionality(
-                                textDirection: TextDirection.ltr,
-                                child: _TrenDockBar(height: _dockHeight),
-                              ),
-                            ),
-                          ),
-                        ],
-                        if (fit.countdownUntil != null && fit.session != null)
-                          Positioned.fill(
-                            child: StartCountdown(key: ValueKey(fit.countdownUntil), until: fit.countdownUntil!),
-                          ),
-                        if (fit.route != 'session' && _celebrating != null)
-                          Positioned.fill(
-                            child: AwardCelebration(
-                              key: ValueKey(_celebrating),
-                              id: _celebrating!,
-                              onClose: _closeCelebration,
-                            ),
-                          ),
-                      ],
+              valueListenable: sheetRecede,
+              child: RepaintBoundary(
+              key: _appKey,
+              child: BackdropGroup(
+              child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Stack(children: [
+                    Positioned.fill(child: ColoredBox(color: context.gc.bg)),
+                    Positioned.fill(
+                      child: AppBackground(
+                        pattern: fit.bgPattern,
+                        photo: fit.bgPhotoPath,
+                        dim: fit.bgDim,
+                      ),
                     ),
-                  ),
-                ),
-                builder: (context, p, app) => Stack(fit: StackFit.expand, children: [
-                  Transform.scale(
-                    scale: 1 - 0.06 * p,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24 * p),
-                      clipBehavior: p > 0.001 ? Clip.antiAlias : Clip.none,
-                      child: Stack(children: [
-                        app!,
-                        if (_blurred != null && blurEffects && p > 0.01)
-                          Positioned.fill(
-                            child: IgnorePointer(child: CustomPaint(painter: _SoftCopy(_blurred!, p))),
+                    Scaffold(
+                      backgroundColor: Colors.transparent,
+                      body: Padding(
+                        padding: EdgeInsetsDirectional.only(
+                            start: wide ? DesktopScope.sidebarWidth : 0,
+                            bottom: (MediaQuery.viewInsetsOf(context).bottom > 0
+                                    ? 0
+                                    : MediaQuery.viewPaddingOf(context).bottom) +
+                                (parked ? _pillSpace : 0)),
+                        child: DesktopScope(
+                          wide: wide,
+                          child: NotificationListener<ScrollNotification>(
+                            onNotification: _onScroll,
+                            child: RepaintBoundary(child: _animatedScreen()),
                           ),
-                        if (p > 0.01)
-                          Positioned.fill(
-                            child: IgnorePointer(
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(24 * p),
-                                  border: Border.all(color: context.gc.border.withValues(alpha: p), width: 1.2),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ]),
-                    ),
-                  ),
-                  if (p > 0.001)
-                    IgnorePointer(
-                      child: CustomPaint(
-                        painter: _Corners(
-                          scale: 1 - 0.06 * p,
-                          radius: 24 * p,
-                          color: fit.dark ? TrenPrimitives.slate950 : TrenPrimitives.slate200,
                         ),
                       ),
                     ),
-                  if (fit.restGlow) Positioned.fill(child: RestGlow(tick: fit.restDoneTick)),
-                ]),
+                  ]),
+                ),
+                if (wide)
+                  const PositionedDirectional(
+                    start: 16,
+                    top: 16,
+                    bottom: 16,
+                    width: DesktopScope.sidebarWidth - 32,
+                    child: Material(type: MaterialType.transparency, child: _Sidebar()),
+                  ),
+                PositionedDirectional(
+                  start: wide ? DesktopScope.sidebarWidth : 0,
+                  end: 0,
+                  top: 0,
+                  child: _blurTop.contains(fit.route)
+                      ? _CollapsedBar(progress: _collapse, title: _compactTitle())
+                      : const SizedBox.shrink(),
+                ),
+                if (fit.showNav && !wide)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: EdgeBlur(
+                        top: false, height: 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0)),
+                  ),
+                if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
+                  Positioned(
+                    left: 24,
+                    right: 24,
+                    bottom: 18 + MediaQuery.viewPaddingOf(context).bottom,
+                    child: RepaintBoundary(
+                      child: Directionality(textDirection: TextDirection.ltr, child: _NavBar()),
+                    ),
+                  ),
+                  Positioned(
+                    left: 24,
+                    right: 24,
+                    bottom: 18 + _NavBarState.height + 10 + MediaQuery.viewPaddingOf(context).bottom,
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 320),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      transitionBuilder: (child, a) => FadeTransition(
+                        opacity: a,
+                        child: SlideTransition(
+                          position: Tween(begin: const Offset(0, 0.4), end: Offset.zero).animate(a),
+                          child: child,
+                        ),
+                      ),
+                      child: parked ? const _ParkedPill() : const SizedBox(width: double.infinity),
+                    ),
+                  ),
+                ],
+                if (fit.countdownUntil != null && fit.session != null)
+                  Positioned.fill(
+                    child: StartCountdown(key: ValueKey(fit.countdownUntil), until: fit.countdownUntil!),
+                  ),
+                if (fit.route != 'session' && _celebrating != null)
+                  Positioned.fill(
+                    child: AwardCelebration(
+                      key: ValueKey(_celebrating),
+                      id: _celebrating!,
+                      onClose: _closeCelebration,
+                    ),
+                  ),
+              ],
               ),
+            ),
+            ),
+              builder: (context, p, app) => Stack(fit: StackFit.expand, children: [
+                Transform.scale(
+                scale: 1 - 0.08 * p,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(32 * p),
+                  clipBehavior: p > 0.001 ? Clip.antiAlias : Clip.none,
+                  child: Stack(children: [
+                    app!,
+                    if (_blurred != null && blurEffects && p > 0.01)
+                      Positioned.fill(
+                        child: IgnorePointer(child: CustomPaint(painter: _SoftCopy(_blurred!, p))),
+                      ),
+                    if (p > 0.01)
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(32 * p),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.10 * p), width: 1.2),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ),
+              ),
+                if (p > 0.001)
+                  IgnorePointer(
+                    child: CustomPaint(
+                      painter: _Corners(
+                        scale: 1 - 0.08 * p,
+                        radius: 32 * p,
+                        color: fit.themePref == 'amoled'
+                            ? Colors.black
+                            : (fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E)),
+                      ),
+                    ),
+                  ),
+                if (fit.restGlow) Positioned.fill(child: RestGlow(tick: fit.restDoneTick)),
+              ]),
+            ),
             ),
           ),
         );
@@ -479,31 +488,34 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     if (route != _lastRoute) {
       _collapsed = false;
       _collapse.value = 0;
-      final from = _TrenDockBar._routes.indexOf(_lastRoute);
-      final to = _TrenDockBar._routes.indexOf(route);
+      final from = _NavBarState._routes.indexOf(_lastRoute);
+      final to = _NavBarState._routes.indexOf(route);
       _sideways = from >= 0 && to >= 0;
       _forward = _sideways ? to > from : fit.routeDepth >= _lastDepth;
       _lastRoute = route;
       _lastDepth = fit.routeDepth;
+      _routeSeq++;
     }
     final sideways = _sideways;
     final dir = _forward ? 1.0 : -1.0;
+    final pageKey = ValueKey('${route}_$_routeSeq');
 
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 360),
-      switchInCurve: const Interval(0.3, 1, curve: Curves.easeOutCubic),
-      switchOutCurve: const Interval(0.7, 1, curve: Curves.easeInCubic),
+      duration: const Duration(milliseconds: 240),
+      switchInCurve: const Interval(0.45, 1, curve: Curves.easeOutCubic),
+      switchOutCurve: const Interval(0.6, 1, curve: Curves.easeInCubic),
       transitionBuilder: (child, animation) {
-        final incoming = (child.key as ValueKey?)?.value == fit.route;
+        final incoming = child.key == pageKey;
         return AnimatedBuilder(
+          key: child.key,
           animation: animation,
           child: child,
           builder: (_, inner) {
             final v = animation.value.clamp(0.0, 1.0);
             final away = 1 - v;
             final shift = sideways
-                ? Offset((incoming ? 24 : -16) * dir * away, 0)
-                : Offset(0, incoming ? 18 * dir * away : -6 * dir * away);
+                ? Offset((incoming ? 18 : -12) * dir * away, 0)
+                : Offset(0, incoming ? 14 * dir * away : -6 * dir * away);
             return Opacity(
               opacity: v,
               child: Transform.translate(
@@ -520,7 +532,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           if (currentChild != null) Positioned.fill(key: currentChild.key, child: currentChild),
         ],
       ),
-      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: _screen())),
+      child: KeyedSubtree(key: pageKey, child: _DesktopPage(route: fit.route, child: _screen())),
     );
   }
 
@@ -567,8 +579,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return GymPassScreen();
       case 'about':
         return AboutScreen();
-      case 'sync-security':
-        return const SyncSecurityScreen();
       case 'routines':
         return RoutinesScreen();
       case 'ai-plan':
@@ -634,34 +644,45 @@ class _CollapsedBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.viewPaddingOf(context).top;
-    final gc = context.gc;
+    final blur = EdgeBlur(height: top + 64, sigma: 14);
     return AnimatedBuilder(
       animation: progress,
       builder: (context, _) {
         final p = _ease.transform(progress.value.clamp(0.0, 1.0));
         if (p <= 0.001) return const SizedBox.shrink();
+        final soft = math.sin(p * math.pi) * 7;
         return IgnorePointer(
-          child: Opacity(
-            opacity: p,
-            child: Container(
-              height: top + 52,
-              padding: EdgeInsets.fromLTRB(68, top + 12, 68, 10),
-              decoration: BoxDecoration(
-                color: gc.navBg,
-                border: Border(bottom: BorderSide(color: gc.border)),
-              ),
-              alignment: Alignment.center,
-              child: title == null
-                  ? const SizedBox.shrink()
-                  : Text(
-                      titleCase(title!),
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.d(15.5, weight: FontWeight.w700, color: gc.text)
-                          .copyWith(decoration: TextDecoration.none),
+          child: Stack(
+            children: [
+              p >= 0.999 ? blur : Opacity(opacity: p, child: blur),
+              if (title != null)
+                Positioned(
+                  left: 72,
+                  right: 72,
+                  top: top + 14,
+                  child: Opacity(
+                    opacity: p,
+                    child: Transform.translate(
+                      offset: Offset(0, 10 * (1 - p)),
+                      child: Transform.scale(
+                        scale: 1.22 - 0.22 * p,
+                        child: ImageFiltered(
+                          enabled: soft > 0.3,
+                          imageFilter: ui.ImageFilter.blur(sigmaX: soft, sigmaY: soft),
+                          child: Text(
+                            titleCase(title!),
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.f(15.5, weight: FontWeight.w800, color: context.gc.text, letterSpacing: -0.2)
+                                .copyWith(decoration: TextDecoration.none),
+                          ),
+                        ),
+                      ),
                     ),
-            ),
+                  ),
+                ),
+            ],
           ),
         );
       },
@@ -669,8 +690,8 @@ class _CollapsedBar extends StatelessWidget {
   }
 }
 
-class _ParkedBanner extends StatelessWidget {
-  const _ParkedBanner();
+class _ParkedPill extends StatelessWidget {
+  const _ParkedPill();
 
   @override
   Widget build(BuildContext context) {
@@ -678,65 +699,53 @@ class _ParkedBanner extends StatelessWidget {
     final ex = fit.currentExercise;
     return Pressable(
       onTap: fit.stepBackIntoSession,
-      scale: 0.98,
+      scale: 0.97,
       child: Semantics(
         button: true,
         label: t.resumeWorkout,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+        child: DecoratedBox(
           decoration: BoxDecoration(
-            color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(TrenRadius.md),
-            border: Border.all(color: gc.ember.withValues(alpha: 0.6)),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 16, offset: const Offset(0, 6))],
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 10))],
           ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: Row(children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(2)),
-              ),
-              const SizedBox(width: 10),
+          child: GlassSurface(
+            radius: 22,
+            blur: 16,
+            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            child: Material(
+              type: MaterialType.transparency,
+              child: Row(children: [
               Expanded(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      t.paused.toUpperCase(),
-                      style: AppTheme.mono(9.5, weight: FontWeight.w700, color: gc.ember, letterSpacing: 1.3),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      ex == null ? '' : t.catalogName(ex.id, ex.name),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text),
-                    ),
+                    Text(t.paused,
+                        style: AppTheme.f(10.5,
+                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
+                    const SizedBox(height: 2),
+                    Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               ValueListenableBuilder<int>(
                 valueListenable: fit.clock,
-                builder: (_, _, _) => Text(
-                  fit.elapsedLabel,
-                  style: AppTheme.mono(13, weight: FontWeight.w700, color: gc.textSecondary),
-                ),
+                builder: (_, _, _) =>
+                    Text(fit.elapsedLabel, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textSecondary)),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: gc.ember,
-                  borderRadius: BorderRadius.circular(TrenRadius.xs),
-                ),
-                child: Icon(PhosphorIconsFill.play, size: 15, color: gc.onEmber),
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
+                child: Icon(PhosphorIconsFill.play, size: 16, color: gc.onEmber),
               ),
-            ]),
+              ]),
+            ),
           ),
         ),
       ),
@@ -757,179 +766,333 @@ void playWorkout(BuildContext context) {
   showStartSheet(context);
 }
 
-/// Edge-docked Precision Athletic Command Bar replacing the old floating pill navigation.
-class _TrenDockBar extends StatelessWidget {
-  const _TrenDockBar({required this.height});
+class _NavBar extends StatefulWidget {
+  const _NavBar();
 
-  final double height;
+  @override
+  State<_NavBar> createState() => _NavBarState();
+}
+
+class _NavBarState extends State<_NavBar> {
+  static const height = 68.0;
+  static const _iw = 58.0;
+  static const _fabW = 48.0;
   static const _routes = ['home', 'progress', 'exercises', 'settings'];
 
+  double? _dragX;
+  int? _hover;
+  int? _pressed;
+  double _slotW = 0;
+  double _gap = 0;
+
   int get _selectedIndex {
+    if (_hover != null) return _hover!;
     final i = _routes.indexOf(fit.route);
     return i < 0 ? 0 : i;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    final bottom = MediaQuery.viewPaddingOf(context).bottom;
-    final idx = _selectedIndex;
+  double _slotX(int i) => switch (i) {
+        0 => 0,
+        1 => _iw + _gap,
+        2 => 2 * _iw + 3 * _gap + _fabW,
+        _ => 3 * _iw + 4 * _gap + _fabW,
+      };
 
-    return Container(
-      height: height + bottom,
-      padding: EdgeInsets.only(bottom: bottom, left: 6, right: 6),
-      decoration: BoxDecoration(
-        color: gc.navBg,
-        border: Border(top: BorderSide(color: gc.border)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _DockTab(
-            label: titleCase(t.home),
-            semanticLabel: t.home,
-            icon: PhosphorIconsRegular.squaresFour,
-            iconFill: PhosphorIconsFill.squaresFour,
-            selected: idx == 0,
-            onTap: fit.goHome,
-          ),
-          _DockTab(
-            label: titleCase(t.progress),
-            semanticLabel: t.progress,
-            icon: PhosphorIconsRegular.chartBar,
-            iconFill: PhosphorIconsFill.chartBar,
-            selected: idx == 1,
-            onTap: fit.goProgress,
-          ),
-          _DockTrainButton(
-            onTap: () => playWorkout(context),
-            onLongPress: () => showStartSheet(context),
-          ),
-          _DockTab(
-            label: titleCase(t.exercises),
-            semanticLabel: t.exercises,
-            icon: PhosphorIconsRegular.barbell,
-            iconFill: PhosphorIconsFill.barbell,
-            selected: idx == 2,
-            onTap: fit.goExercises,
-          ),
-          _DockTab(
-            label: titleCase(t.profile),
-            semanticLabel: t.profile.toUpperCase(),
-            icon: PhosphorIconsRegular.user,
-            iconFill: PhosphorIconsFill.user,
-            selected: idx == 3,
-            onTap: fit.goSettings,
-          ),
-        ],
-      ),
-    );
+  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goSettings][i]();
+
+  int _nearest(double x) {
+    var best = 0;
+    for (var i = 1; i < 4; i++) {
+      if ((_slotX(i) + _iw / 2 - x).abs() < (_slotX(best) + _iw / 2 - x).abs()) best = i;
+    }
+    return best;
   }
-}
 
-class _DockTab extends StatelessWidget {
-  const _DockTab({
-    required this.label,
-    required this.semanticLabel,
-    required this.icon,
-    required this.iconFill,
-    required this.selected,
-    required this.onTap,
-  });
+  void _dragTo(double x) {
+    final near = _nearest(x);
+    if (near != _hover) HapticFeedback.selectionClick();
+    setState(() {
+      _dragX = x.clamp(_iw / 2, _slotW - _iw / 2);
+      _hover = near;
+    });
+  }
 
-  final String label;
-  final String semanticLabel;
-  final IconData icon;
-  final IconData iconFill;
-  final bool selected;
-  final VoidCallback onTap;
+  void _dragEnd() {
+    final target = _hover;
+    setState(() {
+      _dragX = null;
+      _hover = null;
+    });
+    if (target != null && target != _routes.indexOf(fit.route)) _go(target);
+  }
 
   @override
   Widget build(BuildContext context) {
+
+    return SizedBox(height: height, child: _bar(context, height));
+  }
+
+  Widget _bar(BuildContext context, double h) {
     final gc = context.gc;
-    return Expanded(
-      child: Semantics(
-        button: true,
-        selected: selected,
-        excludeSemantics: true,
-        label: semanticLabel,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
-            if (!selected) HapticFeedback.selectionClick();
-            onTap();
-          },
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+    return LayoutBuilder(
+        builder: (context, c) {
+          _slotW = c.maxWidth - 28;
+          _gap = ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, 40.0);
+          final drag = _dragX;
+
+          return Stack(
+            clipBehavior: Clip.none,
             children: [
-              AnimatedContainer(
-                duration: TrenMotion.fast,
-                curve: TrenMotion.easeOut,
-                width: selected ? 26 : 0,
-                height: 2.5,
-                margin: const EdgeInsets.only(bottom: 5),
-                decoration: BoxDecoration(
-                  color: selected ? gc.ember : Colors.transparent,
-                  borderRadius: BorderRadius.circular(2),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(h / 2),
+                    boxShadow: [
+                      BoxShadow(color: const Color(0x66000000), blurRadius: 28, offset: const Offset(0, 10)),
+                    ],
+                  ),
+                  child: GlassSurface(
+                    radius: h / 2,
+                    blur: 30,
+                    tint: fit.dark ? const Color(0xFF131313).withValues(alpha: 0.72) : null,
+                    child: const SizedBox.expand(),
+                  ),
                 ),
               ),
-              Icon(
-                selected ? iconFill : icon,
-                size: 21,
-                color: selected ? gc.ember : gc.textSecondary,
+              Positioned(
+                left: 14,
+                right: 14,
+                top: 0,
+                bottom: 0,
+                child: _LiquidPill(
+                  left: _slotX(_selectedIndex) - _gap * 0.2,
+                  dragLeft: drag == null ? null : drag - _iw / 2 - _gap * 0.2,
+                  width: _iw + _gap * 0.4,
+                  color: gc.text.withValues(alpha: fit.dark ? 0.13 : 0.08),
+                ),
               ),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(
-                  10.5,
-                  weight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? gc.text : gc.textTertiary,
+              Positioned(
+                left: 14,
+                right: 14,
+                top: 0,
+                bottom: 0,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onHorizontalDragStart: (d) {
+                    final fab = 2 * _iw + 2 * _gap + _fabW / 2;
+                    if ((d.localPosition.dx - fab).abs() < _fabW / 2 + 4) return;
+                    HapticFeedback.selectionClick();
+                    _dragTo(d.localPosition.dx);
+                  },
+                  onHorizontalDragUpdate: (d) {
+                    if (_dragX != null) _dragTo(d.localPosition.dx);
+                  },
+                  onHorizontalDragEnd: (_) {
+                    if (_dragX != null) _dragEnd();
+                  },
+                  onHorizontalDragCancel: () {
+                    if (_dragX != null) _dragEnd();
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _item(context, 0, PhosphorIconsRegular.house, PhosphorIconsFill.house, t.home, fit.goHome),
+                      _item(context, 1, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
+                          fit.goProgress),
+                      _fab(context),
+                      _item(context, 2, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises,
+                          fit.goExercises),
+                      _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
+                          fit.goSettings),
+                    ],
+                  ),
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
+          );
+        },
+      );
   }
-}
 
-class _DockTrainButton extends StatelessWidget {
-  const _DockTrainButton({required this.onTap, required this.onLongPress});
-
-  final VoidCallback onTap;
-  final VoidCallback onLongPress;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _item(BuildContext context, int index, IconData icon, IconData iconFill, String label, VoidCallback onTap) {
     final gc = context.gc;
-    return Expanded(
-      child: Center(
-        child: Pressable(
-          onTap: onTap,
-          onLongPress: onLongPress,
-          scale: 0.92,
-          child: Semantics(
-            button: true,
-            label: t.startWorkout,
-            child: Container(
-              width: 54,
-              height: 44,
-              decoration: BoxDecoration(
-                color: gc.ember,
-                borderRadius: BorderRadius.circular(TrenRadius.sm),
-                boxShadow: [
-                  BoxShadow(color: gc.emberShadow, blurRadius: 14, offset: const Offset(0, 4)),
+    final selected = _selectedIndex == index;
+    final lifted = selected && _dragX != null;
+    final pressed = _pressed == index && _dragX == null;
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        onTapDown: (_) => setState(() => _pressed = index),
+        onTapUp: (_) => setState(() => _pressed = null),
+        onTapCancel: () => setState(() => _pressed = null),
+        onLongPressStart: (d) {
+          HapticFeedback.mediumImpact();
+          _dragTo(_slotX(index) + d.localPosition.dx);
+        },
+        onLongPressMoveUpdate: (d) => _dragTo(_slotX(index) + d.localPosition.dx),
+        onLongPressEnd: (_) => _dragEnd(),
+        onLongPressCancel: () {
+          if (_dragX != null) _dragEnd();
+        },
+        child: AnimatedScale(
+          scale: pressed ? 0.85 : (lifted ? 1.08 : 1),
+          duration: Duration(milliseconds: pressed ? 110 : 340),
+          curve: pressed ? Curves.easeOut : Curves.easeOutBack,
+          child: SizedBox(
+            width: _iw,
+            height: height,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: selected ? 1 : 0, end: selected ? 1 : 0),
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              builder: (context, v, _) => Stack(
+                alignment: Alignment.center,
+                children: [
+                  Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 24, color: gc.text)),
+                  Opacity(opacity: v, child: Icon(iconFill, size: 24, color: gc.text)),
                 ],
               ),
-              child: Icon(PhosphorIconsFill.play, size: 20, color: gc.onEmber),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  void _play(BuildContext context) => playWorkout(context);
+
+  Widget _fab(BuildContext context) {
+    final gc = context.gc;
+    return GestureDetector(
+      onTap: () => _play(context),
+      onLongPress: () => showStartSheet(context),
+      child: Container(
+        width: _fabW,
+        height: _fabW,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [gc.accent, gc.brass],
+          ),
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
+          ],
+        ),
+        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
+      ),
+    );
+  }
+}
+
+class _LiquidPill extends StatefulWidget {
+  const _LiquidPill({required this.left, required this.width, required this.color, this.dragLeft});
+
+  final double left;
+  final double? dragLeft;
+  final double width;
+  final Color color;
+
+  @override
+  State<_LiquidPill> createState() => _LiquidPillState();
+}
+
+class _LiquidPillState extends State<_LiquidPill> with TickerProviderStateMixin {
+  late final AnimationController _move =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 460), value: 1);
+  late final AnimationController _lift = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 260),
+    reverseDuration: const Duration(milliseconds: 380),
+  );
+  late double _from = widget.left;
+  late double _shown = widget.left;
+
+  @override
+  void didUpdateWidget(_LiquidPill old) {
+    super.didUpdateWidget(old);
+    final dragging = widget.dragLeft != null;
+    if (dragging != (old.dragLeft != null)) {
+      dragging ? _lift.forward() : _lift.reverse();
+    }
+    if (dragging) return;
+    if (old.left == widget.left && old.dragLeft == null) return;
+    _from = _shown;
+    _move.forward(from: 0);
+  }
+
+  static double _lerp(double a, double b, double t) => a + (b - a) * t;
+
+  static const _liftCurve = Cubic(0.3, 1.25, 0.5, 1);
+
+  @override
+  void dispose() {
+    _move.dispose();
+    _lift.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Listenable.merge([_move, _lift]),
+      builder: (context, _) {
+        final lift = _liftCurve.transform(_lift.value.clamp(0.0, 1.0));
+        final double l, r;
+        var squash = 1.0;
+        final drag = widget.dragLeft;
+        if (drag != null) {
+          l = drag;
+          r = drag + widget.width;
+        } else {
+          final t = _move.value;
+          final to = widget.left;
+          final right = to >= _from;
+          final lead = const Cubic(0.2, 1.35, 0.35, 1).transform(t);
+          final trail = const Cubic(0.45, 0, 0.2, 1).transform(t);
+          l = _lerp(_from, to, right ? trail : lead);
+          r = _lerp(_from + widget.width, to + widget.width, right ? lead : trail);
+          squash = 1 - 0.14 * (1 - (2 * t - 1).abs()) * (to == _from ? 0 : 1);
+        }
+        _shown = l;
+        final base = Color.lerp(widget.color, widget.color.withValues(alpha: (widget.color.a * 2.4).clamp(0.0, 1.0)), lift)!;
+        final grow = 6 * lift;
+        final inset = 10 + 8 * (1 - squash) - 5 * lift;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: l - grow,
+              width: r - l + 2 * grow,
+              top: inset,
+              bottom: inset,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.16 * lift), width: 1),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color.alphaBlend(Colors.white.withValues(alpha: 0.12 * lift), base),
+                      base,
+                    ],
+                  ),
+                  boxShadow: lift <= 0
+                      ? null
+                      : [BoxShadow(color: Colors.black.withValues(alpha: 0.28 * lift), blurRadius: 22, offset: const Offset(0, 8))],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -986,10 +1149,10 @@ class _Sidebar extends StatelessWidget {
   const _Sidebar();
 
   static const _main = [
-    ('home', PhosphorIconsRegular.squaresFour, PhosphorIconsFill.squaresFour),
-    ('progress', PhosphorIconsRegular.chartBar, PhosphorIconsFill.chartBar),
+    ('home', PhosphorIconsRegular.house, PhosphorIconsFill.house),
+    ('progress', PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp),
     ('exercises', PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell),
-    ('settings', PhosphorIconsRegular.user, PhosphorIconsFill.user),
+    ('settings', PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle),
   ];
 
   String _label(String id) => switch (id) {
@@ -1052,41 +1215,31 @@ class _Sidebar extends StatelessWidget {
     final active = _active;
     final live = fit.isSessionActive;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
+      padding: const EdgeInsets.fromLTRB(14, 20, 14, 16),
       decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(TrenRadius.lg),
-        border: Border.all(color: gc.border),
+        color: gc.bgRaised.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
-          padding: const EdgeInsetsDirectional.only(start: 4),
+          padding: const EdgeInsetsDirectional.only(start: 6),
           child: Row(children: [
-            const TrenBrandMark(size: 32),
-            const SizedBox(width: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset('assets/icon/tren-logo-exact.png', width: 34, height: 34, filterQuality: FilterQuality.medium),
+            ),
+            const SizedBox(width: 11),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'TREN',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.d(18, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.6),
-                  ),
-                  Text(
-                    t.brandTagline,
-                    maxLines: 1,
-                    style: AppTheme.mono(9, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.4),
-                  ),
-                ],
-              ),
+              child: Text('TREN',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4)),
             ),
           ]),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         _StartButton(live: live),
-        const SizedBox(height: 18),
+        const SizedBox(height: 22),
         for (final (id, icon, fill) in _main) ...[
           _SideItem(
             label: _label(id),
@@ -1097,9 +1250,7 @@ class _Sidebar extends StatelessWidget {
           ),
           const SizedBox(height: 4),
         ],
-        const SizedBox(height: 14),
-        Divider(color: gc.border, height: 1),
-        const SizedBox(height: 14),
+        const SizedBox(height: 18),
         for (final (id, icon, fill) in [
           ('routines', PhosphorIconsRegular.listChecks, PhosphorIconsFill.listChecks),
           ('notes', PhosphorIconsRegular.notebook, PhosphorIconsFill.notebook),
@@ -1125,7 +1276,7 @@ class _Sidebar extends StatelessWidget {
           small: true,
           onTap: () => _go('preferences'),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 10),
       ]),
     );
   }
@@ -1145,20 +1296,15 @@ class _StartButton extends StatelessWidget {
       child: Semantics(
         button: true,
         child: Container(
-          height: 46,
-          decoration: BoxDecoration(
-            color: gc.ember,
-            borderRadius: BorderRadius.circular(TrenRadius.sm),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          height: 48,
+          decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
+          padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(PhosphorIconsFill.play, size: 15, color: gc.onEmber),
             const SizedBox(width: 9),
             Flexible(
-              child: FitText(
-                live ? t.keepTraining : sentenceCase(t.startWorkout),
-                style: AppTheme.d(14.5, weight: FontWeight.w700, color: gc.onEmber),
-              ),
+              child: FitText(live ? t.keepTraining : sentenceCase(t.startWorkout),
+                  style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.onEmber)),
             ),
           ]),
         ),
@@ -1195,7 +1341,7 @@ class _SideItemState extends State<_SideItem> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final on = widget.selected;
-    final h = widget.small ? 40.0 : 44.0;
+    final h = widget.small ? 40.0 : 46.0;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hover = true),
@@ -1208,42 +1354,24 @@ class _SideItemState extends State<_SideItem> {
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
           child: AnimatedContainer(
-            duration: TrenMotion.fast,
-            curve: TrenMotion.easeOut,
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
             height: h,
-            padding: const EdgeInsetsDirectional.only(start: 10, end: 10),
+            padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
             decoration: BoxDecoration(
               color: on ? gc.bgRaised2 : (_hover ? gc.bgRaised2.withValues(alpha: 0.5) : Colors.transparent),
-              borderRadius: BorderRadius.circular(TrenRadius.sm),
-              border: Border.all(color: on ? gc.border : Colors.transparent),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Row(children: [
-              Container(
-                width: 3,
-                height: on ? 16 : 0,
-                margin: const EdgeInsetsDirectional.only(end: 8),
-                decoration: BoxDecoration(
-                  color: on ? gc.ember : Colors.transparent,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Icon(
-                on ? widget.iconFill : widget.icon,
-                size: widget.small ? 17 : 19,
-                color: on ? gc.ember : gc.textSecondary,
-              ),
-              const SizedBox(width: 11),
+              Icon(on ? widget.iconFill : widget.icon,
+                  size: widget.small ? 17 : 19, color: on ? gc.text : gc.textSecondary),
+              const SizedBox(width: 13),
               Expanded(
-                child: Text(
-                  widget.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(
-                    widget.small ? 13 : 14,
-                    weight: on ? FontWeight.w700 : FontWeight.w600,
-                    color: on ? gc.text : gc.textSecondary,
-                  ),
-                ),
+                child: Text(widget.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(widget.small ? 13.5 : 14.5,
+                        weight: on ? FontWeight.w800 : FontWeight.w600, color: on ? gc.text : gc.textSecondary)),
               ),
             ]),
           ),
@@ -1261,21 +1389,7 @@ class _DesktopPage extends StatelessWidget {
 
   static const _sheets = {'history', 'awards'};
 
-  static const _flow = {
-    'home',
-    'progress',
-    'settings',
-    'tools',
-    'preferences',
-    'notes',
-    'routines',
-    'exercises',
-    'history',
-    'workout',
-    'awards',
-    'exercise-detail',
-    'recovery',
-  };
+  static const _flow = {'home', 'progress', 'settings', 'tools', 'preferences', 'notes', 'routines', 'exercises', 'history', 'workout', 'awards', 'exercise-detail', 'recovery'};
 
   @override
   Widget build(BuildContext context) {

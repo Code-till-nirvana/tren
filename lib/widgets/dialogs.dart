@@ -6,7 +6,6 @@ import '../l10n/l10n.dart';
 import '../models/note.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
 import 'ui_kit.dart';
@@ -23,10 +22,7 @@ AlertDialog appDialog(
       titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 10),
       contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
       actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(TrenRadius.lg),
-        side: BorderSide(color: gc.border),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
       title: title,
       content: content,
       actions: actions,
@@ -37,7 +33,7 @@ Widget dialogAction(String label, Color color, VoidCallback onPressed, {bool str
       onPressed: onPressed,
       style: TextButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TrenRadius.xs)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
       ),
       child: Text(titleCase(label),
           style: AppTheme.f(14,

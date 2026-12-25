@@ -1,13 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart' show shiftDays;
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'body_map.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
@@ -25,9 +23,9 @@ class GoalRing extends StatelessWidget {
       height: size,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: pct),
-        duration: const Duration(milliseconds: 650),
-        curve: TrenMotion.easeOut,
-        builder: (context, v, _) => CustomPaint(painter: _RingPainter(v, gc.bgRaised2, color ?? gc.ember)),
+        duration: const Duration(milliseconds: 700),
+        curve: Curves.easeOutCubic,
+        builder: (context, v, _) => CustomPaint(painter: _RingPainter(v, gc.bgRaised2, color ?? gc.accent)),
       ),
     );
   }
@@ -41,13 +39,13 @@ class _RingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 40);
     const center = Offset(20, 20);
-    const r = 15.5;
-    final t = Paint()..style = PaintingStyle.stroke..strokeWidth = 4.2..color = track;
+    const r = 16.0;
+    final t = Paint()..style = PaintingStyle.stroke..strokeWidth = 4..color = track;
     canvas.drawCircle(center, r, t);
     final a = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 4.2
-      ..strokeCap = StrokeCap.butt
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round
       ..color = accent;
     canvas.drawArc(Rect.fromCircle(center: center, radius: r), -math.pi / 2, pct / 100 * 2 * math.pi, false, a);
   }
@@ -63,7 +61,7 @@ class VolumeChart extends StatelessWidget {
     required this.label,
     this.unit = '',
     this.xLabels = const [],
-    this.height = 128,
+    this.height = 116,
   });
 
   final List<double> points;
@@ -72,126 +70,110 @@ class VolumeChart extends StatelessWidget {
   final List<String> xLabels;
   final double height;
 
+  static const double _pad = 7;
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final top = points.isEmpty ? 0.0 : points.reduce(math.max);
-    final style = AppTheme.mono(9.5, weight: FontWeight.w600, color: gc.textTertiary);
-    final hasSeries = points.length >= 2 && top > 0;
-    final maxY = hasSeries ? top * 1.12 : 1.0;
+    final style = AppTheme.d(10, weight: FontWeight.w600, color: gc.textTertiary);
 
-    return Ltr(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            height: height,
+    return Ltr(child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: height,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 34,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final f in [1.0, 0.5, 0.0])
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(f == 1 ? '${label(top)} $unit'.trim() : label(top * f),
+                            maxLines: 1, style: style),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(child: CustomPaint(painter: _VolumePainter(gc, points, _pad))),
+            ],
+          ),
+        ),
+        if (xLabels.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.only(left: 40),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  width: 38,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final f in [1.0, 0.5, 0.0])
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            f == 1 ? '${label(top)} $unit'.trim() : label(top * f),
-                            maxLines: 1,
-                            style: style,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: LineChart(
-                    LineChartData(
-                      minX: 0,
-                      maxX: math.max(1, points.length - 1).toDouble(),
-                      minY: 0,
-                      maxY: maxY,
-                      clipData: const FlClipData.all(),
-                      gridData: FlGridData(
-                        show: true,
-                        drawVerticalLine: false,
-                        horizontalInterval: maxY / 2,
-                        getDrawingHorizontalLine: (_) => FlLine(
-                          color: gc.border.withValues(alpha: 0.7),
-                          strokeWidth: 1,
-                          dashArray: [4, 4],
-                        ),
-                      ),
-                      titlesData: const FlTitlesData(show: false),
-                      borderData: FlBorderData(
-                        show: true,
-                        border: Border(
-                          bottom: BorderSide(color: gc.border, width: 1),
-                        ),
-                      ),
-                      lineTouchData: const LineTouchData(enabled: false),
-                      lineBarsData: hasSeries
-                          ? [
-                              LineChartBarData(
-                                spots: [
-                                  for (var i = 0; i < points.length; i++) FlSpot(i.toDouble(), points[i]),
-                                ],
-                                isCurved: true,
-                                curveSmoothness: 0.25,
-                                preventCurveOverShooting: true,
-                                color: gc.accent,
-                                barWidth: 2.6,
-                                isStrokeCapRound: true,
-                                dotData: FlDotData(
-                                  show: true,
-                                  checkToShowDot: (spot, _) => spot.x.round() == points.length - 1,
-                                  getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-                                    radius: 4.5,
-                                    color: gc.bgRaised,
-                                    strokeWidth: 2.6,
-                                    strokeColor: gc.ember,
-                                  ),
-                                ),
-                                belowBarData: BarAreaData(
-                                  show: true,
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      gc.accent.withValues(alpha: 0.24),
-                                      gc.accent.withValues(alpha: 0.0),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ]
-                          : [],
-                    ),
-                    duration: const Duration(milliseconds: 240),
-                  ),
-                ),
-              ],
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [for (final x in xLabels) Text(x, style: style)],
             ),
           ),
-          if (xLabels.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Padding(
-              padding: const EdgeInsets.only(left: 46),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [for (final x in xLabels) Text(x, style: style)],
-              ),
-            ),
-          ],
         ],
-      ),
-    );
+      ],
+    ));
   }
+}
+
+class _VolumePainter extends CustomPainter {
+  _VolumePainter(this.gc, this.points, this.pad);
+  final GymColors gc;
+  final List<double> points;
+  final double pad;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final top = pad, bottom = size.height - pad;
+    final grid = Paint()
+      ..color = gc.border
+      ..strokeWidth = 1;
+    for (final f in [0.0, 0.5, 1.0]) {
+      final y = bottom - (bottom - top) * f;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+
+    if (points.length < 2) return;
+    final maxV = points.reduce(math.max);
+    if (maxV <= 0) return;
+
+    Offset m(int i) => Offset(
+          size.width * i / (points.length - 1),
+          bottom - (bottom - top) * (points[i] / maxV),
+        );
+
+    final line = Path()..moveTo(m(0).dx, m(0).dy);
+    for (var i = 1; i < points.length; i++) {
+      line.lineTo(m(i).dx, m(i).dy);
+    }
+
+    final area = Path.from(line)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(area, Paint()..color = gc.accentSoft..style = PaintingStyle.fill);
+    canvas.drawPath(
+      line,
+      Paint()
+        ..color = gc.accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    final end = m(points.length - 1);
+    canvas.drawCircle(end, 5, Paint()..color = gc.bgRaised);
+    canvas.drawCircle(end, 5, Paint()..color = gc.accent..style = PaintingStyle.stroke..strokeWidth = 3);
+  }
+
+  @override
+  bool shouldRepaint(_VolumePainter o) => o.gc != gc || o.points != points;
 }
 
 (double, double) niceBounds(List<double> values) {
@@ -238,7 +220,7 @@ class ChartScale extends StatelessWidget {
       if (fontSize >= 10) ((top + bottom) / 2, label((hi + lo) / 2)),
       (bottom, label(lo)),
     ];
-    final style = AppTheme.mono(fontSize, weight: FontWeight.w600, color: gc.textTertiary, height: 1);
+    final style = AppTheme.f(fontSize, weight: FontWeight.w600, color: gc.textTertiary, height: 1);
     final scaler = MediaQuery.textScalerOf(context);
     final width = marks
         .map((m) => (TextPainter(
@@ -327,13 +309,13 @@ class _SparkPainter extends CustomPainter {
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.4
+        ..strokeWidth = 2.5
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round,
     );
     final end = m(values.length - 1);
     canvas.drawCircle(end, 4, Paint()..color = dotBg);
-    canvas.drawCircle(end, 4, Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 2.4);
+    canvas.drawCircle(end, 4, Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 2.5);
   }
 
   @override
@@ -341,7 +323,7 @@ class _SparkPainter extends CustomPainter {
 }
 
 class TrendChart extends StatelessWidget {
-  const TrendChart({super.key, required this.values, this.height = 96, this.color, this.scale});
+  const TrendChart({super.key, required this.values, this.height = 90, this.color, this.scale});
   final List<double> values;
   final double height;
   final Color? color;
@@ -352,67 +334,7 @@ class TrendChart extends StatelessWidget {
     final gc = context.gc;
     final label = scale;
     final bounds = label == null || values.length < 2 ? null : niceBounds(values);
-    final lineColor = color ?? gc.accent;
-    final hasSeries = values.length >= 2;
-    final lo = bounds?.$1 ?? (hasSeries ? values.reduce(math.min) : 0.0);
-    final hi = bounds?.$2 ?? (hasSeries ? values.reduce(math.max) : 1.0);
-    final span = (hi - lo).abs() < 1e-6 ? 1.0 : (hi - lo);
-
-    final chart = LineChart(
-      LineChartData(
-        minX: 0,
-        maxX: math.max(1, values.length - 1).toDouble(),
-        minY: lo - span * 0.12,
-        maxY: hi + span * 0.12,
-        clipData: const FlClipData.all(),
-        gridData: FlGridData(
-          show: true,
-          drawVerticalLine: false,
-          horizontalInterval: span / 2,
-          getDrawingHorizontalLine: (_) => FlLine(
-            color: gc.border.withValues(alpha: 0.55),
-            strokeWidth: 1,
-            dashArray: [3, 4],
-          ),
-        ),
-        titlesData: const FlTitlesData(show: false),
-        borderData: FlBorderData(show: false),
-        lineTouchData: const LineTouchData(enabled: false),
-        lineBarsData: hasSeries
-            ? [
-                LineChartBarData(
-                  spots: [for (var i = 0; i < values.length; i++) FlSpot(i.toDouble(), values[i])],
-                  isCurved: true,
-                  curveSmoothness: 0.28,
-                  preventCurveOverShooting: true,
-                  color: lineColor,
-                  barWidth: 2.5,
-                  isStrokeCapRound: true,
-                  dotData: FlDotData(
-                    show: true,
-                    checkToShowDot: (spot, _) => spot.x.round() == values.length - 1,
-                    getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-                      radius: 4.5,
-                      color: gc.bgRaised,
-                      strokeWidth: 2.5,
-                      strokeColor: lineColor,
-                    ),
-                  ),
-                  belowBarData: BarAreaData(
-                    show: true,
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [lineColor.withValues(alpha: 0.24), lineColor.withValues(alpha: 0.0)],
-                    ),
-                  ),
-                ),
-              ]
-            : [],
-      ),
-      duration: const Duration(milliseconds: 240),
-    );
-
+    final chart = CustomPaint(painter: _TrendPainter(values, color ?? gc.accent, gc.bgRaised, gc.border, bounds));
     return SizedBox(
       height: height,
       width: double.infinity,
@@ -421,6 +343,98 @@ class TrendChart extends StatelessWidget {
           : ChartScale(bounds: bounds, stops: (0.12, 0.88), label: label, child: chart),
     );
   }
+}
+
+class _TrendPainter extends CustomPainter {
+  _TrendPainter(this.values, this.color, this.dotBg, this.grid, [this.bounds]);
+  final List<double> values;
+  final Color color;
+  final Color dotBg;
+  final Color grid;
+  final (double, double)? bounds;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gridPaint = Paint()
+      ..color = grid.withValues(alpha: 0.5)
+      ..strokeWidth = 1;
+    for (final f in const [0.12, 0.5, 0.88]) {
+      final y = size.height * f;
+      for (var x = 0.0; x < size.width; x += 7) {
+        canvas.drawLine(Offset(x, y), Offset(math.min(x + 3, size.width), y), gridPaint);
+      }
+    }
+    if (values.length < 2) return;
+    final maxV = bounds?.$2 ?? values.reduce(math.max);
+    final minV = bounds?.$1 ?? values.reduce(math.min);
+    final range = (maxV - minV).abs() < 1e-6 ? 1.0 : (maxV - minV);
+    const inset = 6.0;
+    final pts = [
+      for (var i = 0; i < values.length; i++)
+        Offset(
+          inset + (size.width - inset * 2) * i / (values.length - 1),
+          size.height * (0.88 - (values[i] - minV) / range * 0.76),
+        ),
+    ];
+    final n = pts.length;
+    final slope = [for (var i = 0; i < n - 1; i++) (pts[i + 1].dy - pts[i].dy) / (pts[i + 1].dx - pts[i].dx)];
+    final tangent = List<double>.filled(n, 0);
+    tangent[0] = slope.first;
+    tangent[n - 1] = slope.last;
+    for (var i = 1; i < n - 1; i++) {
+      tangent[i] = slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2;
+    }
+    for (var i = 0; i < n - 1; i++) {
+      if (slope[i] == 0) {
+        tangent[i] = 0;
+        tangent[i + 1] = 0;
+        continue;
+      }
+      final a = tangent[i] / slope[i], b = tangent[i + 1] / slope[i];
+      final h = a * a + b * b;
+      if (h > 9) {
+        final k = 3 / math.sqrt(h);
+        tangent[i] = k * a * slope[i];
+        tangent[i + 1] = k * b * slope[i];
+      }
+    }
+    final line = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (var i = 0; i < n - 1; i++) {
+      final dx = (pts[i + 1].dx - pts[i].dx) / 3;
+      line.cubicTo(pts[i].dx + dx, pts[i].dy + tangent[i] * dx, pts[i + 1].dx - dx,
+          pts[i + 1].dy - tangent[i + 1] * dx, pts[i + 1].dx, pts[i + 1].dy);
+    }
+    final area = Path.from(line)
+      ..lineTo(pts.last.dx, size.height)
+      ..lineTo(pts.first.dx, size.height)
+      ..close();
+    canvas.drawPath(
+      area,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [color.withValues(alpha: 0.28), color.withValues(alpha: 0)],
+        ).createShader(Offset.zero & size),
+    );
+    canvas.drawPath(
+      line,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    final end = pts.last;
+    canvas.drawCircle(end, 8, Paint()..color = color.withValues(alpha: 0.22));
+    canvas.drawCircle(end, 4.5, Paint()..color = dotBg);
+    canvas.drawCircle(end, 4.5, Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 2.5);
+  }
+
+  @override
+  bool shouldRepaint(_TrendPainter o) =>
+      o.values != values || o.color != color || o.grid != grid || o.bounds != bounds;
 }
 
 class Heatmap extends StatelessWidget {
@@ -451,8 +465,8 @@ class Heatmap extends StatelessWidget {
     final named = labels && start != null;
     final side = named && weekdays ? 16.0 : 0.0;
     final top = named ? 16.0 : 0.0;
-    final labelStyle = AppTheme.mono(9, weight: FontWeight.w600, color: gc.textTertiary);
-    final yearStyle = AppTheme.mono(9, weight: FontWeight.w700, color: gc.textSecondary);
+    final labelStyle = AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary);
+    final yearStyle = AppTheme.f(9, weight: FontWeight.w800, color: gc.textSecondary);
     return Ltr(child: LayoutBuilder(builder: (context, c) {
       var cell = cellSize ?? (c.maxWidth - side - gap * (cols - 1)) / cols;
       if (cellSize == null && c.hasBoundedHeight) cell = math.min(cell, (c.maxHeight - top - gap * (rows - 1)) / rows);
@@ -507,21 +521,21 @@ class Heatmap extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           ...months,
           if (weekdays)
-            Positioned(
-              left: 0,
-              top: top,
-              child: spaced(Axis.vertical, [
-                for (var r = 0; r < rows; r++)
-                  SizedBox(
-                    width: side,
-                    height: cell,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(t.weekdayInitial(shiftDays(start, r).weekday), style: labelStyle),
-                    ),
+          Positioned(
+            left: 0,
+            top: top,
+            child: spaced(Axis.vertical, [
+              for (var r = 0; r < rows; r++)
+                SizedBox(
+                  width: side,
+                  height: cell,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(t.weekdayInitial(shiftDays(start, r).weekday), style: labelStyle),
                   ),
-              ]),
-            ),
+                ),
+            ]),
+          ),
           Positioned(left: side, top: top, child: grid),
         ]),
       );
@@ -541,7 +555,7 @@ class HeatmapYear extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final labelStyle = AppTheme.mono(9, weight: FontWeight.w600, color: gc.textTertiary);
+    final labelStyle = AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary);
     return Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (weekdays)
         Padding(
@@ -597,11 +611,11 @@ class SplitBars extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(e.name, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
-              Text('${e.pct}%', style: AppTheme.mono(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              Text(e.name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: gc.text)),
+              Text('${e.pct}%', style: TextStyle(fontSize: 13, color: gc.textSecondary)),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 5),
           ClipRRect(
             borderRadius: BorderRadius.circular(3),
             child: LinearProgressIndicator(
@@ -704,6 +718,7 @@ class _EmblemPainter extends CustomPainter {
   bool shouldRepaint(_EmblemPainter o) => o.gc != gc || o.variant != variant;
 }
 
+
 class ValueLineChart extends StatelessWidget {
   const ValueLineChart({
     super.key,
@@ -804,7 +819,7 @@ class _ValueLinePainter extends CustomPainter {
     if (n == 0) return;
     final goalTag = goal == null || goalLabel == null
         ? null
-        : _text(goalLabel!, AppTheme.mono(10, weight: FontWeight.w700, color: gc.textTertiary));
+        : _text(goalLabel!, AppTheme.f(10, weight: FontWeight.w800, color: gc.textTertiary));
     final right = goalTag == null ? 0.0 : goalTag.width + 10;
     final width = size.width - right;
     final col = width / n;
@@ -832,7 +847,7 @@ class _ValueLinePainter extends CustomPainter {
       Offset(0, plotBottom + 0.5),
       Offset(width, plotBottom + 0.5),
       Paint()
-        ..color = gc.border.withValues(alpha: 0.7)
+        ..color = gc.border.withValues(alpha: 0.6)
         ..strokeWidth = 1,
     );
 
@@ -870,6 +885,15 @@ class _ValueLinePainter extends CustomPainter {
       canvas.drawPath(
         line,
         Paint()
+          ..color = color.withValues(alpha: 0.14)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 8
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      canvas.drawPath(
+        line,
+        Paint()
           ..color = color
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.6
@@ -894,14 +918,14 @@ class _ValueLinePainter extends CustomPainter {
       );
       final tag = _text(
         (tags != null && i < tags!.length ? tags![i] : null) ?? format(values[i]!),
-        AppTheme.mono(hot ? 11 : 10, weight: FontWeight.w700, color: hot ? gc.text : gc.textSecondary),
+        AppTheme.f(hot ? 11.5 : 10.5, weight: FontWeight.w800, color: hot ? gc.text : gc.textSecondary),
       );
       final at = Offset(o.dx, o.dy - 15 - tag.height / 2);
       if (hot) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
             Rect.fromCenter(center: at, width: tag.width + 12, height: tag.height + 5),
-            const Radius.circular(6),
+            const Radius.circular(20),
           ),
           Paint()..color = c.withValues(alpha: 0.2),
         );
@@ -913,7 +937,7 @@ class _ValueLinePainter extends CustomPainter {
       final hot = i == highlight;
       final tag = _text(
         labels[i],
-        AppTheme.mono(10, weight: hot ? FontWeight.w700 : FontWeight.w600, color: hot ? gc.text : gc.textTertiary),
+        AppTheme.f(10.5, weight: hot ? FontWeight.w800 : FontWeight.w700, color: hot ? gc.text : gc.textTertiary),
       );
       tag.paint(canvas, Offset(xOf(i) - tag.width / 2, size.height - tag.height - 2));
     }

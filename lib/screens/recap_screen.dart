@@ -14,7 +14,6 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../widgets/tren_brand_mark.dart';
 import '../widgets/body_map.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -1648,9 +1647,12 @@ class RecapCard extends StatelessWidget {
       ]);
 
   Widget _mark(GymColors gc) => Row(mainAxisSize: MainAxisSize.min, children: [
-        const TrenBrandMark(size: 20),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Image.asset('assets/img/app_icon.png', width: 20, height: 20),
+        ),
         const SizedBox(width: 7),
-        Text('TREN', style: AppTheme.d(14, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.4, height: 1)),
+        Text('TREN', style: AppTheme.f(14, weight: FontWeight.w900, color: gc.text, letterSpacing: -0.2, height: 1)),
       ]);
 
   Widget _stat(GymColors gc, String value, String unit, String label, {double size = 28, bool soft = false}) => Column(

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'rolling_text.dart';
 
 String clockLabel(int seconds) {
@@ -89,8 +88,8 @@ class TimerPanel extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
               decoration: BoxDecoration(
                 color: gc.bgRaised,
-                borderRadius: BorderRadius.circular(TrenRadius.md),
-                border: Border.all(color: gc.border),
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(color: gc.border.withValues(alpha: 0.5)),
               ),
               child: Column(
                 children: [
@@ -161,12 +160,8 @@ class TimerPanel extends StatelessWidget {
           height: 32,
           margin: const EdgeInsets.only(bottom: 4),
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(TrenRadius.xs),
-            border: Border.all(color: gc.border),
-          ),
-          child: Text(glyph, style: AppTheme.mono(12.5, weight: FontWeight.w800, color: gc.textSecondary)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+          child: Text(glyph, style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.textSecondary)),
         ),
       ),
     );

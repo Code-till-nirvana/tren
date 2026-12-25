@@ -15,7 +15,7 @@ class RiseScope extends StatefulWidget {
   static final _played = <String>{};
 
   static bool animates(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_RiseFlag>()?.on ?? true;
+      context.getInheritedWidgetOfExactType<_RiseFlag>()?.on ?? true;
 
   @override
   State<RiseScope> createState() => _RiseScopeState();
@@ -66,9 +66,9 @@ class Rise extends StatefulWidget {
 }
 
 class _RiseState extends State<Rise> with SingleTickerProviderStateMixin {
-  static const _motion = 560;
+  static const _motion = 220;
 
-  late final int _delay = 40 + widget.index.clamp(0, 7) * 70;
+  late final int _delay = 16 + widget.index.clamp(0, 5) * 24;
   late final AnimationController _c =
       AnimationController(vsync: this, duration: Duration(milliseconds: _delay + _motion));
   late final Animation<double> _v = CurvedAnimation(

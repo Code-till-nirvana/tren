@@ -14,7 +14,6 @@ import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../widgets/body_map.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
@@ -564,8 +563,8 @@ class _ActiveFilter extends StatelessWidget {
       },
       scale: 0.94,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 7, 10, 7),
-        decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(TrenRadius.xs)),
+        padding: const EdgeInsets.fromLTRB(14, 7, 10, 7),
+        decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(titleCase(label), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.onEmber)),
           const SizedBox(width: 6),
@@ -1050,7 +1049,7 @@ void showCreateExerciseSheet(BuildContext context,
                                         onTap: pickMedia,
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                                          decoration: BoxDecoration(color: gc.bg.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(TrenRadius.xs), border: Border.all(color: gc.border)),
+                                          decoration: BoxDecoration(color: gc.bg.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(100)),
                                           child: Text(t.changeMedia, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.text)),
                                         ),
                                       ),
@@ -1341,8 +1340,7 @@ class _ZoneHeader extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
                 color: selected ? gc.ember : gc.bgRaised2,
-                borderRadius: BorderRadius.circular(TrenRadius.xs),
-                border: Border.all(color: selected ? gc.ember : gc.border),
+                borderRadius: BorderRadius.circular(100),
               ),
               child: Text('${t.allExercisesShort} · ${fit.zoneCount(zone)}',
                   style: AppTheme.f(11.5, weight: FontWeight.w700, color: selected ? gc.onEmber : gc.textSecondary)),

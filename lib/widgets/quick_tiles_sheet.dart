@@ -7,7 +7,6 @@ import '../services/quick_tiles.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
 
@@ -139,7 +138,7 @@ class _Tile extends StatelessWidget {
                     onTap: onAdd,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                      decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(TrenRadius.xs)),
+                      decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
                       child: Text(t.qsAdd, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.onEmber)),
                     ),
                   ),

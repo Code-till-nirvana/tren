@@ -27,7 +27,6 @@ import '../services/workout_import.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../services/nfc_tags.dart';
 import '../services/quick_tiles.dart';
 import 'help_topics.dart';
@@ -707,7 +706,6 @@ class SettingsScreen extends StatelessWidget {
       case 'data':
         return [
           _linkGroup(gc, [
-              (PhosphorIconsRegular.cloudCheck, t.cloudAndEncryption, () => fit.pushRoute('sync-security')),
               (PhosphorIconsRegular.arrowSquareIn, t.importFromApp, () => _openImportApps(context)),
               (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
@@ -730,11 +728,7 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _card(GymColors gc, List<Widget> rows) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(TrenRadius.md),
-          border: Border.all(color: gc.border),
-        ),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
         child: Column(children: rows),
       );
 
@@ -818,11 +812,6 @@ class SettingsScreen extends StatelessWidget {
           (t.addTodayWidget, PhosphorIconsRegular.checkCircle),
           (t.addWeekWidget, PhosphorIconsRegular.calendarCheck),
         ]),
-      _Category('cloud', PhosphorIconsRegular.cloudCheck, t.cloudAndEncryption, [
-        (t.cloudVaultRow, PhosphorIconsRegular.shieldCheck),
-        (t.cloudGoogleEmail, PhosphorIconsRegular.userCircle),
-        (t.cloudRecoveryKeyLabel, PhosphorIconsRegular.key),
-      ]),
       _Category('data', PhosphorIconsRegular.database, _sectionTitle('data'), [
         (t.exportCsv, PhosphorIconsRegular.fileCsv),
         (t.reportTitle, PhosphorIconsRegular.fileText),
@@ -842,8 +831,6 @@ class SettingsScreen extends StatelessWidget {
   static void _openCategory(String id) {
     if (_deskOn) {
       _desk.value = id;
-    } else if (id == 'cloud') {
-      fit.pushRoute('sync-security');
     } else if (id == 'about') {
       fit.goAbout();
     } else {
@@ -1084,9 +1071,8 @@ class SettingsScreen extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: (color ?? gc.text).withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(TrenRadius.xs),
-            border: Border.all(color: (color ?? gc.text).withValues(alpha: 0.14)),
+            color: (color ?? gc.text).withValues(alpha: 0.09),
+            shape: BoxShape.circle,
           ),
           child: Icon(icon, size: 17, color: color ?? gc.text),
         ),
@@ -1096,8 +1082,7 @@ class SettingsScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(TrenRadius.md),
-        border: Border.all(color: gc.border),
+        borderRadius: BorderRadius.circular(26),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -2229,8 +2214,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               child: Container(
                 decoration: BoxDecoration(
                   color: gc.bgRaised2,
-                  borderRadius: BorderRadius.circular(TrenRadius.md),
-                  border: Border.all(color: gc.border),
+                  borderRadius: BorderRadius.circular(24),
                   image: DecorationImage(
                     image: banner == null ? kDefaultBanner : MemoryImage(banner),
                     fit: BoxFit.cover,
@@ -2252,11 +2236,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: sheet,
-                      borderRadius: BorderRadius.circular(TrenRadius.lg),
-                      border: Border.all(color: gc.border),
-                    ),
+                    decoration: BoxDecoration(color: sheet, shape: BoxShape.circle),
                     child: ProfileAvatar(size: 82),
                   ),
                   Positioned(right: 0, bottom: 2, child: chip(PhosphorIconsRegular.camera)),
@@ -2611,7 +2591,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                             for (final (g, label) in [
                               (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets'}, t.settingsGroupHome),
-                              (const {'cloud', 'data', 'about'}, t.settingsGroupData),
+                              (const {'data', 'about'}, t.settingsGroupData),
                             ]) ...[
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(4, 6, 0, 10),

@@ -11,8 +11,7 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
 
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.hardware.nfc" android:required="false"/>
@@ -26,7 +25,7 @@
         <service
             android:name=".TodayTileService"
             android:exported="true"
-            android:icon="@drawable/ic_qs_today"
+            android:icon="@mipmap/ic_launcher"
             android:label="@string/qs_today"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -36,7 +35,7 @@
         <service
             android:name=".PassTileService"
             android:exported="true"
-            android:icon="@drawable/ic_qs_pass"
+            android:icon="@mipmap/ic_launcher"
             android:label="@string/qs_pass"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>

@@ -5,7 +5,6 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import 'glass.dart';
 import 'medal.dart';
 import 'ui_kit.dart';
@@ -155,7 +154,7 @@ class _MedalSheet extends StatelessWidget {
         SizedBox(
           width: 190,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(TrenRadius.xs),
+            borderRadius: BorderRadius.circular(100),
             child: LinearProgressIndicator(
               value: fit.awardProgress(id),
               minHeight: 5,

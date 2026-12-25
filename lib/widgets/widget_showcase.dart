@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
-import '../theme/tren_tokens.dart';
 import 'home_widget_views.dart';
 import 'settings_showcase.dart' show ShowcaseFrame;
 
@@ -35,8 +34,8 @@ class WidgetShowcase extends StatelessWidget {
     final gc = context.gc;
     Widget lift(Widget child) => DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(TrenRadius.md),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 10, offset: const Offset(0, 6))],
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 10, offset: const Offset(0, 6))],
           ),
           child: child,
         );
@@ -89,7 +88,7 @@ class WidgetShowcase extends StatelessWidget {
         child: SizedBox(
           height: height,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(TrenRadius.lg),
+            borderRadius: BorderRadius.circular(28),
             child: ColoredBox(
               color: gc.bgRaised,
               child: OverflowBox(

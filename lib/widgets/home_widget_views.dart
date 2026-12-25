@@ -151,27 +151,32 @@ class StatsWidgetView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = size.height < 145;
     return Container(
       width: size.width,
       height: size.height,
-      padding: const EdgeInsets.all(16),
-      decoration: _card(gc, framed, 24),
+      padding: EdgeInsets.all(compact ? 11 : 16),
+      decoration: _card(gc, framed, compact ? 20 : 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.local_fire_department_rounded, size: 16, color: gc.accent),
+              Icon(Icons.local_fire_department_rounded, size: compact ? 14 : 16, color: gc.accent),
               const SizedBox(width: 4),
-              Text(titleCase(t.streakCaps),
-                  style: TextStyle(
-                      fontFamily: _kDisplay,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: gc.text)),
+              Expanded(
+                child: Text(titleCase(t.streakCaps),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontFamily: _kDisplay,
+                        fontSize: compact ? 12 : 14,
+                        fontWeight: FontWeight.w800,
+                        color: gc.text)),
+              ),
             ],
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: compact ? 4 : 14),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -182,15 +187,15 @@ class StatsWidgetView extends StatelessWidget {
                 Text('$streak',
                     style: TextStyle(
                         fontFamily: _kDisplay,
-                        fontSize: 46,
+                        fontSize: compact ? 32 : 46,
                         height: 1,
                         fontWeight: FontWeight.w700,
                         color: gc.text)),
                 const SizedBox(width: 6),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
+                  padding: EdgeInsets.only(bottom: compact ? 3 : 6),
                   child: Text(t.daysUnit(streak),
-                      style: TextStyle(fontFamily: _kBody, fontSize: 14, color: gc.textSecondary)),
+                      style: TextStyle(fontFamily: _kBody, fontSize: compact ? 12 : 14, color: gc.textSecondary)),
                 ),
               ],
             )),
@@ -198,9 +203,9 @@ class StatsWidgetView extends StatelessWidget {
           const Spacer(),
           Row(
             children: [
-              _chip(gc, '$sessionsThisWeek', t.thisWeek),
-              const SizedBox(width: 10),
-              _chip(gc, '$goalPct%', t.goal),
+              _chip(gc, '$sessionsThisWeek', t.thisWeek, compact: compact),
+              SizedBox(width: compact ? 6 : 10),
+              _chip(gc, '$goalPct%', t.goal, compact: compact),
             ],
           ),
         ],
@@ -208,14 +213,14 @@ class StatsWidgetView extends StatelessWidget {
     );
   }
 
-  Widget _chip(GymColors gc, String value, String label) {
+  Widget _chip(GymColors gc, String value, String label, {bool compact = false}) {
     return Expanded(
       child: Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 9),
+        constraints: BoxConstraints(minHeight: compact ? 34 : 44),
+        padding: EdgeInsets.symmetric(vertical: compact ? 3 : 5, horizontal: compact ? 6 : 9),
         decoration: BoxDecoration(
           color: gc.bgRaised2,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(compact ? 10 : 12),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -224,7 +229,7 @@ class StatsWidgetView extends StatelessWidget {
             Text(value,
                 maxLines: 1,
                 style: TextStyle(
-                    fontFamily: _kDisplay, fontSize: 16, fontWeight: FontWeight.w700, color: gc.text)),
+                    fontFamily: _kDisplay, fontSize: compact ? 13 : 16, fontWeight: FontWeight.w700, color: gc.text)),
             const SizedBox(height: 1),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -233,7 +238,7 @@ class StatsWidgetView extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: TextStyle(
-                      fontFamily: _kBody, fontSize: 9.5, letterSpacing: 0.3, color: gc.textSecondary)),
+                      fontFamily: _kBody, fontSize: compact ? 8.5 : 9.5, letterSpacing: 0.3, color: gc.textSecondary)),
             ),
           ],
         ),

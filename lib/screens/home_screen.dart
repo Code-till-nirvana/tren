@@ -1,28 +1,27 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'history_screen.dart';
+import '../widgets/body_map.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../app/desktop.dart';
+import '../widgets/medal.dart' show Medal;
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
-import '../widgets/body_map.dart';
 import '../widgets/charts.dart';
 import '../widgets/day_off_sheet.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/home_folder.dart';
-import '../widgets/medal.dart' show Medal;
 import '../widgets/recovery_art.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/scroll_away.dart';
 import '../widgets/svg_icon.dart';
-import '../widgets/tren_brand_mark.dart';
 import '../widgets/ui_kit.dart';
-import 'history_screen.dart';
+import '../widgets/tren_brand_mark.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
 import 'start_sheet.dart';
@@ -39,28 +38,28 @@ class HomeScreen extends StatelessWidget {
     return RiseScope(
       id: 'home',
       child: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          key: const PageStorageKey('home'),
-          clipBehavior: Clip.none,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: riseAll([
-              _topBar(gc),
-              const SizedBox(height: 16),
-              if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
-                ScrollAway(radius: TrenRadius.lg, child: _hero(context, gc)),
-                const SizedBox(height: 14),
-              ],
-              if (fit.photoDue) ...[
-                _away(_photoNudge(gc)),
-                const SizedBox(height: 14),
-              ],
-              ..._homeBlocks(context, gc, routines),
-            ]),
-          ),
+      bottom: false,
+      child: SingleChildScrollView(
+        key: const PageStorageKey('home'),
+        clipBehavior: Clip.none,
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 116),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: riseAll([
+            _topBar(gc),
+            const SizedBox(height: 20),
+            if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
+              ScrollAway(radius: 26, child: _hero(context, gc)),
+              const SizedBox(height: 14),
+            ],
+            if (fit.photoDue) ...[
+              const SizedBox(height: 14),
+              _away(_photoNudge(gc)),
+            ],
+            ..._homeBlocks(context, gc, routines),
+          ]),
         ),
+      ),
       ),
     );
   }
@@ -83,7 +82,6 @@ class HomeScreen extends StatelessWidget {
       tiles.add(w);
       wraps.add(wrap);
     }
-
     if (hero) add(_hero(context, gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
@@ -95,15 +93,12 @@ class HomeScreen extends StatelessWidget {
         : fit.homeOrderShown;
     for (final id in ids) {
       if (blocks[id] case final b? when b.isNotEmpty) {
-        add(
-          one(b),
-          switch (id) {
-            'activity' when year => (c) => FlowWide(child: c),
-            _ => fixed
-                ? (c) => FlowSlot(column: slots[id], lift: id == 'week' ? 44 : 0, child: c)
-                : (c) => FlowSlot(child: c),
-          },
-        );
+        add(one(b), switch (id) {
+          'activity' when year => (c) => FlowWide(child: c),
+          _ => fixed
+              ? (c) => FlowSlot(column: slots[id], lift: id == 'week' ? 44 : 0, child: c)
+              : (c) => FlowSlot(child: c),
+        });
       }
     }
     final risen = riseAll(tiles, from: 1);
@@ -112,17 +107,17 @@ class HomeScreen extends StatelessWidget {
       child: SingleChildScrollView(
         key: const PageStorageKey('home'),
         clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(28, 26, 28, 48),
+        padding: const EdgeInsets.fromLTRB(32, 30, 32, 48),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Rise(index: 0, child: _topBar(gc)),
-            const SizedBox(height: 22),
-            CardFlow(minColumn: 340, gap: 20, children: [
+            const SizedBox(height: 26),
+            CardFlow(minColumn: 340, gap: 22, children: [
               for (var i = 0; i < risen.length; i++) wraps[i](risen[i]),
             ]),
             if (fit.sessions.isNotEmpty) ...[
-              const SizedBox(height: 26),
+              const SizedBox(height: 30),
               Rise(index: risen.length + 1, child: _lastWorkouts(gc)),
             ],
           ],
@@ -136,13 +131,13 @@ class HomeScreen extends StatelessWidget {
     final shown = last.take(3).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _heading(gc, t.historyTitle, onMore: fit.goHistory),
-      const SizedBox(height: 12),
+      const SizedBox(height: 14),
       LayoutBuilder(builder: (context, box) {
-        final n = CardFlow.columnsFor(box.maxWidth, minColumn: 340, gap: 20);
+        final n = CardFlow.columnsFor(box.maxWidth, minColumn: 340, gap: 22);
         final items = shown.take(n).toList();
         return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (var i = 0; i < n; i++) ...[
-            if (i > 0) const SizedBox(width: 20),
+            if (i > 0) const SizedBox(width: 22),
             Expanded(child: i < items.length ? WorkoutHistoryCard(session: items[i]) : const SizedBox.shrink()),
           ],
         ]);
@@ -157,7 +152,14 @@ class HomeScreen extends StatelessWidget {
     for (final id in fit.homeOrderShown) {
       final b = blocks[id];
       if (b == null || b.isEmpty) continue;
-      final gap = last == null ? 2.0 : 20.0;
+      final card = id == 'weekdays';
+      final gap = last == null
+          ? (fit.photoDue ? (card ? 14.0 : 30.0) : (card ? 0.0 : 16.0))
+          : (card && last == 'weekdays')
+              ? 14.0
+              : id == 'recovery' && last == 'folders'
+                  ? 12.0
+                  : 30.0;
       out.add(SizedBox(height: gap));
       out.addAll(b);
       last = id;
@@ -165,127 +167,115 @@ class HomeScreen extends StatelessWidget {
     return out;
   }
 
-  Map<String, List<Widget>> _blockMap(BuildContext context, GymColors gc, List<Routine> routines) {
+  Map<String, List<Widget>> _blockMap(
+      BuildContext context, GymColors gc, List<Routine> routines) {
     return <String, List<Widget>>{
       'weekdays': [_away(_weekCard(context, gc))],
       'week': [
-        if (fit.showWeekStats) ...[
-          _section(gc, t.thisWeek, null, _weekStats(context, gc)),
-        ],
+            if (fit.showWeekStats) ...[
+              _section(gc, t.thisWeek, null, _weekStats(context, gc)),
+            ],
       ],
       'routines': [
-        if (fit.showRoutineRow && routines.isNotEmpty) ...[
-          _section(
-            gc,
-            t.routines,
-            fit.goRoutines,
-            LayoutBuilder(
-              builder: (context, box) => SizedBox(
-                height: routineFolderHeight(context),
-                child: ListView.separated(
-                  key: const PageStorageKey('home-routines'),
-                  scrollDirection: Axis.horizontal,
-                  clipBehavior: Clip.none,
-                  itemCount: routines.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (_, i) => SizedBox(
-                    width: (box.maxWidth - 12) / 2,
-                    child: RoutineFolder(
-                      routine: routines[i],
-                      lastDone: true,
-                      onMenu: () => showRoutineMenu(context, routines[i]),
+            if (fit.showRoutineRow && routines.isNotEmpty) ...[
+              _section(gc, t.routines, fit.goRoutines, LayoutBuilder(
+                builder: (context, box) => SizedBox(
+                  height: routineFolderHeight(context),
+                  child: ListView.separated(
+                    key: const PageStorageKey('home-routines'),
+                    scrollDirection: Axis.horizontal,
+                    clipBehavior: Clip.none,
+                    itemCount: routines.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 12),
+                    itemBuilder: (_, i) => SizedBox(
+                      width: (box.maxWidth - 12) / 2,
+                      child: RoutineFolder(
+                        routine: routines[i],
+                        lastDone: true,
+                        onMenu: () => showRoutineMenu(context, routines[i]),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-          ),
-        ],
+              )),
+            ],
       ],
       'activity': [
-        _section(
-          gc,
-          t.activityLabel,
-          fit.goProgress,
-          SoftCard(
-            radius: TrenRadius.md,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
-            child: fit.heatmapYear
-                ? HeatmapYear(
-                    levels: fit.heatmapShown,
-                    firstDay: fit.heatmapShownDate(0),
-                    weekdays: fit.heatmapLabels,
-                    onTapDay: (i) => showDaySheet(context, fit.heatmapShownDate(i)),
-                  )
-                : Heatmap(
-                    levels: fit.heatmapWeeks,
-                    firstDay: fit.heatmapWeekDate(0),
-                    labels: fit.heatmapLabels,
-                    onTapDay: (i) => showDaySheet(context, fit.heatmapWeekDate(i)),
-                  ),
-          ),
-        ),
+            _section(gc, t.activityLabel, fit.goProgress, SoftCard(
+              radius: 22,
+              borderColor: Colors.transparent,
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+              child: fit.heatmapYear
+                  ? HeatmapYear(
+                      levels: fit.heatmapShown,
+                      firstDay: fit.heatmapShownDate(0),
+                      weekdays: fit.heatmapLabels,
+                      onTapDay: (i) => showDaySheet(context, fit.heatmapShownDate(i)),
+                    )
+                  : Heatmap(
+                      levels: fit.heatmapWeeks,
+                      firstDay: fit.heatmapWeekDate(0),
+                      labels: fit.heatmapLabels,
+                      onTapDay: (i) => showDaySheet(context, fit.heatmapWeekDate(i)),
+                    ),
+            )),
       ],
       'folders': [
-        _away(
-          Row(
-            children: [
-              Expanded(
-                child: HomeFolder(
-                  title: _tc(t.routines),
-                  detail: t.routineCount(fit.activeRoutines.length),
-                  peek: const RoutinesPeek(),
-                  onTap: fit.goRoutines,
+            _away(Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: HomeFolder(
+                    title: _tc(t.routines),
+                    detail: t.routineCount(fit.activeRoutines.length),
+                    peek: const RoutinesPeek(),
+                    onTap: fit.goRoutines,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: HomeFolder(
-                  title: _tc(t.tools),
-                  detail: t.calculatorsInside,
-                  peek: const ToolsPeek(),
-                  onTap: fit.goTools,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: HomeFolder(
+                    title: _tc(t.tools),
+                    detail: t.calculatorsInside,
+                    peek: const ToolsPeek(),
+                    onTap: fit.goTools,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: HomeFolder(
-                  title: _tc(t.journal),
-                  detail: t.noteCount(fit.notes.length),
-                  peek: const NotesPeek(),
-                  onTap: fit.goNotes,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: HomeFolder(
+                    title: _tc(t.journal),
+                    detail: t.noteCount(fit.notes.length),
+                    peek: const NotesPeek(),
+                    onTap: fit.goNotes,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          dim: 0,
-        ),
+              ],
+            ), dim: 0),
       ],
       'recovery': [
-        if (fit.recoveryOn)
-          HomeFolder(
-            title: _tc(t.recoveryTitle),
-            detail: fit.recoveryWeek.sessions == 0
-                ? t.recoverySettingHint
-                : t.recoveryHomeDetail(
-                    ((fit.recoveryWeek.heat + fit.recoveryWeek.cold + fit.recoveryWeek.breath) / 60).round(),
-                  ),
-            peek: const RecoveryPeek(),
-            badge: BetaTag(t.sectionBeta, small: true),
-            onTap: fit.goRecovery,
-          ),
+            if (fit.recoveryOn)
+              HomeFolder(
+                title: _tc(t.recoveryTitle),
+                detail: fit.recoveryWeek.sessions == 0
+                    ? t.recoverySettingHint
+                    : t.recoveryHomeDetail(((fit.recoveryWeek.heat + fit.recoveryWeek.cold + fit.recoveryWeek.breath) / 60).round()),
+                peek: const RecoveryPeek(),
+                badge: BetaTag(t.sectionBeta, small: true),
+                onTap: fit.goRecovery,
+              ),
       ],
     };
   }
 
-  Widget _away(Widget child, {double dim = 0.4}) => ScrollAway(radius: TrenRadius.md, dim: dim, child: child);
+  Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
 
   Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child) => _away(
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _heading(gc, title, onMore: onMore),
-            const SizedBox(height: 10),
+            const SizedBox(height: 14),
             child,
           ],
         ),
@@ -296,44 +286,37 @@ class HomeScreen extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const TrenBrandMark(size: 36),
-        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                t.today.toUpperCase(),
-                style: AppTheme.mono(10, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.5),
-              ),
-              const SizedBox(height: 2),
+              Text(t.today.toUpperCase(),
+                  style: AppTheme.f(10.5,
+                      weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              const SizedBox(height: 3),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  t.longDate(DateTime.now()),
-                  maxLines: 1,
-                  style: AppTheme.d(24, weight: FontWeight.w700, color: gc.text, height: 1.1),
-                ),
+                child: Text(t.longDate(DateTime.now()),
+                    maxLines: 1,
+                    style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
               ),
             ],
           ),
         ),
-        const SizedBox(width: 10),
-        Pressable(
+        const SizedBox(width: 12),
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: fit.goProgress,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(TrenRadius.sm),
-              border: Border.all(color: gc.border),
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
             child: Row(
               children: [
-                SvgPathIcon(Ic.flame, size: 15, color: gc.ember),
+                SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
                 const SizedBox(width: 6),
-                Text('${fit.currentStreak}', style: AppTheme.mono(14, weight: FontWeight.w700, color: gc.text)),
+                Text('${fit.currentStreak}',
+                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
               ],
             ),
           ),
@@ -348,23 +331,26 @@ class HomeScreen extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onMore,
-      child: Row(
-        children: [
-          SectionLabel(title),
-          const Spacer(),
-          if (onMore != null)
-            Container(
-              height: 28,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: gc.bgRaised,
-                borderRadius: BorderRadius.circular(TrenRadius.xs),
-                border: Border.all(color: gc.border),
-              ),
-              child: Text(t.seeAll, style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.accent)),
-            ),
-        ],
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: 4),
+        child: SizedBox(
+          height: 30,
+          child: Row(
+            children: [
+              Text(titleCase(title),
+                  style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0)),
+              const Spacer(),
+              if (onMore != null)
+                Container(
+                  height: 28,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+                  child: Text(t.seeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -397,122 +383,111 @@ class HomeScreen extends StatelessWidget {
               t.rotationPlace(fit.rotationStep + 1, fit.rotationSteps.length),
           ].join(' · ')
         : done
-            ? t.routineDoneToday
-            : isRoutine
-                ? [
-                    t.exerciseCount(routine.exerciseIds.length),
-                    if (fit.rotating)
-                      t.rotationPlace(fit.rotationStep + 1, fit.rotationSteps.length)
-                    else if (today.length > 1)
-                      t.routineOfDay(today.indexOf(routine) + 1, today.length),
-                  ].join(' · ')
-                : (fit.hasData
-                    ? '${focus.subtitle} · ${t.exerciseCount(fit.getFilteredExercises(focus.muscles).length)}'
-                    : t.firstSessionHint);
+        ? t.routineDoneToday
+        : isRoutine
+        ? [
+            t.exerciseCount(routine.exerciseIds.length),
+            if (fit.rotating)
+              t.rotationPlace(fit.rotationStep + 1, fit.rotationSteps.length)
+            else if (today.length > 1)
+              t.routineOfDay(today.indexOf(routine) + 1, today.length),
+          ].join(' · ')
+        : (fit.hasData
+            ? '${focus.subtitle} · ${t.exerciseCount(fit.getFilteredExercises(focus.muscles).length)}'
+            : t.firstSessionHint);
 
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(TrenRadius.lg),
-        border: Border.all(color: gc.border),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: Container(
+        decoration: BoxDecoration(
+          color: gc.bgRaised,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: gc.ember.withValues(alpha: 0.26)),
+        ),
+        child: Stack(
           children: [
-            Container(
-              width: 3.5,
-              margin: const EdgeInsets.fromLTRB(14, 18, 0, 18),
-              decoration: BoxDecoration(
-                color: done ? gc.sage : (rest != null ? gc.accent : gc.ember),
-                borderRadius: BorderRadius.circular(2),
-              ),
+            Positioned.fill(child: TrenBannerBackdrop(gc: gc)),
+            Positioned(
+              right: 18,
+              top: 16,
+              child: const TrenBrandMark(opacity: 0.94, size: 74),
             ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      if (done) ...[
-                        Container(
-                          width: 16,
-                          height: 16,
-                          decoration: BoxDecoration(
-                            color: gc.sage,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Center(child: SvgPathIcon(Ic.checkBold, size: 8, color: gc.onEmber)),
-                        ),
-                        const SizedBox(width: 7),
-                      ],
-                      if (rest != null) ...[
-                        Icon(PhosphorIconsFill.bed, size: 14, color: gc.sage),
-                        const SizedBox(width: 7),
-                      ],
-                      Expanded(
-                        child: Text(
-                          label.toUpperCase(),
-                          style: AppTheme.mono(10, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.4),
-                        ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    if (done) ...[
+                      Container(
+                        width: 16,
+                        height: 16,
+                        decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
+                        child: Center(child: SvgPathIcon(Ic.checkBold, size: 8, color: gc.onEmber)),
                       ),
-                    ]),
-                    const SizedBox(height: 8),
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.d(26, weight: FontWeight.w700, color: gc.text, height: 1.1),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(children: [
-                      if (isRoutine && rest == null && fit.showMiniBody) ...[
-                        MiniBody(sets: fit.routineMuscleSets(routine), height: 34),
-                        const SizedBox(width: 10),
-                      ],
-                      Expanded(
-                        child: Text(
-                          subtitle,
+                      const SizedBox(width: 7),
+                    ],
+                    if (rest != null) ...[
+                      Icon(PhosphorIconsFill.bed, size: 14, color: gc.sage),
+                      const SizedBox(width: 7),
+                    ],
+                    Text(label.toUpperCase(),
+                        style: AppTheme.f(10.5,
+                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  ]),
+                  const SizedBox(height: 9),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 92),
+                    child: Text(title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(30,
+                            weight: FontWeight.w800, color: gc.text, height: 1.1)),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    if (isRoutine && rest == null && fit.showMiniBody) ...[
+                      MiniBody(sets: fit.routineMuscleSets(routine), height: 38),
+                      const SizedBox(width: 10),
+                    ],
+                    Flexible(
+                      child: Text(subtitle,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTheme.s(13, weight: FontWeight.w500, color: gc.textSecondary),
-                        ),
+                          style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                    ),
+                  ]),
+                  const SizedBox(height: 18),
+                  Row(children: [
+                    Expanded(
+                      child: PrimaryButton(
+                        label: rest != null
+                            ? t.trainAnyway
+                            : done
+                                ? t.trainAgain
+                                : t.startWorkout,
+                        icon: Ic.play,
+                        height: 52,
+                        bg: done || rest != null ? gc.bgRaised2 : null,
+                        fg: done || rest != null ? gc.text : null,
+                        onTap: next != null
+                            ? () => showStartSheet(context)
+                            : isRoutine
+                                ? () => fit.startRoutine(routine)
+                                : fit.startFocusWorkout,
                       ),
-                    ]),
-                    const SizedBox(height: 16),
-                    Row(children: [
-                      Expanded(
-                        child: PrimaryButton(
-                          label: rest != null
-                              ? t.trainAnyway
-                              : done
-                                  ? t.trainAgain
-                                  : t.startWorkout,
-                          icon: Ic.play,
-                          height: 48,
-                          bg: done || rest != null ? gc.bgRaised2 : null,
-                          fg: done || rest != null ? gc.text : null,
-                          onTap: next != null
-                              ? () => showStartSheet(context)
-                              : isRoutine
-                                  ? () => fit.startRoutine(routine)
-                                  : fit.startFocusWorkout,
-                        ),
+                    ),
+                    if (isRoutine && !done && rest == null) ...[
+                      const SizedBox(width: 10),
+                      RoundAction(
+                        label: t.moreOptions,
+                        size: 52,
+                        onTap: () => showTodayPlanMenu(context, routine),
+                        child: Icon(PhosphorIconsBold.dotsThree, size: 22, color: gc.textSecondary),
                       ),
-                      if (isRoutine && !done && rest == null) ...[
-                        const SizedBox(width: 10),
-                        RoundAction(
-                          label: t.moreOptions,
-                          size: 48,
-                          onTap: () => showTodayPlanMenu(context, routine),
-                          child: Icon(PhosphorIconsBold.dotsThree, size: 22, color: gc.textSecondary),
-                        ),
-                      ],
-                    ]),
-                  ],
-                ),
+                    ],
+                  ]),
+                ],
               ),
             ),
           ],
@@ -523,8 +498,9 @@ class HomeScreen extends StatelessWidget {
 
   Widget _weekCard(BuildContext context, GymColors gc) {
     return SoftCard(
-      radius: TrenRadius.md,
-      padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+      radius: 22,
+      borderColor: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [for (int i = 0; i < 7; i++) _weekDay(context, gc, i)],
@@ -551,31 +527,24 @@ class HomeScreen extends StatelessWidget {
                   : () => showDayOffSheet(context, date),
       onLongPress: session ? null : () => showDayOffSheet(context, date),
       child: Opacity(
-        opacity: isFuture ? 0.48 : 1,
+        opacity: isFuture ? 0.5 : 1,
         child: Column(
           children: [
-            Text(
-              t.weekdayInitial(fit.weekdayAt(i)),
-              style: AppTheme.mono(
-                10,
-                weight: FontWeight.w700,
-                color: isToday ? gc.ember : gc.textTertiary,
-                letterSpacing: 0.5,
-              ),
-            ),
-            const SizedBox(height: 8),
+            Text(t.weekdayInitial(fit.weekdayAt(i)),
+                style: AppTheme.f(10,
+                    weight: FontWeight.w700,
+                    color: isToday ? gc.text : gc.textTertiary,
+                    letterSpacing: 0.5)),
+            const SizedBox(height: 9),
             AnimatedContainer(
-              duration: TrenMotion.fast,
-              curve: TrenMotion.easeOut,
-              width: 34,
-              height: 34,
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              width: 32,
+              height: 32,
               decoration: BoxDecoration(
                 color: done ? gc.ember : gc.bgRaised2,
-                borderRadius: BorderRadius.circular(TrenRadius.xs),
-                border: Border.all(
-                  color: isToday && !done ? gc.ember : (done ? gc.ember : gc.border),
-                  width: isToday && !done ? 1.8 : 1,
-                ),
+                shape: BoxShape.circle,
+                border: isToday && !done ? Border.all(color: gc.ember, width: 2) : null,
               ),
               child: done
                   ? Center(child: SvgPathIcon(Ic.checkBold, size: 13, color: gc.onEmber))
@@ -593,15 +562,19 @@ class HomeScreen extends StatelessWidget {
 
   Widget _weekStats(BuildContext context, GymColors gc) {
     return SoftCard(
-      radius: TrenRadius.md,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      radius: 22,
+      borderColor: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
             child: Row(
               children: [
-                Expanded(child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg), unit: fit.volumeUnit)),
+                Expanded(
+                  child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg),
+                      unit: fit.volumeUnit),
+                ),
                 Expanded(child: _stat(gc, t.statSets, '${fit.weekSetCount}')),
                 Expanded(child: _stat(gc, t.prs, '${fit.prsThisWeek}')),
               ],
@@ -610,23 +583,13 @@ class HomeScreen extends StatelessWidget {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => showWeeklyGoalSheet(context),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: gc.bgRaised2,
-                borderRadius: BorderRadius.circular(TrenRadius.sm),
-                border: Border.all(color: gc.border),
-              ),
-              child: Column(
-                children: [
-                  GoalRing(pct: fit.goalPct.toDouble(), size: 38),
-                  const SizedBox(height: 6),
-                  Text(
-                    t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget),
-                    style: AppTheme.mono(10.5, weight: FontWeight.w700, color: gc.textSecondary),
-                  ),
-                ],
-              ),
+            child: Column(
+              children: [
+                GoalRing(pct: fit.goalPct.toDouble(), size: 44),
+                const SizedBox(height: 7),
+                Text(t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget),
+                    style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
+              ],
             ),
           ),
         ],
@@ -638,63 +601,55 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FitText(
-            label.toUpperCase(),
-            style: AppTheme.mono(9.5, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9),
-          ),
-          const SizedBox(height: 6),
-          Ltr(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: RollIn(value, style: AppTheme.mono(21, weight: FontWeight.w700, color: gc.text)),
-                  ),
-                ),
-                if (unit.isNotEmpty) ...[
-                  const SizedBox(width: 3),
-                  Text(unit, style: AppTheme.mono(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
-                ],
-              ],
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FitText(label.toUpperCase(),
+            style: AppTheme.f(9.5,
+                weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.9)),
+        const SizedBox(height: 6),
+        Ltr(child: Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: RollIn(value, style: AppTheme.f(23, weight: FontWeight.w800, color: gc.text)),
+              ),
             ),
-          ),
-        ],
+            if (unit.isNotEmpty) ...[
+              const SizedBox(width: 3),
+              Text(unit,
+                  style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary)),
+            ],
+          ],
+        )),
+      ],
       ),
     );
   }
 
   Widget _photoNudge(GymColors gc) {
-    return Pressable(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: fit.goMoments,
       child: SoftCard(
-        radius: TrenRadius.md,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        radius: 22,
+        borderColor: Colors.transparent,
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: Row(
           children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: gc.accentSoft,
-                borderRadius: BorderRadius.circular(TrenRadius.xs),
-              ),
-              child: Icon(PhosphorIconsRegular.camera, size: 17, color: gc.accent),
-            ),
-            const SizedBox(width: 12),
+            Icon(PhosphorIconsRegular.camera, size: 19, color: gc.accent),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(t.photoDueNow, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                  Text(t.photoDueNow, style: AppTheme.f(14.5, color: gc.text)),
                   const SizedBox(height: 2),
                   Text(t.photoInterval(fit.photoIntervalDays),
-                      style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textSecondary)),
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
                 ],
               ),
             ),
@@ -704,6 +659,8 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+
 }
 
 void showWeeklyGoalSheet(BuildContext context) {
@@ -720,14 +677,14 @@ void showWeeklyGoalSheet(BuildContext context) {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SheetHandle(),
-            const SizedBox(height: 18),
-            Text(t.weeklyGoal, textAlign: TextAlign.center, style: AppTheme.d(20, color: gc.text)),
+            const SizedBox(height: 20),
+            Text(t.weeklyGoal,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(19, color: gc.text)),
             const SizedBox(height: 6),
-            Text(
-              t.sessionsLogged(fit.sessionsThisWeek),
-              textAlign: TextAlign.center,
-              style: AppTheme.s(12.5, weight: FontWeight.w500, color: gc.textSecondary),
-            ),
+            Text(t.sessionsLogged(fit.sessionsThisWeek),
+                textAlign: TextAlign.center,
+                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
@@ -738,11 +695,9 @@ void showWeeklyGoalSheet(BuildContext context) {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              t.onbGoalWhy,
-              textAlign: TextAlign.center,
-              style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45),
-            ),
+            Text(t.onbGoalWhy,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
             const SizedBox(height: 22),
             PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
           ],
@@ -751,3 +706,4 @@ void showWeeklyGoalSheet(BuildContext context) {
     ),
   );
 }
+

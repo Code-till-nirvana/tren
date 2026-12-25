@@ -8,7 +8,6 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../theme/tren_tokens.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/set_kind.dart';
@@ -306,15 +305,11 @@ class WorkoutHistoryCard extends StatelessWidget {
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: gc.accentSoft,
-                  borderRadius: BorderRadius.circular(TrenRadius.xs),
-                  border: Border.all(color: gc.accent.withValues(alpha: 0.35)),
-                ),
+                decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(100)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(PhosphorIconsFill.trophy, size: 11, color: gc.accent),
                   const SizedBox(width: 4),
-                  Text('$records', style: AppTheme.mono(11.5, weight: FontWeight.w800, color: gc.accent)),
+                  Text('$records', style: AppTheme.f(11.5, weight: FontWeight.w800, color: gc.accent)),
                 ]),
               ),
             ],
