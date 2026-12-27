@@ -18,7 +18,6 @@ Tap the muscles you want to train, log your sets, and watch your numbers go up.
   <img alt="License GPLv3" src="https://img.shields.io/badge/Code-GPLv3-8E2C48?style=flat&logo=gnu&logoColor=white" />
   <img alt="Art CC BY-SA 4.0" src="https://img.shields.io/badge/Art-CC%20BY--SA%204.0-5C3A45?style=flat&logo=creativecommons&logoColor=white" />
   <a href="https://github.com/Code-till-nirvana/tren/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Code-till-nirvana/tren?style=flat&color=D06B86&labelColor=0B0A0D&logo=github" /></a>
-  <a href="https://github.com/Code-till-nirvana/tren/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Code-till-nirvana/tren/total?style=flat&color=D06B86&labelColor=0B0A0D&logo=github&label=downloads" /></a>
 </p>
 
 <br/>
